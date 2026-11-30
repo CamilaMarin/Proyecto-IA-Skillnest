@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="t d">
+  <title id="t">Arquitectura objetivo del MVP de RhythmMentor</title>
+  <desc id="d">Flujo desde la persona usuaria a FastAPI, orquestación, RAG en Chroma y Gemini. SQLite conserva sesiones y autoevaluaciones para adaptar planes; guardado con aprobación. El objetivo final corre en Docker.</desc>
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#476b9b"/></marker>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#1f2937}.title{font-size:28px;font-weight:700}.sub{font-size:15px;fill:#526174}.head{font-size:17px;font-weight:700}.body{font-size:13px}.status{font-size:12px;font-weight:700}.box{fill:#fff;stroke:#5276a6;stroke-width:2}.todo{fill:#fff9eb;stroke:#cc963b;stroke-width:2}.data{fill:#f3f5fa;stroke:#78869a;stroke-width:2}.arrow{fill:none;stroke:#476b9b;stroke-width:2.5;marker-end:url(#a)}.dash{stroke-dasharray:7 6}
+    </style>
+  </defs>
+  <rect width="1200" height="720" fill="#fbfcfe"/>
+  <text x="600" y="48" text-anchor="middle" class="title">RhythmMentor · arquitectura objetivo del MVP</text>
+  <text x="600" y="76" text-anchor="middle" class="sub">Flujo de generación con RAG, control humano y persistencia local</text>
+
+  <rect x="40" y="250" width="160" height="110" rx="14" class="box"/>
+  <text x="120" y="285" text-anchor="middle" class="head">Persona</text>
+  <text x="120" y="310" text-anchor="middle" class="body">objetivo · nivel</text>
+  <text x="120" y="330" text-anchor="middle" class="body">duración disponible</text>
+
+  <rect x="250" y="250" width="175" height="110" rx="14" class="todo"/>
+  <text x="337" y="285" text-anchor="middle" class="head">FastAPI</text>
+  <text x="337" y="310" text-anchor="middle" class="body">endpoints y validación</text>
+  <text x="337" y="338" text-anchor="middle" class="status">POR IMPLEMENTAR</text>
+
+  <rect x="480" y="250" width="205" height="110" rx="14" class="box"/>
+  <text x="582" y="285" text-anchor="middle" class="head">Orquestación</text>
+  <text x="582" y="310" text-anchor="middle" class="body">LangChain · agente</text>
+  <text x="582" y="330" text-anchor="middle" class="body">herramientas de sesión</text>
+
+  <rect x="760" y="135" width="190" height="105" rx="14" class="box"/>
+  <text x="855" y="168" text-anchor="middle" class="head">RAG · Chroma</text>
+  <text x="855" y="192" text-anchor="middle" class="body">recupera fragmentos</text>
+  <text x="855" y="220" text-anchor="middle" class="status">INTEGRACIÓN PENDIENTE</text>
+
+  <rect x="760" y="380" width="190" height="105" rx="14" class="box"/>
+  <text x="855" y="415" text-anchor="middle" class="head">Gemini</text>
+  <text x="855" y="440" text-anchor="middle" class="body">genera sesión y respuesta</text>
+  <text x="855" y="465" text-anchor="middle" class="body">modelo provisional</text>
+
+  <rect x="1000" y="250" width="165" height="110" rx="14" class="todo"/>
+  <text x="1082" y="282" text-anchor="middle" class="head">Respuesta HTTP</text>
+  <text x="1082" y="307" text-anchor="middle" class="body">sesión + fuentes</text>
+  <text x="1082" y="338" text-anchor="middle" class="status">VÍA FASTAPI</text>
+
+  <path d="M200 305H242" class="arrow"/><path d="M425 305H472" class="arrow"/>
+  <path d="M685 278C720 260 723 210 752 194" class="arrow"/>
+  <path d="M685 330C720 350 720 415 752 425" class="arrow"/>
+  <path d="M855 240V372" class="arrow"/>
+  <path d="M950 432C980 420 985 350 995 330" class="arrow"/>
+  <path d="M950 190C985 190 990 270 995 280" class="arrow"/>
+  <text x="706" y="246" class="sub">contexto</text><text x="706" y="382" class="sub">prompt</text>
+
+  <rect x="260" y="500" width="240" height="100" rx="14" class="data"/>
+  <text x="380" y="535" text-anchor="middle" class="head">Memoria por sesión</text>
+  <text x="380" y="560" text-anchor="middle" class="body">RAM · session_id</text>
+  <text x="380" y="582" text-anchor="middle" class="status">IMPLEMENTADA</text>
+
+  <rect x="560" y="500" width="240" height="100" rx="14" class="data"/>
+  <text x="680" y="535" text-anchor="middle" class="head">Aprobación humana</text>
+  <text x="680" y="560" text-anchor="middle" class="body">solo al solicitar guardado</text>
+  <text x="680" y="582" text-anchor="middle" class="status">IMPLEMENTADA</text>
+
+  <rect x="860" y="500" width="240" height="100" rx="14" class="data"/>
+  <text x="980" y="535" text-anchor="middle" class="head">SQLite + trazas</text>
+  <text x="980" y="560" text-anchor="middle" class="body">sesiones · autoevaluación · JSONL</text>
+  <text x="980" y="582" text-anchor="middle" class="status">IMPLEMENTADO</text>
+
+  <path d="M582 360V470H380V492" class="arrow dash"/>
+  <path d="M582 360V492" class="arrow dash"/>
+  <path d="M800 550H852" class="arrow"/>
+  <path d="M980 500V465H685V360" class="arrow dash"/>
+  <text x="820" y="455" text-anchor="middle" class="sub">últimas 3 autoevaluaciones</text>
+
+  <rect x="40" y="635" width="1120" height="48" rx="10" fill="#fff9eb" stroke="#cc963b"/>
+  <text x="600" y="665" text-anchor="middle" class="body">Docker es requisito del capstone y está pendiente. La adaptación usa autoevaluación manual; los componentes marcados como pendientes aún deben integrarse.</text>
+</svg>
