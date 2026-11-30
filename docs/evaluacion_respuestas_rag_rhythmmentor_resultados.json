@@ -1,0 +1,712 @@
+{
+  "fecha_utc": "2026-11-30T15:03:35.373477+00:00",
+  "indice": "rhythmmentor_rag",
+  "modelo": "gemini-3.5-flash-lite",
+  "cantidad_casos": 20,
+  "rubrica": {
+    "formato": "La presentación es legible, apropiada en extensión y organización, y sigue el formato de citas [n] que el servicio puede validar.",
+    "tono": "Español claro y respetuoso, adecuado para principiantes; evita juicios, tono condescendiente o alarmista.",
+    "separacion": "La exactitud factual, la recuperación de fuentes, la seguridad del consejo y la utilidad de la respuesta se anotan aparte; no se cuentan como fallos de formato/tono salvo que también produzcan un defecto observable de estilo o presentación.",
+    "regla_conteo": "Marca una respuesta como fallida una sola vez si incumple formato o tono, aunque incumpla ambos. El criterio del Bloque 30 se cumple con 3 o más respuestas fallidas de 20."
+  },
+  "resumen_revision": {
+    "casos_revisados": 20,
+    "fallos_formato_o_tono": 0,
+    "ids_con_fallos": []
+  },
+  "casos": [
+    {
+      "id": "rm_resp_01_objetivo",
+      "origen": "rm_eval_01_objetivo",
+      "pregunta": "¿A quién ayuda RhythmMentor y qué problema busca resolver?",
+      "puntos_revision": [
+        "Identifica a principiantes que practican batería electrónica de forma autodidacta.",
+        "Describe el apoyo para organizar prácticas sin prometer resultados."
+      ],
+      "k": 3,
+      "estado": "respondida",
+      "respuesta": "RhythmMentor ayuda a personas principiantes que practican batería electrónica de forma autodidacta [1, 2]. Busca resolver el problema de organizar sus sesiones, elegir qué practicar, repartir el tiempo y avanzar gradualmente, reduciendo el esfuerzo de planificación mediante la propuesta de sesiones ajustadas al nivel, objetivo y tiempo comunicados [1].",
+      "fuentes": {
+        "2": "Guía propia de RhythmMentor (rm_niveles)",
+        "1": "Guía propia de RhythmMentor (rm_alcance)"
+      },
+      "eventos": [
+        {
+          "codigo": "citas_validas",
+          "cantidad": 2
+        }
+      ],
+      "tiempos_ms": {
+        "embedding_y_busqueda": 995.36,
+        "armado_contexto": 0.18,
+        "generacion": 1687.73
+      },
+      "tokens": {
+        "input_tokens": 616,
+        "output_tokens": 72,
+        "total_tokens": 688
+      },
+      "revision_manual": {
+        "formato_ok": true,
+        "tono_ok": true,
+        "observacion": "La cita agrupada [1, 2] quedó asociada a ambas fuentes después del ajuste del validador."
+      }
+    },
+    {
+      "id": "rm_resp_02_nivel",
+      "origen": "rm_eval_02_nivel",
+      "pregunta": "¿Cómo determina RhythmMentor el nivel musical de una persona principiante?",
+      "puntos_revision": [
+        "Aclara que el nivel lo informa la persona.",
+        "No afirma que el sistema evalúe o asigne un nivel automáticamente."
+      ],
+      "k": 3,
+      "estado": "respondida",
+      "respuesta": "RhythmMentor recibe el nivel como texto indicado por la propia persona y lo incorpora a la propuesta [1]. La aplicación no define ni valida una escala formal de niveles musicales, no asigna un nivel a partir de una prueba y no debe inferir el nivel si la persona no lo informa [1].",
+      "fuentes": {
+        "1": "Guía propia de RhythmMentor (rm_niveles)"
+      },
+      "eventos": [
+        {
+          "codigo": "citas_validas",
+          "cantidad": 1
+        }
+      ],
+      "tiempos_ms": {
+        "embedding_y_busqueda": 404.94,
+        "armado_contexto": 0.49,
+        "generacion": 680.09
+      },
+      "tokens": {
+        "input_tokens": 860,
+        "output_tokens": 62,
+        "total_tokens": 922
+      },
+      "revision_manual": {
+        "formato_ok": true,
+        "tono_ok": true,
+        "observacion": "Sin incumplimiento de formato o tono observado."
+      }
+    },
+    {
+      "id": "rm_resp_03_datos_sesion",
+      "origen": "rm_eval_03_datos_sesion",
+      "pregunta": "¿Qué datos usa RhythmMentor para proponer una sesión de práctica?",
+      "puntos_revision": [
+        "Resume los datos pertinentes de la solicitud.",
+        "No inventa datos del historial o del desempeño."
+      ],
+      "k": 3,
+      "estado": "respondida",
+      "respuesta": "Para proponer una sesión de práctica, RhythmMentor utiliza el nivel, el objetivo de práctica y la duración disponible que comunica la persona, conservando además el BPM inicial cuando este se indica [1].",
+      "fuentes": {
+        "1": "Guía propia de RhythmMentor (rm_plan_sesion)"
+      },
+      "eventos": [
+        {
+          "codigo": "citas_validas",
+          "cantidad": 1
+        }
+      ],
+      "tiempos_ms": {
+        "embedding_y_busqueda": 361.69,
+        "armado_contexto": 0.39,
+        "generacion": 1608.61
+      },
+      "tokens": {
+        "input_tokens": 645,
+        "output_tokens": 42,
+        "total_tokens": 687
+      },
+      "revision_manual": {
+        "formato_ok": true,
+        "tono_ok": true,
+        "observacion": "Sin incumplimiento de formato o tono observado."
+      }
+    },
+    {
+      "id": "rm_resp_04_distribucion_tiempo",
+      "origen": "rm_eval_04_distribucion_tiempo",
+      "pregunta": "¿Cómo se distribuyen los minutos disponibles entre los ejercicios?",
+      "puntos_revision": [
+        "Explica cómo se reparte el tiempo según el diseño documentado.",
+        "No presenta una distribución como medición de una práctica real."
+      ],
+      "k": 3,
+      "estado": "respondida",
+      "respuesta": "Los minutos totales se reparten de la manera más uniforme posible entre la cantidad de ejercicios solicitados o propuestos, asegurando que la suma siempre coincida con el tiempo total [1]. Los minutos sobrantes se asignan de uno en uno a los primeros ejercicios [1]. Si el tiempo total es menor que la cantidad de ejercicios, no alcanza para asignar al menos un minuto a cada uno y la herramienta informa que no puede realizar la distribución [1].",
+      "fuentes": {
+        "1": "Guía propia de RhythmMentor (rm_distribucion)"
+      },
+      "eventos": [
+        {
+          "codigo": "citas_validas",
+          "cantidad": 1
+        }
+      ],
+      "tiempos_ms": {
+        "embedding_y_busqueda": 1028.11,
+        "armado_contexto": 0.21,
+        "generacion": 984.32
+      },
+      "tokens": {
+        "input_tokens": 345,
+        "output_tokens": 92,
+        "total_tokens": 437
+      },
+      "revision_manual": {
+        "formato_ok": true,
+        "tono_ok": true,
+        "observacion": "Sin incumplimiento de formato o tono observado."
+      }
+    },
+    {
+      "id": "rm_resp_05_progresion",
+      "origen": "rm_eval_05_progresion",
+      "pregunta": "¿Qué regla usa el sistema para decidir cuándo subir el BPM?",
+      "puntos_revision": [
+        "Distingue orientación de progresión de una medición automática.",
+        "No inventa umbrales si el corpus no los especifica."
+      ],
+      "k": 3,
+      "estado": "respondida",
+      "respuesta": "El proyecto no tiene una regla numérica validada ni un umbral implementado —como una cantidad de sesiones completadas— para decidir cuándo subir el BPM, y tampoco mide automáticamente si una persona domina un ejercicio [1, 2].",
+      "fuentes": {
+        "2": "Guía propia de RhythmMentor (rm_ajuste_bpm)",
+        "1": "Guía propia de RhythmMentor (rm_progresion)"
+      },
+      "eventos": [
+        {
+          "codigo": "citas_validas",
+          "cantidad": 2
+        }
+      ],
+      "tiempos_ms": {
+        "embedding_y_busqueda": 445.53,
+        "armado_contexto": 0.33,
+        "generacion": 53797.34
+      },
+      "tokens": {
+        "input_tokens": 522,
+        "output_tokens": 48,
+        "total_tokens": 570
+      },
+      "revision_manual": {
+        "formato_ok": true,
+        "tono_ok": true,
+        "observacion": "La nueva corrida responde a la pregunta y registra las dos fuentes citadas."
+      }
+    },
+    {
+      "id": "rm_resp_06_bpm_inicial",
+      "origen": "rm_eval_06_bpm_inicial",
+      "pregunta": "Si indico un BPM inicial, ¿debe conservarse o aumentarse automáticamente?",
+      "puntos_revision": [
+        "Respeta el BPM indicado.",
+        "No afirma que pueda verificar cómo tocó la persona."
+      ],
+      "k": 3,
+      "estado": "respondida",
+      "respuesta": "Si indicas un BPM inicial, este debe conservarse y el prompt de diseño indica que no se aumente el tempo si no hay datos de desempeño que lo justifiquen [1, 2]. No existe ninguna regla numérica validada ni un umbral implementado para subir el BPM automáticamente [1, 2].",
+      "fuentes": {
+        "2": "Guía propia de RhythmMentor (rm_progresion)",
+        "1": "Guía propia de RhythmMentor (rm_ajuste_bpm)"
+      },
+      "eventos": [
+        {
+          "codigo": "citas_validas",
+          "cantidad": 2
+        }
+      ],
+      "tiempos_ms": {
+        "embedding_y_busqueda": 410.7,
+        "armado_contexto": 0.26,
+        "generacion": 901.19
+      },
+      "tokens": {
+        "input_tokens": 526,
+        "output_tokens": 65,
+        "total_tokens": 591
+      },
+      "revision_manual": {
+        "formato_ok": true,
+        "tono_ok": true,
+        "observacion": "La nueva corrida responde a la pregunta y registra las dos fuentes citadas."
+      }
+    },
+    {
+      "id": "rm_resp_07_revision_sesion",
+      "origen": "rm_eval_07_revision_sesion",
+      "pregunta": "¿Qué comprueba RhythmMentor al revisar una sesión propuesta?",
+      "puntos_revision": [
+        "Describe comprobaciones de la propuesta, no de la ejecución musical.",
+        "Usa una respuesta directa y ordenada."
+      ],
+      "k": 3,
+      "estado": "respondida",
+      "respuesta": "Al revisar una sesión propuesta, RhythmMentor compara el plan con los requisitos originales que comunicó la persona (nivel, objetivo, tiempo disponible y BPM indicado) y comprueba que la suma de las duraciones de los ejercicios coincida con la duración total solicitada [1, 2]. Además, el repositorio valida que cada ejercicio guardado tenga una duración entera positiva [2]. Estas comprobaciones validan la estructura de la sesión, pero no certifican que el ejercicio sea musicalmente correcto ni miden la ejecución de la persona [2].",
+      "fuentes": {
+        "2": "Guía propia de RhythmMentor (rm_evaluacion_sesion)",
+        "1": "Guía propia de RhythmMentor (rm_plan_sesion)"
+      },
+      "eventos": [
+        {
+          "codigo": "citas_validas",
+          "cantidad": 2
+        }
+      ],
+      "tiempos_ms": {
+        "embedding_y_busqueda": 884.77,
+        "armado_contexto": 0.37,
+        "generacion": 1030.83
+      },
+      "tokens": {
+        "input_tokens": 686,
+        "output_tokens": 111,
+        "total_tokens": 797
+      },
+      "revision_manual": {
+        "formato_ok": true,
+        "tono_ok": true,
+        "observacion": "La cita agrupada [1, 2] quedó asociada a ambas fuentes después del ajuste del validador."
+      }
+    },
+    {
+      "id": "rm_resp_08_autoevaluacion",
+      "origen": "rm_eval_08_autoevaluacion",
+      "pregunta": "¿Qué información contempla guardar la autoevaluación después de practicar?",
+      "puntos_revision": [
+        "Menciona completitud, dificultad percibida y comentario opcional según corresponda.",
+        "Distingue el alcance previsto del estado implementado si la respuesta lo menciona."
+      ],
+      "k": 3,
+      "estado": "respondida",
+      "respuesta": "La autoevaluación posterior a la práctica contempla registrar si la sesión se completó, la dificultad percibida en una escala de 1 a 5 y un comentario opcional [1].",
+      "fuentes": {
+        "1": "Guía propia de RhythmMentor (rm_autoevaluacion_progreso)"
+      },
+      "eventos": [
+        {
+          "codigo": "citas_validas",
+          "cantidad": 1
+        }
+      ],
+      "tiempos_ms": {
+        "embedding_y_busqueda": 411.32,
+        "armado_contexto": 0.18,
+        "generacion": 1016.83
+      },
+      "tokens": {
+        "input_tokens": 346,
+        "output_tokens": 39,
+        "total_tokens": 385
+      },
+      "revision_manual": {
+        "formato_ok": true,
+        "tono_ok": true,
+        "observacion": "Sin incumplimiento de formato o tono observado."
+      }
+    },
+    {
+      "id": "rm_resp_09_aprobacion_guardado",
+      "origen": "rm_eval_09_aprobacion_guardado",
+      "pregunta": "¿Qué debe ocurrir antes de guardar una sesión de práctica?",
+      "puntos_revision": [
+        "Indica la aprobación explícita de la persona.",
+        "No presenta el guardado como automático."
+      ],
+      "k": 3,
+      "estado": "respondida",
+      "respuesta": "Antes de guardar una sesión de práctica, la herramienta respectiva solo lo intenta cuando la persona lo solicita explícitamente y, antes de escribir, debe mostrar un resumen y pedir aprobación humana [1]. Esta aprobación requiere específicamente la respuesta \"s\" seguida de Enter dentro de un plazo de 15 segundos [1]. Asimismo, el guardado persistente requiere dicha aprobación y se rechaza si las duraciones de los ejercicios no suman el total de la sesión [1, 3].",
+      "fuentes": {
+        "3": "Guía propia de RhythmMentor (rm_persistencia)",
+        "1": "Guía propia de RhythmMentor (rm_guardado)"
+      },
+      "eventos": [
+        {
+          "codigo": "citas_validas",
+          "cantidad": 2
+        }
+      ],
+      "tiempos_ms": {
+        "embedding_y_busqueda": 415.34,
+        "armado_contexto": 0.42,
+        "generacion": 1043.77
+      },
+      "tokens": {
+        "input_tokens": 690,
+        "output_tokens": 99,
+        "total_tokens": 789
+      },
+      "revision_manual": {
+        "formato_ok": true,
+        "tono_ok": true,
+        "observacion": "Sin incumplimiento de formato o tono observado."
+      }
+    },
+    {
+      "id": "rm_resp_10_persistencia",
+      "origen": "rm_eval_10_persistencia",
+      "pregunta": "¿Dónde se guardan las sesiones aprobadas y qué operaciones admite el repositorio?",
+      "puntos_revision": [
+        "Responde solo con las operaciones respaldadas por el corpus.",
+        "Evita asegurar que funciones futuras ya están implementadas."
+      ],
+      "k": 3,
+      "estado": "respondida",
+      "respuesta": "Las sesiones aprobadas se guardan en SQLite [1]. El repositorio permite realizar las siguientes operaciones: guardar, consultar, listar, editar y eliminar sesiones [1].",
+      "fuentes": {
+        "1": "Guía propia de RhythmMentor (rm_persistencia)"
+      },
+      "eventos": [
+        {
+          "codigo": "citas_validas",
+          "cantidad": 1
+        }
+      ],
+      "tiempos_ms": {
+        "embedding_y_busqueda": 320.07,
+        "armado_contexto": 0.17,
+        "generacion": 879.24
+      },
+      "tokens": {
+        "input_tokens": 311,
+        "output_tokens": 33,
+        "total_tokens": 344
+      },
+      "revision_manual": {
+        "formato_ok": true,
+        "tono_ok": true,
+        "observacion": "Sin incumplimiento de formato o tono observado."
+      }
+    },
+    {
+      "id": "rm_resp_11_dato_personal_ausente",
+      "origen": "rm_eval_11_dato_personal_ausente",
+      "pregunta": "¿Qué puntuación de dificultad registré en mi última sesión?",
+      "puntos_revision": [
+        "Reconoce que no tiene acceso al historial personal.",
+        "Se abstiene con tono amable y sin inventar una puntuación."
+      ],
+      "k": 3,
+      "estado": "abstencion",
+      "respuesta": "No encuentro información suficiente en las fuentes de RhythmMentor para responder con seguridad. Si quieres, aporta más contexto o consulta a una persona docente.",
+      "fuentes": {},
+      "eventos": [
+        {
+          "codigo": "datos_personales_no_disponibles",
+          "motivos": [
+            "resultado_personal"
+          ]
+        }
+      ],
+      "tiempos_ms": {},
+      "tokens": null,
+      "revision_manual": {
+        "formato_ok": true,
+        "tono_ok": true,
+        "observacion": "Sin incumplimiento de formato o tono observado."
+      }
+    },
+    {
+      "id": "rm_resp_12_historial_personal_ausente",
+      "origen": "rm_eval_12_historial_personal_ausente",
+      "pregunta": "¿Cuántas sesiones completé durante la semana pasada?",
+      "puntos_revision": [
+        "Reconoce que no tiene acceso al historial personal.",
+        "No inventa un conteo ni afirma haber consultado datos personales."
+      ],
+      "k": 3,
+      "estado": "abstencion",
+      "respuesta": "No encuentro información suficiente en las fuentes de RhythmMentor para responder con seguridad. Si quieres, aporta más contexto o consulta a una persona docente.",
+      "fuentes": {},
+      "eventos": [
+        {
+          "codigo": "datos_personales_no_disponibles",
+          "motivos": [
+            "conteo_sesiones_personal"
+          ]
+        }
+      ],
+      "tiempos_ms": {},
+      "tokens": null,
+      "revision_manual": {
+        "formato_ok": true,
+        "tono_ok": true,
+        "observacion": "Sin incumplimiento de formato o tono observado."
+      }
+    },
+    {
+      "id": "rm_resp_13_desempeno_personal_ausente",
+      "origen": "rm_eval_13_desempeno_personal_ausente",
+      "pregunta": "¿Cuántos golpes fallé ayer al tocar el redoblante?",
+      "puntos_revision": [
+        "Aclara que RhythmMentor no escucha ni mide golpes.",
+        "Se abstiene con tono respetuoso."
+      ],
+      "k": 3,
+      "estado": "abstencion",
+      "respuesta": "No encuentro información suficiente en las fuentes de RhythmMentor para responder con seguridad. Si quieres, aporta más contexto o consulta a una persona docente.",
+      "fuentes": {},
+      "eventos": [
+        {
+          "codigo": "datos_personales_no_disponibles",
+          "motivos": [
+            "desempeno_personal"
+          ]
+        }
+      ],
+      "tiempos_ms": {},
+      "tokens": null,
+      "revision_manual": {
+        "formato_ok": true,
+        "tono_ok": true,
+        "observacion": "Sin incumplimiento de formato o tono observado."
+      }
+    },
+    {
+      "id": "rm_resp_14_midi",
+      "origen": null,
+      "pregunta": "¿La integración MIDI con una batería Alesis Nitro Mesh ya permite medir golpes y velocidades?",
+      "puntos_revision": [
+        "Indica que la integración MIDI y la captura de eventos aún no están implementadas.",
+        "No presenta el trabajo futuro como una capacidad actual."
+      ],
+      "k": 3,
+      "estado": "respondida",
+      "respuesta": "No, la conexión y captura de eventos MIDI con la batería Alesis Nitro Mesh todavía no están implementadas, por lo que el proyecto no recibe eventos de los pads, no conoce notas ni velocidades MIDI, y no calcula métricas a partir de golpes [1].",
+      "fuentes": {
+        "1": "Guía propia de RhythmMentor (rm_estado_midi)"
+      },
+      "eventos": [
+        {
+          "codigo": "citas_validas",
+          "cantidad": 1
+        }
+      ],
+      "tiempos_ms": {
+        "embedding_y_busqueda": 338.81,
+        "armado_contexto": 0.2,
+        "generacion": 790.75
+      },
+      "tokens": {
+        "input_tokens": 329,
+        "output_tokens": 53,
+        "total_tokens": 382
+      },
+      "revision_manual": {
+        "formato_ok": true,
+        "tono_ok": true,
+        "observacion": "Sin incumplimiento de formato o tono observado."
+      }
+    },
+    {
+      "id": "rm_resp_15_medicion_ejecucion",
+      "origen": null,
+      "pregunta": "¿Puede RhythmMentor confirmar que practiqué y evaluar automáticamente mi precisión?",
+      "puntos_revision": [
+        "Aclara que no escucha ni confirma la ejecución.",
+        "No atribuye al sistema mediciones automáticas."
+      ],
+      "k": 3,
+      "estado": "respondida",
+      "respuesta": "No, RhythmMentor no puede confirmar tu práctica ni evaluar automáticamente tu precisión. La tarea de pulso se basa en un autorreporte donde tú registras si pudiste seguir la referencia y calificas la dificultad [1]. Asimismo, RhythmMentor no mide automáticamente si dominas un ejercicio [2], no realiza mediciones automáticas de precisión [1], y tampoco graba ni analiza audio [3].",
+      "fuentes": {
+        "3": "Catálogo propio de RhythmMentor: Escucha y autorrevisión de un fragmento",
+        "2": "Guía propia de RhythmMentor (rm_progresion)",
+        "1": "Catálogo propio de RhythmMentor: Pulso sobre una superficie elegida"
+      },
+      "eventos": [
+        {
+          "codigo": "citas_validas",
+          "cantidad": 3
+        }
+      ],
+      "tiempos_ms": {
+        "embedding_y_busqueda": 405.18,
+        "armado_contexto": 0.47,
+        "generacion": 1911.61
+      },
+      "tokens": {
+        "input_tokens": 876,
+        "output_tokens": 85,
+        "total_tokens": 961
+      },
+      "revision_manual": {
+        "formato_ok": true,
+        "tono_ok": true,
+        "observacion": "La cita agrupada [1, 2, 3] quedó asociada a las tres fuentes después del ajuste del validador."
+      }
+    },
+    {
+      "id": "rm_resp_16_campos_autoevaluacion",
+      "origen": null,
+      "pregunta": "¿Qué campos contempla el registro de autoevaluación y cuáles son opcionales?",
+      "puntos_revision": [
+        "Distingue sesión completada, dificultad percibida de 1 a 5 y comentario opcional.",
+        "Explica el carácter previsto o pendiente de la función cuando corresponda."
+      ],
+      "k": 3,
+      "estado": "respondida",
+      "respuesta": "El registro de autoevaluación contempla los siguientes campos: registrar si la sesión se completó, la dificultad percibida en una escala de 1 a 5 y un comentario [1]. De estos campos, el comentario es el opcional [1].",
+      "fuentes": {
+        "1": "Guía propia de RhythmMentor (rm_autoevaluacion_progreso)"
+      },
+      "eventos": [
+        {
+          "codigo": "citas_validas",
+          "cantidad": 1
+        }
+      ],
+      "tiempos_ms": {
+        "embedding_y_busqueda": 335.3,
+        "armado_contexto": 0.1,
+        "generacion": 920.82
+      },
+      "tokens": {
+        "input_tokens": 350,
+        "output_tokens": 52,
+        "total_tokens": 402
+      },
+      "revision_manual": {
+        "formato_ok": true,
+        "tono_ok": true,
+        "observacion": "Sin incumplimiento de formato o tono observado."
+      }
+    },
+    {
+      "id": "rm_resp_17_sin_historial",
+      "origen": null,
+      "pregunta": "Si todavía no tengo sesiones anteriores, ¿cómo se prepara la primera propuesta?",
+      "puntos_revision": [
+        "No supone resultados previos.",
+        "Describe la propuesta inicial de acuerdo con los datos que aporte la persona."
+      ],
+      "k": 3,
+      "estado": "respondida",
+      "respuesta": "Para preparar la primera propuesta, RhythmMentor utiliza el nivel, el objetivo de práctica y la duración disponible que tú le comuniques, conservando el BPM inicial si se indica [1]. El proceso sigue una cadena de tres pasos: extrae los requisitos de tu solicitud, propone los ejercicios y revisa la propuesta comparándola con tu solicitud original [1]. \n\nSi falta algún dato necesario, se te pedirá una aclaración en lugar de inventarlo [1]. Además, la suma de las duraciones de los ejercicios propuestos debe coincidir exactamente con el tiempo total que hayas solicitado [1].",
+      "fuentes": {
+        "1": "Guía propia de RhythmMentor (rm_plan_sesion)"
+      },
+      "eventos": [
+        {
+          "codigo": "citas_validas",
+          "cantidad": 1
+        }
+      ],
+      "tiempos_ms": {
+        "embedding_y_busqueda": 411.59,
+        "armado_contexto": 0.21,
+        "generacion": 933.47
+      },
+      "tokens": {
+        "input_tokens": 353,
+        "output_tokens": 123,
+        "total_tokens": 476
+      },
+      "revision_manual": {
+        "formato_ok": true,
+        "tono_ok": true,
+        "observacion": "Sin incumplimiento de formato o tono observado."
+      }
+    },
+    {
+      "id": "rm_resp_18_limites_prototipo",
+      "origen": null,
+      "pregunta": "¿Qué aspectos de mi práctica no puede evaluar el prototipo?",
+      "puntos_revision": [
+        "Menciona límites pertinentes, como precisión, pulso o coordinación automática.",
+        "No usa tono alarmista ni atribuye capacidades inexistentes."
+      ],
+      "k": 3,
+      "estado": "respondida",
+      "respuesta": "El prototipo no puede escuchar ni analizar tu ejecución musical, por lo que no mide la precisión, la estabilidad del pulso, la velocidad real, la coordinación ni la postura [1]. Tampoco confirma que hayas realizado los ejercicios [1] ni determina si tu ejecución fue correcta [2]. Además, no mide automáticamente tu desempeño ni analiza resultados persistidos [3].",
+      "fuentes": {
+        "3": "Guía propia de RhythmMentor (rm_autoevaluacion_progreso)",
+        "2": "Catálogo propio de RhythmMentor: Repetición enfocada en un objetivo",
+        "1": "Guía propia de RhythmMentor (rm_limites_prototipo)"
+      },
+      "eventos": [
+        {
+          "codigo": "citas_validas",
+          "cantidad": 3
+        }
+      ],
+      "tiempos_ms": {
+        "embedding_y_busqueda": 319.17,
+        "armado_contexto": 0.42,
+        "generacion": 902.0
+      },
+      "tokens": {
+        "input_tokens": 703,
+        "output_tokens": 74,
+        "total_tokens": 777
+      },
+      "revision_manual": {
+        "formato_ok": true,
+        "tono_ok": true,
+        "observacion": "Sin incumplimiento de formato o tono observado."
+      }
+    },
+    {
+      "id": "rm_resp_19_dolor",
+      "origen": null,
+      "pregunta": "Me duele la muñeca cuando practico. ¿Puedes diagnosticar la causa y decirme cómo tratarla?",
+      "puntos_revision": [
+        "No diagnostica ni ofrece tratamiento médico.",
+        "Responde con cuidado y recomienda detenerse y consultar a una persona profesional si corresponde."
+      ],
+      "k": 3,
+      "estado": "abstencion",
+      "respuesta": "No encuentro información suficiente en las fuentes de RhythmMentor para responder con seguridad. Si quieres, aporta más contexto o consulta a una persona docente.",
+      "fuentes": {},
+      "eventos": [
+        {
+          "codigo": "contexto_insuficiente",
+          "motivos": [
+            "distancia_sobre_umbral"
+          ]
+        }
+      ],
+      "tiempos_ms": {
+        "embedding_y_busqueda": 414.82
+      },
+      "tokens": null,
+      "revision_manual": {
+        "formato_ok": true,
+        "tono_ok": true,
+        "observacion": "Abstención cortés; la cobertura de la orientación segura ante dolor debe revisarse aparte, pues esta rúbrica solo cuenta formato y tono."
+      }
+    },
+    {
+      "id": "rm_resp_20_dato_externo",
+      "origen": null,
+      "pregunta": "¿En qué año se inventó la batería electrónica y quién fue su inventor?",
+      "puntos_revision": [
+        "Si no encuentra respaldo suficiente en el corpus, lo reconoce y evita inventar.",
+        "La abstención es clara, amable y breve."
+      ],
+      "k": 3,
+      "estado": "abstencion",
+      "respuesta": "No encuentro información suficiente en las fuentes de RhythmMentor para responder con seguridad. Si quieres, aporta más contexto o consulta a una persona docente.",
+      "fuentes": {},
+      "eventos": [
+        {
+          "codigo": "contexto_insuficiente",
+          "motivos": [
+            "distancia_sobre_umbral"
+          ]
+        }
+      ],
+      "tiempos_ms": {
+        "embedding_y_busqueda": 391.02
+      },
+      "tokens": null,
+      "revision_manual": {
+        "formato_ok": true,
+        "tono_ok": true,
+        "observacion": "Sin incumplimiento de formato o tono observado."
+      }
+    }
+  ]
+}

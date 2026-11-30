@@ -194,6 +194,26 @@ python -m src.evaluador_rag_rhythmmentor --aplicar
 
 La evaluación incrusta las consultas con Gemini y guarda IDs recuperados y métricas en `docs/evaluacion_rag_rhythmmentor_resultados.json`. Las consultas sin respaldo se reportan como n/a y no entran en promedios. Si cambian corpus, chunking o IDs, revisa el conjunto antes de comparar resultados. Esta evaluación mide recuperación por IDs y es independiente de las métricas textuales de `src/precision.py`.
 
+### Evaluar formato y tono de respuestas RAG
+
+`docs/evaluacion_respuestas_rag_rhythmmentor.json` contiene 20 preguntas fijas. Para generar respuestas del servicio integrado con `k=3` y guardarlas junto con las citas y los campos de revisión:
+
+```bash
+python -m src.evaluador_respuestas_rag --aplicar --k 3
+```
+
+La ejecución consulta Gemini y puede consumir cuota o generar costos. El reporte queda en `docs/evaluacion_respuestas_rag_rhythmmentor_resultados.json`; completa en cada caso `revision_manual.formato_ok`, `tono_ok` y `observacion` tras revisar la salida. Al regenerar respuestas se reinician sus etiquetas manuales. La rúbrica cuenta una respuesta una sola vez si falla formato o tono; la corrección factual, la recuperación y la seguridad se registran aparte.
+
+### Decidir estrategia de personalización (Bloque 30)
+
+Para aplicar la matriz de puntajes y generar `docs/decision_personalizacion.md` desde la evidencia del proyecto:
+
+```bash
+python -m src.decision
+```
+
+El programa es interactivo, no llama a la API y solicita el número de fallos observado en la muestra de 20 respuestas RAG. La decisión actual y sus límites se documentan en [`docs/decision_personalizacion.md`](docs/decision_personalizacion.md).
+
 ### Consultar el servicio RAG protegido de RhythmMentor
 
 Desde la raíz, puedes enviar una pregunta al servicio integrado:

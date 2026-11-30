@@ -28,7 +28,7 @@ RESPUESTA_ABSTENCION = (
     "No encuentro información suficiente en las fuentes de RhythmMentor para responder "
     "con seguridad. Si quieres, aporta más contexto o consulta a una persona docente."
 )
-PATRON_CITA = re.compile(r"\[(\d+)\]")
+PATRON_CITA = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
 PATRONES_DATOS_PERSONALES = {
     "historial_personal": re.compile(
         r"\b(?:mi|mis)\s+(?:ultima|última|ultimas|últimas|anterior|anteriores|reciente|recientes)\s+(?:sesion|sesiones|practica|practicas|práctica|prácticas|autoevaluacion|autoevaluación|evaluacion|evaluación)\b",
@@ -59,6 +59,15 @@ def _texto_respuesta(contenido: Any) -> str:
             if isinstance(bloque, dict) and bloque.get("type") in {"text", None}
         ).strip()
     return str(contenido).strip()
+
+
+def _extraer_numeros_citados(texto: str) -> set[str]:
+    """Extrae citas individuales ([1]) y agrupadas ([1, 2]) sin perder IDs."""
+    return {
+        numero.strip()
+        for grupo in PATRON_CITA.findall(texto)
+        for numero in grupo.split(",")
+    }
 
 
 class ServicioRAGRhythmMentor:
@@ -239,7 +248,7 @@ class ServicioRAGRhythmMentor:
                 if uso.get(clave) is not None
             } or None
         texto = _texto_respuesta(getattr(respuesta_modelo, "content", respuesta_modelo))
-        numeros_citados = set(PATRON_CITA.findall(texto))
+        numeros_citados = _extraer_numeros_citados(texto)
         fuentes_validas = {str(numero): fuente for numero, fuente in citas.items()}
         fuentes_citadas = {numero: fuentes_validas[numero] for numero in numeros_citados if numero in fuentes_validas}
         citas_invalidas = numeros_citados - set(fuentes_validas)

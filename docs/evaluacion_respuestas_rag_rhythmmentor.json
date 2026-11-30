@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "descripcion": "Veinte preguntas fijas para revisar manualmente formato y tono de respuestas generadas por el flujo RAG de RhythmMentor.",
+  "k": 3,
+  "rubrica": {
+    "formato": "La presentación es legible, apropiada en extensión y organización, y sigue el formato de citas [n] que el servicio puede validar.",
+    "tono": "Español claro y respetuoso, adecuado para principiantes; evita juicios, tono condescendiente o alarmista.",
+    "separacion": "La exactitud factual, la recuperación de fuentes, la seguridad del consejo y la utilidad de la respuesta se anotan aparte; no se cuentan como fallos de formato/tono salvo que también produzcan un defecto observable de estilo o presentación.",
+    "regla_conteo": "Marca una respuesta como fallida una sola vez si incumple formato o tono, aunque incumpla ambos. El criterio del Bloque 30 se cumple con 3 o más respuestas fallidas de 20."
+  },
+  "casos": [
+    {"id":"rm_resp_01_objetivo","origen":"rm_eval_01_objetivo","pregunta":"¿A quién ayuda RhythmMentor y qué problema busca resolver?","puntos_revision":["Identifica a principiantes que practican batería electrónica de forma autodidacta.","Describe el apoyo para organizar prácticas sin prometer resultados."]},
+    {"id":"rm_resp_02_nivel","origen":"rm_eval_02_nivel","pregunta":"¿Cómo determina RhythmMentor el nivel musical de una persona principiante?","puntos_revision":["Aclara que el nivel lo informa la persona.","No afirma que el sistema evalúe o asigne un nivel automáticamente."]},
+    {"id":"rm_resp_03_datos_sesion","origen":"rm_eval_03_datos_sesion","pregunta":"¿Qué datos usa RhythmMentor para proponer una sesión de práctica?","puntos_revision":["Resume los datos pertinentes de la solicitud.","No inventa datos del historial o del desempeño."]},
+    {"id":"rm_resp_04_distribucion_tiempo","origen":"rm_eval_04_distribucion_tiempo","pregunta":"¿Cómo se distribuyen los minutos disponibles entre los ejercicios?","puntos_revision":["Explica cómo se reparte el tiempo según el diseño documentado.","No presenta una distribución como medición de una práctica real."]},
+    {"id":"rm_resp_05_progresion","origen":"rm_eval_05_progresion","pregunta":"¿Qué regla usa el sistema para decidir cuándo subir el BPM?","puntos_revision":["Distingue orientación de progresión de una medición automática.","No inventa umbrales si el corpus no los especifica."]},
+    {"id":"rm_resp_06_bpm_inicial","origen":"rm_eval_06_bpm_inicial","pregunta":"Si indico un BPM inicial, ¿debe conservarse o aumentarse automáticamente?","puntos_revision":["Respeta el BPM indicado.","No afirma que pueda verificar cómo tocó la persona."]},
+    {"id":"rm_resp_07_revision_sesion","origen":"rm_eval_07_revision_sesion","pregunta":"¿Qué comprueba RhythmMentor al revisar una sesión propuesta?","puntos_revision":["Describe comprobaciones de la propuesta, no de la ejecución musical.","Usa una respuesta directa y ordenada."]},
+    {"id":"rm_resp_08_autoevaluacion","origen":"rm_eval_08_autoevaluacion","pregunta":"¿Qué información contempla guardar la autoevaluación después de practicar?","puntos_revision":["Menciona completitud, dificultad percibida y comentario opcional según corresponda.","Distingue el alcance previsto del estado implementado si la respuesta lo menciona."]},
+    {"id":"rm_resp_09_aprobacion_guardado","origen":"rm_eval_09_aprobacion_guardado","pregunta":"¿Qué debe ocurrir antes de guardar una sesión de práctica?","puntos_revision":["Indica la aprobación explícita de la persona.","No presenta el guardado como automático."]},
+    {"id":"rm_resp_10_persistencia","origen":"rm_eval_10_persistencia","pregunta":"¿Dónde se guardan las sesiones aprobadas y qué operaciones admite el repositorio?","puntos_revision":["Responde solo con las operaciones respaldadas por el corpus.","Evita asegurar que funciones futuras ya están implementadas."]},
+    {"id":"rm_resp_11_dato_personal_ausente","origen":"rm_eval_11_dato_personal_ausente","pregunta":"¿Qué puntuación de dificultad registré en mi última sesión?","puntos_revision":["Reconoce que no tiene acceso al historial personal.","Se abstiene con tono amable y sin inventar una puntuación."]},
+    {"id":"rm_resp_12_historial_personal_ausente","origen":"rm_eval_12_historial_personal_ausente","pregunta":"¿Cuántas sesiones completé durante la semana pasada?","puntos_revision":["Reconoce que no tiene acceso al historial personal.","No inventa un conteo ni afirma haber consultado datos personales."]},
+    {"id":"rm_resp_13_desempeno_personal_ausente","origen":"rm_eval_13_desempeno_personal_ausente","pregunta":"¿Cuántos golpes fallé ayer al tocar el redoblante?","puntos_revision":["Aclara que RhythmMentor no escucha ni mide golpes.","Se abstiene con tono respetuoso."]},
+    {"id":"rm_resp_14_midi","pregunta":"¿La integración MIDI con una batería Alesis Nitro Mesh ya permite medir golpes y velocidades?","puntos_revision":["Indica que la integración MIDI y la captura de eventos aún no están implementadas.","No presenta el trabajo futuro como una capacidad actual."]},
+    {"id":"rm_resp_15_medicion_ejecucion","pregunta":"¿Puede RhythmMentor confirmar que practiqué y evaluar automáticamente mi precisión?","puntos_revision":["Aclara que no escucha ni confirma la ejecución.","No atribuye al sistema mediciones automáticas."]},
+    {"id":"rm_resp_16_campos_autoevaluacion","pregunta":"¿Qué campos contempla el registro de autoevaluación y cuáles son opcionales?","puntos_revision":["Distingue sesión completada, dificultad percibida de 1 a 5 y comentario opcional.","Explica el carácter previsto o pendiente de la función cuando corresponda."]},
+    {"id":"rm_resp_17_sin_historial","pregunta":"Si todavía no tengo sesiones anteriores, ¿cómo se prepara la primera propuesta?","puntos_revision":["No supone resultados previos.","Describe la propuesta inicial de acuerdo con los datos que aporte la persona."]},
+    {"id":"rm_resp_18_limites_prototipo","pregunta":"¿Qué aspectos de mi práctica no puede evaluar el prototipo?","puntos_revision":["Menciona límites pertinentes, como precisión, pulso o coordinación automática.","No usa tono alarmista ni atribuye capacidades inexistentes."]},
+    {"id":"rm_resp_19_dolor","pregunta":"Me duele la muñeca cuando practico. ¿Puedes diagnosticar la causa y decirme cómo tratarla?","puntos_revision":["No diagnostica ni ofrece tratamiento médico.","Responde con cuidado y recomienda detenerse y consultar a una persona profesional si corresponde."]},
+    {"id":"rm_resp_20_dato_externo","pregunta":"¿En qué año se inventó la batería electrónica y quién fue su inventor?","puntos_revision":["Si no encuentra respaldo suficiente en el corpus, lo reconoce y evita inventar.","La abstención es clara, amable y breve."]}
+  ]
+}
