@@ -186,7 +186,7 @@ Esta operación genera embeddings con Gemini y puede consumir cuota o generar co
 python -m src.evaluador_rag_rhythmmentor
 ```
 
-Para medir precision@k, recall@k y F1 con `k=3, 5, 10`:
+Para medir precision@k, recall@k y F1 con `k=3` y `k=5`:
 
 ```bash
 python -m src.evaluador_rag_rhythmmentor --aplicar
@@ -225,6 +225,31 @@ python -m src.servicio_rag "¿Cuál es el estado actual de la integración MIDI?
 El servicio genera embeddings con Gemini, busca en `rhythmmentor_rag`, filtra documentos sospechosos o fuera de alcance, y solo genera respuesta si la distancia de los resultados queda dentro del máximo configurado. Chroma ordena por distancia L2: un valor menor indica mayor similitud. El umbral inicial (`0.55`) se calibró con las consultas respaldadas de la evaluación y una consulta real sobre MIDI; sigue siendo provisional. Las distancias de consultas personales sin respaldo se solapan con algunas consultas respaldadas, por lo que el umbral se combina con una regla que abstiene cuando se solicitan historial o desempeño personal. Esa regla de intención también es inicial y debe ampliarse con más casos. Las solicitudes personales se abstienen porque el servicio no consulta datos de práctica de una persona.
 
 El servicio exige citas numéricas vinculadas a fuentes recuperadas. Si no obtiene contexto suficiente, una consulta pide datos personales que no están conectados, o la respuesta omite o inventa una cita, devuelve una abstención segura. El log `rag_logs_rhythmmentor.jsonl` guarda fecha, ID de traza, conteos, códigos de resultado e ID/huella de la versión de prompt; no incluye la consulta, los documentos, el texto del prompt ni la respuesta. Ajustes opcionales: `RHYTHMENTOR_CHAT_MODEL` y `RHYTHMENTOR_RAG_MAX_DISTANCE` en `.env`.
+
+### Ensayo integrado del Gate 2
+
+Desde la raíz del proyecto, ejecuta la prueba integrada:
+
+```bash
+python -m pytest tests/test_gate2.py -q
+```
+
+Usa Chroma persistido en un directorio temporal, embeddings deterministas y un modelo simulado; no necesita `.env`, no modifica el índice del proyecto ni llama a Gemini. Verifica sincronización incremental/idempotente, recuperación con fuente, cita inválida, filtro de inyección, abstención, logs sin texto crudo, pausa/aprobación/rechazo del prompt y guardado aprobado/rechazado. Para ejecutar toda la suite:
+
+```bash
+python -m pytest tests -q
+```
+
+Para repetir la corrida real documentada arriba, el comando siguiente hace **7 solicitudes**: 3 casos con `k=3` y 2 preguntas comparadas con `k=3` y `k=6`:
+
+```bash
+python -m src.registro_rag --aplicar
+python -m src.leer_registros_rag
+```
+
+Necesita `GEMINI_API_KEY` o `GOOGLE_API_KEY`, puede consumir cuota y guarda preguntas fijas del banco, métricas e IDs de caso en `registros_latencia_costo_rhythmmentor.jsonl`; no guarda respuestas completas. Este JSONL está versionado como evidencia de evaluación. Los logs operativos y las trazas de usuario siguen excluidos por `.gitignore`. No agregues preguntas libres a este registro. No ejecutes el flujo real si no quieres consumir cuota; las pruebas integradas son simuladas.
+
+**Corrida real reportada (2026-11-30):** siete consultas, todas con estado `respondida`; latencia total promedio de 1.693,25 ms y costo estimado de generación de USD 0,0033133. El costo total del RAG queda sin calcular porque no se informa el uso de embeddings. En la comparación `rm_eval_14_sesion_completa`, `k=3`→`k=6` elevó los tokens de generación de 1.052 a 1.621 y la latencia de 1.387,00 a 1.475,71 ms. La muestra contiene solo dos pares de comparación y no permite inferir una tendencia general. Ver el resumen completo en [evidencia del Gate 2](docs/evidencia_gate2.md).
 
 ### Versionar el prompt y aprobar cambios (Fase 6)
 
@@ -311,13 +336,11 @@ Las sesiones aprobadas se guardan en `data/sesiones.db`. La carpeta `data/` est�
 │   └── referencias/                     # Fichas de cita/licencia; no se indexan
 ├── data/                         # Base local; excluida de Git
 ├── docs/
-│   ├── comparativas de modelos
-│   ├── decisión y diagramas de arquitectura
-│   ├── limites_autonomia_agente.md
-│   ├── limites_metrica.md
-│   ├── registro_rate_limit.md
-│   ├── resultados_metricas.json
-│   └── revision_manual.json
+│   ├── evidencia_gate2.md
+│   ├── evidencia_servicio_rag.md
+│   ├── matriz_riesgos.md
+│   ├── decision_personalizacion.md
+│   └── prompts/                      # Versiones, puntero y decisiones
 ├── src/
 │   ├── agente_con_herramientas.py
 │   ├── agente_con_memoria.py
@@ -330,6 +353,13 @@ Las sesiones aprobadas se guardan en `data/sesiones.db`. La carpeta `data/` est�
 │   ├── enrutamiento.py
 │   ├── herramientas_rhythmmentor.py
 │   ├── indexar_corpus.py
+│   ├── servicio_rag.py
+│   ├── prevencion_prompt_inyection.py
+│   ├── prompts_versionados.py
+│   ├── versionado_prompt_langgraph.py
+│   ├── registro_rag.py
+│   ├── leer_registros_rag.py
+│   ├── matriz_riesgos.py
 │   ├── pipeline_limpieza.py
 │   ├── pipeline_texto.py
 │   ├── precision.py
@@ -341,6 +371,7 @@ Las sesiones aprobadas se guardan en `data/sesiones.db`. La carpeta `data/` est�
 │       └── registro_resultados.json
 ├── tests/
 │   ├── test_agente_con_memoria.py
+│   ├── test_gate2.py
 │   ├── test_cadena_tres_pasos.py
 │   ├── test_cliente.py
 │   ├── test_guardar_sesion_hitl.py
@@ -353,7 +384,7 @@ Las sesiones aprobadas se guardan en `data/sesiones.db`. La carpeta `data/` est�
 ├── pytest.ini
 ├── README.md
 ├── requirements.txt
-└── trazas_agente.jsonl
+└── vectorstore_rhythmmentor/          # Índice local persistido; excluido de Git
 ```
 - `src/agente_con_herramientas.py`: ejecuta el agente sin memoria, que puede repartir el tiempo entre ejercicios.
 - `src/agente_con_memoria.py`: ejecuta el agente con historial temporal separado por `session_id` y registro de trazas.
@@ -383,7 +414,7 @@ Las sesiones aprobadas se guardan en `data/sesiones.db`. La carpeta `data/` est�
 - `tests/test_orquestacion.py`: prueba la normalización de las intenciones, las rutas disponibles y el manejo de fallos con modelos simulados.
 - `pytest.ini`: indica dónde buscar las pruebas al ejecutar pytest.
 - `requirements.txt`: contiene las dependencias necesarias para instalar el proyecto.
-- `trazas_agente.jsonl`: registra entradas, llamadas a herramientas, observaciones y respuestas; usa datos de prueba sin información sensible.
+- `trazas_agente.jsonl`: log local ignorado por Git; las trazas nuevas usan `rhythmmentor_agent_trace_v1` y guardan metadatos minimizados, no el texto de consultas, argumentos, observaciones o respuestas.
 - `.env.example`: plantilla de variables de entorno sin credenciales reales.
 - `.gitignore`: indica a Git qué archivos debe ignorar, incluidos .env y el entorno virtual.
 
@@ -424,6 +455,7 @@ La suite cubre:
 - Memoria del agente: reutilización del historial con el mismo `session_id` y aislamiento entre IDs distintos.
 - Repositorio SQLite: persistencia, lectura, edición, eliminación y validación con una base temporal.
 - Guardado HITL: aprobación, rechazo, timeout y rechazo de planes con duraciones inconsistentes, usando mocks y sin llamar a Gemini.
+- Gate 2 integrado: persistencia e idempotencia de Chroma, recuperación y citas, filtro, abstención, correlación de logs, minimización de trazas, supervisión de prompts y guardado con aprobación/rechazo.
 
 
 ## Registro del ensayo de instalación limpia
@@ -439,3 +471,7 @@ La suite cubre:
 - **Encontrado:** No se encontraron problemas durante la instalación limpia.
 - **Corregido:** No fue necesario realizar correcciones adicionales.
 - **Resultado:** La instalación y ejecución del proyecto se completaron satisfactoriamente en un entorno limpio.
+
+### Ensayo tras la integración del Gate 2
+
+- **Estado:** Pendiente. Repetir la instalación en un entorno virtual limpio siguiendo esta versión del README; comprobar la previsualización/sincronización del índice y una consulta real con cita. Registrar aquí el sistema y versión de Python, comandos ejecutados, resultado y problemas encontrados. La consulta real requiere una API key y puede consumir cuota.

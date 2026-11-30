@@ -141,7 +141,7 @@ def ejecutar_bateria(ruta_archivo=RUTA_REGISTRO_PREDETERMINADA, solo_sin_tokens=
 
 def main():
     parser = argparse.ArgumentParser(description="Mide RAG sin persistir texto libre de consultas o respuestas.")
-    parser.add_argument("--aplicar", action="store_true", help="Ejecuta cinco consultas reales a Gemini.")
+    parser.add_argument("--aplicar", action="store_true", help="Ejecuta siete consultas reales a Gemini.")
     parser.add_argument("--solo-sin-tokens", action="store_true", help="Repite solo los casos cuya última corrida no registró tokens.")
     parser.add_argument("--registro", type=Path, default=RUTA_REGISTRO_PREDETERMINADA)
     args = parser.parse_args()
@@ -162,7 +162,7 @@ def main():
             )
             print(f"Vista previa: {pendientes} de {total} casos sin tokens se repetirían.")
         else:
-            print("Vista previa: 3 consultas distintas (k=3) y 1 consulta repetida con k=3 y k=6.")
+            print("Vista previa: 3 casos con k=3 y 2 casos comparados con k=3 y k=6 (7 consultas en total).")
         print("Agrega --aplicar para llamar a Gemini y guardar solo métricas e IDs de caso.")
         return 0
     load_dotenv(RAIZ / ".env")
