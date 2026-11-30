@@ -224,7 +224,13 @@ python -m src.servicio_rag "¿Cuál es el estado actual de la integración MIDI?
 
 El servicio genera embeddings con Gemini, busca en `rhythmmentor_rag`, filtra documentos sospechosos o fuera de alcance, y solo genera respuesta si la distancia de los resultados queda dentro del máximo configurado. Chroma ordena por distancia L2: un valor menor indica mayor similitud. El umbral inicial (`0.55`) se calibró con las consultas respaldadas de la evaluación y una consulta real sobre MIDI; sigue siendo provisional. Las distancias de consultas personales sin respaldo se solapan con algunas consultas respaldadas, por lo que el umbral se combina con una regla que abstiene cuando se solicitan historial o desempeño personal. Esa regla de intención también es inicial y debe ampliarse con más casos. Las solicitudes personales se abstienen porque el servicio no consulta datos de práctica de una persona.
 
-El servicio exige citas numéricas vinculadas a fuentes recuperadas. Si no obtiene contexto suficiente, una consulta pide datos personales que no están conectados, o la respuesta omite o inventa una cita, devuelve una abstención segura. El log `rag_logs_rhythmmentor.jsonl` guarda fecha, ID de traza, conteos y códigos de resultado; no incluye la consulta, los documentos ni la respuesta. Ajustes opcionales: `RHYTHMENTOR_CHAT_MODEL` y `RHYTHMENTOR_RAG_MAX_DISTANCE` en `.env`.
+El servicio exige citas numéricas vinculadas a fuentes recuperadas. Si no obtiene contexto suficiente, una consulta pide datos personales que no están conectados, o la respuesta omite o inventa una cita, devuelve una abstención segura. El log `rag_logs_rhythmmentor.jsonl` guarda fecha, ID de traza, conteos, códigos de resultado e ID/huella de la versión de prompt; no incluye la consulta, los documentos, el texto del prompt ni la respuesta. Ajustes opcionales: `RHYTHMENTOR_CHAT_MODEL` y `RHYTHMENTOR_RAG_MAX_DISTANCE` en `.env`.
+
+### Versionar el prompt y aprobar cambios (Fase 6)
+
+Las versiones del prompt real del RAG y sus huellas se conservan en `docs/prompts/versiones.json`; `docs/prompts/activo.json` apunta a la versión que usa el servicio. El texto queda en el registro versionado; los logs operativos y `docs/prompts/decisiones.jsonl` conservan solo metadatos y huellas. La bitácora registra el rechazo de v2 (v1 permaneció activa) y su aprobación posterior. Actualmente v2 está activa.
+
+El rechazo y la aprobación se ejecutaron en procesos separados después de revisar [`el diff v1→v2`](docs/prompts/diff_v1_v2.md). En ambos, el mismo `thread_id` se reutilizó al iniciar y reanudar la decisión. El demo usa `InMemorySaver`, por lo que una pausa pendiente no sobrevive al reinicio del proceso; para aprobaciones que deban esperar entre procesos se necesita un checkpointer persistente.
 
 ### Medir latencia y tokens del flujo RAG
 

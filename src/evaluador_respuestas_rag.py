@@ -83,6 +83,7 @@ def ejecutar(*, k=3, solo_pendientes=False):
             "estado": salida.get("estado"),
             "respuesta": salida.get("respuesta"),
             "fuentes": salida.get("fuentes", {}),
+            "version_prompt": salida.get("version_prompt"),
             "eventos": salida.get("eventos", []),
             "tiempos_ms": salida.get("tiempos_ms", {}),
             "tokens": salida.get("tokens"),

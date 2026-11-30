@@ -18,6 +18,7 @@ from .prevencion_prompt_inyection import (
     construir_mensajes,
     detectar_inyeccion,
 )
+from .prompts_versionados import obtener_prompt_activo
 
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -105,6 +106,7 @@ class ServicioRAGRhythmMentor:
         fuentes: dict[str, str] | None = None,
         eventos: list[dict] | None = None,
         tiempos_ms: dict | None = None,
+        version_prompt: dict | None = None,
     ) -> dict:
         return {
             "trace_id": trace_id,
@@ -114,6 +116,14 @@ class ServicioRAGRhythmMentor:
             "eventos": eventos or [],
             "tiempos_ms": tiempos_ms or {},
             "tokens": None,
+            "version_prompt": (
+                {
+                    "id": version_prompt["id"],
+                    "huella_sha256": version_prompt["huella_sha256"],
+                }
+                if version_prompt
+                else None
+            ),
         }
 
     def consultar(self, pregunta: str, k: int = 3) -> dict:
@@ -207,10 +217,12 @@ class ServicioRAGRhythmMentor:
             return salida
 
         inicio = time.perf_counter()
+        version_prompt = obtener_prompt_activo()
         try:
             mensajes, documentos_seguros, descartados_inyeccion, citas = construir_mensajes(
                 pregunta,
                 candidatos,
+                version_prompt=version_prompt,
             )
         except IntentoDeInyeccionError:
             salida = self._resultado(trace_id, "bloqueada", RESPUESTA_ABSTENCION, eventos=[{"codigo": "inyeccion_en_consulta"}])
@@ -236,6 +248,8 @@ class ServicioRAGRhythmMentor:
                 "trace_id": trace_id,
                 "evento": "fallo_generacion",
                 "tipo_error": type(error).__name__,
+                "prompt_version_id": version_prompt["id"],
+                "prompt_hash": version_prompt["huella_sha256"],
             })
             raise
         tiempos["generacion"] = round((time.perf_counter() - inicio) * 1000, 2)
@@ -259,6 +273,8 @@ class ServicioRAGRhythmMentor:
                 "evento": "cita_no_verificada",
                 "tiene_citas": bool(numeros_citados),
                 "citas_invalidas": sorted(citas_invalidas),
+                "prompt_version_id": version_prompt["id"],
+                "prompt_hash": version_prompt["huella_sha256"],
             })
             salida = self._resultado(
                 trace_id,
@@ -266,6 +282,7 @@ class ServicioRAGRhythmMentor:
                 RESPUESTA_ABSTENCION,
                 eventos=[{"codigo": "cita_ausente_o_invalida"}],
                 tiempos_ms=tiempos,
+                version_prompt=version_prompt,
             )
             salida["tokens"] = tokens
             self._registrar({"trace_id": trace_id, "evento": "respuesta_final", "estado": "no_verificada"})
@@ -277,6 +294,8 @@ class ServicioRAGRhythmMentor:
             "estado": "respondida",
             "n_fuentes_citadas": len(fuentes_citadas),
             "longitud_respuesta": len(texto),
+            "prompt_version_id": version_prompt["id"],
+            "prompt_hash": version_prompt["huella_sha256"],
         })
         salida = self._resultado(
             trace_id,
@@ -285,6 +304,7 @@ class ServicioRAGRhythmMentor:
             fuentes=fuentes_citadas,
             eventos=[{"codigo": "citas_validas", "cantidad": len(fuentes_citadas)}],
             tiempos_ms=tiempos,
+            version_prompt=version_prompt,
         )
         salida["tokens"] = tokens
         return salida

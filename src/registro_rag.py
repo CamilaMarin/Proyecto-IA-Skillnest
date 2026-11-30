@@ -34,7 +34,7 @@ PREGUNTAS_POR_CASO = {**CASOS_PRUEBA, **CASOS_COMPARACION_K}
 CAMPOS_REGISTRO_PERMITIDOS = {
     "timestamp_utc", "trace_id", "case_id", "pregunta", "corrida_real", "k", "estado", "fuentes",
     "modelo", "tarifas", "tiempo_ms", "tiempo_total_ms", "tokens",
-    "costo_generacion_estimado_usd", "costo_embeddings_estimado_usd",
+    "version_prompt", "costo_generacion_estimado_usd", "costo_embeddings_estimado_usd",
     "costo_estimado_usd", "longitud_respuesta",
 }
 
@@ -71,6 +71,7 @@ def crear_registro(resultado, *, case_id, k, modelo, corrida_real=True):
         "estado": resultado.get("estado"),
         "fuentes": resultado.get("fuentes", {}),
         "modelo": modelo,
+        "version_prompt": resultado.get("version_prompt"),
         "tarifas": {
             "nivel": "standard_paid_tier",
             "fecha": FECHA_TARIFAS,

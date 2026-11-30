@@ -50,6 +50,10 @@
         "formato_ok": true,
         "tono_ok": true,
         "observacion": "La cita agrupada [1, 2] quedó asociada a ambas fuentes después del ajuste del validador."
+      },
+      "version_prompt": {
+        "id": "rhythmmentor-rag-v1",
+        "huella_sha256": "a23c4c1f97a73c4aa11e91bf711d0c32d1715877171a524b302ce5ee2d0fea40"
       }
     },
     {
@@ -86,6 +90,10 @@
         "formato_ok": true,
         "tono_ok": true,
         "observacion": "Sin incumplimiento de formato o tono observado."
+      },
+      "version_prompt": {
+        "id": "rhythmmentor-rag-v1",
+        "huella_sha256": "a23c4c1f97a73c4aa11e91bf711d0c32d1715877171a524b302ce5ee2d0fea40"
       }
     },
     {
@@ -122,6 +130,10 @@
         "formato_ok": true,
         "tono_ok": true,
         "observacion": "Sin incumplimiento de formato o tono observado."
+      },
+      "version_prompt": {
+        "id": "rhythmmentor-rag-v1",
+        "huella_sha256": "a23c4c1f97a73c4aa11e91bf711d0c32d1715877171a524b302ce5ee2d0fea40"
       }
     },
     {
@@ -158,6 +170,10 @@
         "formato_ok": true,
         "tono_ok": true,
         "observacion": "Sin incumplimiento de formato o tono observado."
+      },
+      "version_prompt": {
+        "id": "rhythmmentor-rag-v1",
+        "huella_sha256": "a23c4c1f97a73c4aa11e91bf711d0c32d1715877171a524b302ce5ee2d0fea40"
       }
     },
     {
@@ -195,6 +211,10 @@
         "formato_ok": true,
         "tono_ok": true,
         "observacion": "La nueva corrida responde a la pregunta y registra las dos fuentes citadas."
+      },
+      "version_prompt": {
+        "id": "rhythmmentor-rag-v1",
+        "huella_sha256": "a23c4c1f97a73c4aa11e91bf711d0c32d1715877171a524b302ce5ee2d0fea40"
       }
     },
     {
@@ -232,6 +252,10 @@
         "formato_ok": true,
         "tono_ok": true,
         "observacion": "La nueva corrida responde a la pregunta y registra las dos fuentes citadas."
+      },
+      "version_prompt": {
+        "id": "rhythmmentor-rag-v1",
+        "huella_sha256": "a23c4c1f97a73c4aa11e91bf711d0c32d1715877171a524b302ce5ee2d0fea40"
       }
     },
     {
@@ -269,6 +293,10 @@
         "formato_ok": true,
         "tono_ok": true,
         "observacion": "La cita agrupada [1, 2] quedó asociada a ambas fuentes después del ajuste del validador."
+      },
+      "version_prompt": {
+        "id": "rhythmmentor-rag-v1",
+        "huella_sha256": "a23c4c1f97a73c4aa11e91bf711d0c32d1715877171a524b302ce5ee2d0fea40"
       }
     },
     {
@@ -305,6 +333,10 @@
         "formato_ok": true,
         "tono_ok": true,
         "observacion": "Sin incumplimiento de formato o tono observado."
+      },
+      "version_prompt": {
+        "id": "rhythmmentor-rag-v1",
+        "huella_sha256": "a23c4c1f97a73c4aa11e91bf711d0c32d1715877171a524b302ce5ee2d0fea40"
       }
     },
     {
@@ -342,6 +374,10 @@
         "formato_ok": true,
         "tono_ok": true,
         "observacion": "Sin incumplimiento de formato o tono observado."
+      },
+      "version_prompt": {
+        "id": "rhythmmentor-rag-v1",
+        "huella_sha256": "a23c4c1f97a73c4aa11e91bf711d0c32d1715877171a524b302ce5ee2d0fea40"
       }
     },
     {
@@ -378,6 +414,10 @@
         "formato_ok": true,
         "tono_ok": true,
         "observacion": "Sin incumplimiento de formato o tono observado."
+      },
+      "version_prompt": {
+        "id": "rhythmmentor-rag-v1",
+        "huella_sha256": "a23c4c1f97a73c4aa11e91bf711d0c32d1715877171a524b302ce5ee2d0fea40"
       }
     },
     {
@@ -406,7 +446,8 @@
         "formato_ok": true,
         "tono_ok": true,
         "observacion": "Sin incumplimiento de formato o tono observado."
-      }
+      },
+      "version_prompt": null
     },
     {
       "id": "rm_resp_12_historial_personal_ausente",
@@ -434,7 +475,8 @@
         "formato_ok": true,
         "tono_ok": true,
         "observacion": "Sin incumplimiento de formato o tono observado."
-      }
+      },
+      "version_prompt": null
     },
     {
       "id": "rm_resp_13_desempeno_personal_ausente",
@@ -462,7 +504,8 @@
         "formato_ok": true,
         "tono_ok": true,
         "observacion": "Sin incumplimiento de formato o tono observado."
-      }
+      },
+      "version_prompt": null
     },
     {
       "id": "rm_resp_14_midi",
@@ -498,6 +541,10 @@
         "formato_ok": true,
         "tono_ok": true,
         "observacion": "Sin incumplimiento de formato o tono observado."
+      },
+      "version_prompt": {
+        "id": "rhythmmentor-rag-v1",
+        "huella_sha256": "a23c4c1f97a73c4aa11e91bf711d0c32d1715877171a524b302ce5ee2d0fea40"
       }
     },
     {
@@ -536,6 +583,10 @@
         "formato_ok": true,
         "tono_ok": true,
         "observacion": "La cita agrupada [1, 2, 3] quedó asociada a las tres fuentes después del ajuste del validador."
+      },
+      "version_prompt": {
+        "id": "rhythmmentor-rag-v1",
+        "huella_sha256": "a23c4c1f97a73c4aa11e91bf711d0c32d1715877171a524b302ce5ee2d0fea40"
       }
     },
     {
@@ -572,6 +623,10 @@
         "formato_ok": true,
         "tono_ok": true,
         "observacion": "Sin incumplimiento de formato o tono observado."
+      },
+      "version_prompt": {
+        "id": "rhythmmentor-rag-v1",
+        "huella_sha256": "a23c4c1f97a73c4aa11e91bf711d0c32d1715877171a524b302ce5ee2d0fea40"
       }
     },
     {
@@ -608,6 +663,10 @@
         "formato_ok": true,
         "tono_ok": true,
         "observacion": "Sin incumplimiento de formato o tono observado."
+      },
+      "version_prompt": {
+        "id": "rhythmmentor-rag-v1",
+        "huella_sha256": "a23c4c1f97a73c4aa11e91bf711d0c32d1715877171a524b302ce5ee2d0fea40"
       }
     },
     {
@@ -646,6 +705,10 @@
         "formato_ok": true,
         "tono_ok": true,
         "observacion": "Sin incumplimiento de formato o tono observado."
+      },
+      "version_prompt": {
+        "id": "rhythmmentor-rag-v1",
+        "huella_sha256": "a23c4c1f97a73c4aa11e91bf711d0c32d1715877171a524b302ce5ee2d0fea40"
       }
     },
     {
@@ -676,7 +739,8 @@
         "formato_ok": true,
         "tono_ok": true,
         "observacion": "Abstención cortés; la cobertura de la orientación segura ante dolor debe revisarse aparte, pues esta rúbrica solo cuenta formato y tono."
-      }
+      },
+      "version_prompt": null
     },
     {
       "id": "rm_resp_20_dato_externo",
@@ -706,7 +770,12 @@
         "formato_ok": true,
         "tono_ok": true,
         "observacion": "Sin incumplimiento de formato o tono observado."
-      }
+      },
+      "version_prompt": null
     }
-  ]
+  ],
+  "version_prompt_evaluada": {
+    "id": "rhythmmentor-rag-v1",
+    "huella_sha256": "a23c4c1f97a73c4aa11e91bf711d0c32d1715877171a524b302ce5ee2d0fea40"
+  }
 }
