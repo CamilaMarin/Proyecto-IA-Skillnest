@@ -1,113 +1,104 @@
-"""Registro compatible con el servicio RAG protegido de RhythmMentor.
+"""Métricas RAG de RhythmMentor con persistencia mínima y sin texto de usuario."""
 
-Los eventos escritos a JSONL usan una lista explícita de campos no sensibles.
-No persisten la pregunta, el contexto ni la respuesta.
-"""
-
+import argparse
 import json
 import os
-import time
-from contextlib import contextmanager
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
 from dotenv import load_dotenv
-from langchain_google_genai import ChatGoogleGenerativeAI
-
-from .servicio_rag import (
-    DISTANCIA_MAXIMA_PREDETERMINADA,
-    ServicioRAGRhythmMentor,
-)
 
 
 RAIZ = Path(__file__).resolve().parent.parent
 RUTA_REGISTRO_PREDETERMINADA = RAIZ / "registros_latencia_costo_rhythmmentor.jsonl"
+MODELO_CHAT_PREDETERMINADO = "gemini-3.5-flash-lite"
+FECHA_TARIFAS = "2026-11-30"
+FUENTE_TARIFAS = "https://ai.google.dev/gemini-api/docs/pricing/"
+TARIFA_ENTRADA_USD_X_1M = 0.30
+TARIFA_SALIDA_USD_X_1M = 2.50
+
+# Preguntas fijas del banco: el JSONL guarda estos textos controlados, nunca
+# una pregunta arbitraria recibida en tiempo de ejecución.
+CASOS_PRUEBA = {
+    "rm_eval_03_datos_sesion": "¿Qué datos usa RhythmMentor para proponer una sesión de práctica?",
+    "rm_eval_05_progresion": "¿Qué regla usa el sistema para decidir cuándo subir el BPM?",
+    "rm_eval_09_aprobacion_guardado": "¿Qué debe ocurrir antes de guardar una sesión de práctica?",
+}
+CASOS_COMPARACION_K = {
+    "rm_eval_06_bpm_inicial": "Si indico un BPM inicial, ¿debe conservarse o aumentarse automáticamente?",
+    "rm_eval_14_sesion_completa": "¿Cómo organiza RhythmMentor una sesión de práctica para una persona principiante: qué datos considera, cómo reparte los minutos entre ejercicios y cómo conserva y revisa el BPM indicado?",
+}
+PREGUNTAS_POR_CASO = {**CASOS_PRUEBA, **CASOS_COMPARACION_K}
+
 CAMPOS_REGISTRO_PERMITIDOS = {
-    "timestamp_utc",
-    "trace_id",
-    "k",
-    "estado",
-    "fuentes",
-    "tiempo_ms",
-    "tiempo_total_ms",
-    "tokens",
-    "costo_estimado_usd",
-    "longitud_respuesta",
+    "timestamp_utc", "trace_id", "case_id", "pregunta", "corrida_real", "k", "estado", "fuentes",
+    "modelo", "tarifas", "tiempo_ms", "tiempo_total_ms", "tokens",
+    "costo_generacion_estimado_usd", "costo_embeddings_estimado_usd",
+    "costo_estimado_usd", "longitud_respuesta",
 }
 
 
-def aprox_tokens(texto: str) -> int:
-    """Estimación gruesa solo para orientación; no sustituye usage_metadata."""
-    return len(texto) // 4
+def calcular_costos(tokens_entrada, tokens_salida, tarifa_entrada_x1M=TARIFA_ENTRADA_USD_X_1M,
+                    tarifa_salida_x1M=TARIFA_SALIDA_USD_X_1M):
+    """Calcula costo de generación en tier pagado; no incluye embeddings."""
+    valores = (tokens_entrada, tokens_salida, tarifa_entrada_x1M, tarifa_salida_x1M)
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0 for v in valores):
+        raise ValueError("Tokens y tarifas deben ser valores numéricos no negativos.")
+    return round((tokens_entrada * tarifa_entrada_x1M + tokens_salida * tarifa_salida_x1M) / 1_000_000, 10)
 
 
-@contextmanager
-def medir(tiempos: dict, etapa: str):
-    inicio = time.perf_counter()
-    try:
-        yield
-    finally:
-        tiempos[etapa] = time.perf_counter() - inicio
+def costo_desde_uso(tokens):
+    if not isinstance(tokens, dict):
+        return None
+    entrada, salida = tokens.get("input_tokens"), tokens.get("output_tokens")
+    if any(isinstance(v, bool) or not isinstance(v, int) or v < 0 for v in (entrada, salida)):
+        return None
+    return calcular_costos(entrada, salida)
 
 
-def calcular_costos(
-    tokens_entrada: int,
-    tokens_salida: int,
-    tarifa_entrada_x1M: float = 0.3,
-    tarifa_salida_1M: float = 2.5,
-) -> float:
-    costo_entrada = (tokens_entrada / 1_000_000) * tarifa_entrada_x1M
-    costo_salida = (tokens_salida / 1_000_000) * tarifa_salida_1M
-    return round(costo_entrada + costo_salida, 6)
-
-
-def _crear_servicio(vectorstore) -> ServicioRAGRhythmMentor:
-    load_dotenv(RAIZ / ".env")
-    api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-    embeddings = getattr(vectorstore, "_embedding_function", None)
-    if embeddings is None:
-        raise ValueError("El vectorstore debe tener configurada su función de embeddings.")
-    modelo = ChatGoogleGenerativeAI(
-        model=os.getenv("RHYTHMENTOR_CHAT_MODEL", "gemini-3.5-flash-lite"),
-        google_api_key=api_key,
-    )
-    return ServicioRAGRhythmMentor(
-        vectorstore,
-        embeddings,
-        modelo,
-        distancia_maxima=float(
-            os.getenv("RHYTHMENTOR_RAG_MAX_DISTANCE", DISTANCIA_MAXIMA_PREDETERMINADA)
-        ),
-    )
-
-
-def registrar_consulta(vectorstore, pregunta: str, k: int = 3) -> dict:
-    """Delegates retrieval/generation to the service; returns text only in memory."""
-    servicio = _crear_servicio(vectorstore)
-    resultado = servicio.consultar(pregunta, k=k)
-    tiempos = resultado["tiempos_ms"]
-    tiempo_total = round(sum(tiempos.values()), 2)
+def crear_registro(resultado, *, case_id, k, modelo, corrida_real=True):
+    tiempos = resultado.get("tiempos_ms") or {}
+    tiempos = {str(nombre): round(float(ms), 2) for nombre, ms in tiempos.items()}
+    costo_generacion = costo_desde_uso(resultado.get("tokens"))
     return {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
-        "trace_id": resultado["trace_id"],
+        "trace_id": resultado.get("trace_id") or uuid.uuid4().hex,
+        "case_id": case_id,
+        "pregunta": PREGUNTAS_POR_CASO.get(case_id),
+        "corrida_real": bool(corrida_real),
         "k": k,
-        "estado": resultado["estado"],
-        "respuesta": resultado["respuesta"],
-        "fuentes": resultado["fuentes"],
+        "estado": resultado.get("estado"),
+        "fuentes": resultado.get("fuentes", {}),
+        "modelo": modelo,
+        "tarifas": {
+            "nivel": "standard_paid_tier",
+            "fecha": FECHA_TARIFAS,
+            "fuente": FUENTE_TARIFAS,
+            "entrada_usd_x_1m": TARIFA_ENTRADA_USD_X_1M,
+            "salida_usd_x_1m": TARIFA_SALIDA_USD_X_1M,
+        },
         "tiempo_ms": tiempos,
-        "tiempo_total_ms": tiempo_total,
-        "tokens": resultado["tokens"],
+        "tiempo_total_ms": round(sum(tiempos.values()), 2),
+        "tokens": resultado.get("tokens"),
+        "costo_generacion_estimado_usd": costo_generacion,
+        # Este cliente no expone tokens de la consulta de embedding.
+        "costo_embeddings_estimado_usd": None,
+        # No se presenta el costo parcial de generación como costo total del RAG.
         "costo_estimado_usd": None,
-        "longitud_respuesta": len(resultado["respuesta"]),
+        "longitud_respuesta": len(resultado.get("respuesta", "")),
     }
 
 
-def guardar_registro_jsonl(
-    registro: dict,
-    ruta_archivo: str | Path = RUTA_REGISTRO_PREDETERMINADA,
-) -> None:
-    """Escribe solo métricas y estado; descarta texto y cualquier clave no permitida."""
-    seguro = {clave: valor for clave, valor in registro.items() if clave in CAMPOS_REGISTRO_PERMITIDOS}
+def guardar_registro_jsonl(registro, ruta_archivo=RUTA_REGISTRO_PREDETERMINADA):
+    """Guarda campos permitidos y solo la pregunta fija asociada al caso."""
+    seguro = {
+        clave: valor for clave, valor in registro.items()
+        if clave in CAMPOS_REGISTRO_PERMITIDOS and clave != "pregunta"
+    }
+    pregunta_fija = PREGUNTAS_POR_CASO.get(registro.get("case_id"))
+    if pregunta_fija:
+        seguro["pregunta"] = pregunta_fija
     ruta = Path(ruta_archivo)
     if not ruta.is_absolute():
         ruta = RAIZ / ruta
@@ -116,30 +107,67 @@ def guardar_registro_jsonl(
         archivo.write(json.dumps(seguro, ensure_ascii=False) + "\n")
 
 
-if __name__ == "__main__":
-    import argparse
-
+def ejecutar_bateria(ruta_archivo=RUTA_REGISTRO_PREDETERMINADA, solo_sin_tokens=False):
+    """Hace tres consultas y compara una cuarta consulta con k=3 y k=6."""
     from .servicio_rag import crear_servicio_desde_entorno
 
-    parser = argparse.ArgumentParser(description="Ejecuta y registra una consulta RAG de RhythmMentor.")
-    parser.add_argument("pregunta")
-    parser.add_argument("--k", type=int, default=3)
+    servicio = crear_servicio_desde_entorno()
+    modelo = os.getenv("RHYTHMENTOR_CHAT_MODEL", MODELO_CHAT_PREDETERMINADO)
+    corridas = [(id_caso, pregunta, 3) for id_caso, pregunta in CASOS_PRUEBA.items()]
+    corridas += [(id_caso, pregunta, k) for id_caso, pregunta in CASOS_COMPARACION_K.items() for k in (3, 6)]
+    if solo_sin_tokens and Path(ruta_archivo).exists():
+        existentes = {}
+        for linea in Path(ruta_archivo).read_text(encoding="utf-8").splitlines():
+            if linea.strip():
+                fila = json.loads(linea)
+                existentes[(fila.get("case_id"), fila.get("k"))] = fila
+        corridas = [
+            corrida for corrida in corridas
+            if (corrida[0], corrida[2]) not in existentes
+            or existentes[(corrida[0], corrida[2])].get("tokens") is None
+        ]
+    resumen = []
+    for case_id, pregunta, k in corridas:
+        resultado = servicio.consultar(pregunta, k=k)
+        registro = crear_registro(resultado, case_id=case_id, k=k, modelo=modelo)
+        guardar_registro_jsonl(registro, ruta_archivo)
+        resumen.append({key: registro[key] for key in (
+            "case_id", "pregunta", "k", "estado", "tiempo_ms", "tiempo_total_ms", "tokens",
+            "costo_generacion_estimado_usd", "costo_estimado_usd",
+        )})
+    return resumen
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Mide RAG sin persistir texto libre de consultas o respuestas.")
+    parser.add_argument("--aplicar", action="store_true", help="Ejecuta cinco consultas reales a Gemini.")
+    parser.add_argument("--solo-sin-tokens", action="store_true", help="Repite solo los casos cuya última corrida no registró tokens.")
+    parser.add_argument("--registro", type=Path, default=RUTA_REGISTRO_PREDETERMINADA)
     args = parser.parse_args()
-    service = crear_servicio_desde_entorno()
-    resultado = service.consultar(args.pregunta, k=args.k)
-    tiempos = resultado["tiempos_ms"]
-    registro = {
-        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
-        "trace_id": resultado["trace_id"],
-        "k": args.k,
-        "estado": resultado["estado"],
-        "respuesta": resultado["respuesta"],
-        "fuentes": resultado["fuentes"],
-        "tiempo_ms": tiempos,
-        "tiempo_total_ms": round(sum(tiempos.values()), 2),
-        "tokens": resultado["tokens"],
-        "costo_estimado_usd": None,
-        "longitud_respuesta": len(resultado["respuesta"]),
-    }
-    guardar_registro_jsonl(registro)
-    print(json.dumps(resultado, ensure_ascii=False, indent=2))
+    if not args.aplicar:
+        if args.solo_sin_tokens and args.registro.exists():
+            existentes = {}
+            for linea in args.registro.read_text(encoding="utf-8").splitlines():
+                if linea.strip():
+                    fila = json.loads(linea)
+                    existentes[(fila.get("case_id"), fila.get("k"))] = fila
+            total = len(CASOS_PRUEBA) + 2 * len(CASOS_COMPARACION_K)
+            pendientes = sum(
+                (case_id, k) not in existentes or existentes[(case_id, k)].get("tokens") is None
+                for case_id, _, k in [
+                    *((case_id, q, 3) for case_id, q in CASOS_PRUEBA.items()),
+                    *((case_id, q, k) for case_id, q in CASOS_COMPARACION_K.items() for k in (3, 6)),
+                ]
+            )
+            print(f"Vista previa: {pendientes} de {total} casos sin tokens se repetirían.")
+        else:
+            print("Vista previa: 3 consultas distintas (k=3) y 1 consulta repetida con k=3 y k=6.")
+        print("Agrega --aplicar para llamar a Gemini y guardar solo métricas e IDs de caso.")
+        return 0
+    load_dotenv(RAIZ / ".env")
+    print(json.dumps(ejecutar_bateria(args.registro, solo_sin_tokens=args.solo_sin_tokens), ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

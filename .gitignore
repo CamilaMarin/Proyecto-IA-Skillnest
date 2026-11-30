@@ -23,7 +23,6 @@ Thumbs.db
 *.log
 rag_logs.jsonl
 rag_logs_rhythmmentor.jsonl
-registros_latencia_costo_rhythmmentor.jsonl
 
 # Configuración local de Postman/colección compartida de workspace
 .postman/

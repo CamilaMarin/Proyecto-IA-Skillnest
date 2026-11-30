@@ -206,6 +206,23 @@ El servicio genera embeddings con Gemini, busca en `rhythmmentor_rag`, filtra do
 
 El servicio exige citas numéricas vinculadas a fuentes recuperadas. Si no obtiene contexto suficiente, una consulta pide datos personales que no están conectados, o la respuesta omite o inventa una cita, devuelve una abstención segura. El log `rag_logs_rhythmmentor.jsonl` guarda fecha, ID de traza, conteos y códigos de resultado; no incluye la consulta, los documentos ni la respuesta. Ajustes opcionales: `RHYTHMENTOR_CHAT_MODEL` y `RHYTHMENTOR_RAG_MAX_DISTANCE` en `.env`.
 
+### Medir latencia y tokens del flujo RAG
+
+`src/registro_rag.py` ofrece una vista previa sin llamadas. Para ejecutar tres casos distintos y repetir un caso con `k=3` y `k=6`:
+
+```bash
+python -m src.registro_rag --aplicar
+python -m src.leer_registros_rag
+```
+
+Si ya hay un JSONL y solo quieres repetir casos cuyo último registro no tenga tokens, usa:
+
+```bash
+python -m src.registro_rag --aplicar --solo-sin-tokens
+```
+
+El JSONL conserva IDs de caso, la pregunta fija correspondiente del banco de evaluación, estado, fuentes, modelo, latencias, tokens y estimaciones. No guarda preguntas arbitrarias, contexto ni respuestas. Es append-only; el lector resume la última fila por caso y `k`, y presenta por separado el total histórico de filas. La suma de las etapas medidas se registra como `tiempo_total_ms`. `costo_generacion_estimado_usd` aplica las tarifas estándar pagadas del modelo a los tokens de entrada y salida informados por Gemini. El cliente actual no expone el conteo de tokens de embeddings; por eso `costo_embeddings_estimado_usd` y el costo completo `costo_estimado_usd` quedan en `null`. Las tarifas están fechadas en el registro y se contrastaron con la [página oficial de precios de Gemini](https://ai.google.dev/gemini-api/docs/pricing/). El estimado pagado no representa necesariamente el cobro real de una cuenta que use nivel gratuito.
+
 Por defecto se incluyen las fichas de `corpus/manual_de_usuario.txt`, los borradores de `corpus/ejercicios_rhythmmentor.jsonl` y el texto extraíble de los artículos que el catálogo YAML marca como elegibles con licencia CC BY y cuya ubicación está dentro de `corpus/fuentes_abiertas/papers/`. Los metadatos guardan la cita, página, URL, licencia y límites de aplicabilidad. El contexto recuperado incluye la cita y esos límites. La extracción solo lee texto; no hace OCR ni extrae imágenes.
 
 Los documentos de `data/books/` y las fichas bibliográficas YAML no se indexan. No se debe inferir permiso de reutilización porque un archivo sea local o descargable. Las fichas de ejercicios están marcadas como borradores no validados: la aplicación no mide la ejecución ni convierte esos ejercicios en instrucciones pedagógicas verificadas. `pypdf` extrae texto, no imágenes ni OCR; `fontTools` permite decodificar algunas fuentes PDF que pypdf no interpreta completamente por sí solo.

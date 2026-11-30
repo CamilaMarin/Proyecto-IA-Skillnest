@@ -230,6 +230,14 @@ class ServicioRAGRhythmMentor:
             })
             raise
         tiempos["generacion"] = round((time.perf_counter() - inicio) * 1000, 2)
+        uso = getattr(respuesta_modelo, "usage_metadata", None)
+        tokens = None
+        if isinstance(uso, dict):
+            tokens = {
+                clave: uso.get(clave)
+                for clave in ("input_tokens", "output_tokens", "total_tokens")
+                if uso.get(clave) is not None
+            } or None
         texto = _texto_respuesta(getattr(respuesta_modelo, "content", respuesta_modelo))
         numeros_citados = set(PATRON_CITA.findall(texto))
         fuentes_validas = {str(numero): fuente for numero, fuente in citas.items()}
@@ -250,6 +258,7 @@ class ServicioRAGRhythmMentor:
                 eventos=[{"codigo": "cita_ausente_o_invalida"}],
                 tiempos_ms=tiempos,
             )
+            salida["tokens"] = tokens
             self._registrar({"trace_id": trace_id, "evento": "respuesta_final", "estado": "no_verificada"})
             return salida
 
@@ -268,13 +277,7 @@ class ServicioRAGRhythmMentor:
             eventos=[{"codigo": "citas_validas", "cantidad": len(fuentes_citadas)}],
             tiempos_ms=tiempos,
         )
-        uso = getattr(respuesta_modelo, "usage_metadata", None)
-        if isinstance(uso, dict):
-            salida["tokens"] = {
-                clave: uso.get(clave)
-                for clave in ("input_tokens", "output_tokens", "total_tokens")
-                if uso.get(clave) is not None
-            } or None
+        salida["tokens"] = tokens
         return salida
 
 

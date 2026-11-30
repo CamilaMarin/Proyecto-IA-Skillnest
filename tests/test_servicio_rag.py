@@ -43,7 +43,7 @@ class ModeloFalso:
     def invoke(self, mensajes):
         self.llamadas += 1
         self.mensajes = mensajes
-        return SimpleNamespace(content=self.contenido)
+        return SimpleNamespace(content=self.contenido, usage_metadata=getattr(self, "usage_metadata", None))
 
 
 def servicio(tmp_path, resultados, respuesta="Aún no está implementado [1].", distancia_maxima=0.42):
@@ -144,6 +144,16 @@ def test_cita_ausente_o_no_recuperada_produce_salida_segura(tmp_path):
     assert resultado["estado"] == "no_verificada"
     assert resultado["respuesta"] == RESPUESTA_ABSTENCION
     assert modelo.llamadas == 1
+
+
+def test_conserva_usage_metadata_aunque_la_cita_no_se_verifique(tmp_path):
+    app, _, modelo, _ = servicio(tmp_path, [(doc(), 0.12)], respuesta="Sí, ya funciona.")
+    modelo.usage_metadata = {"input_tokens": 123, "output_tokens": 12, "total_tokens": 135}
+
+    resultado = app.consultar("¿Está implementado MIDI?")
+
+    assert resultado["estado"] == "no_verificada"
+    assert resultado["tokens"] == modelo.usage_metadata
 
 
 def test_cita_no_recuperada_produce_salida_segura(tmp_path):
