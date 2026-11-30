@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+import hashlib
 import json
 
 from dotenv import load_dotenv
@@ -103,21 +104,36 @@ def registrar_traza(
     entrada: str,
     resultado: dict,
 ) -> None:
-    """Añade una interacción del agente al archivo JSONL de trazas."""
+    """Registra metadatos minimizados, sin texto de usuario ni salidas de herramientas."""
+
+    def resumen_valor(valor):
+        if isinstance(valor, str):
+            return {"tipo": "texto", "longitud": len(valor)}
+        if isinstance(valor, dict):
+            return {
+                "tipo": "objeto",
+                "campos": sorted(str(clave) for clave in valor),
+            }
+        if isinstance(valor, (list, tuple)):
+            return {"tipo": "lista", "cantidad": len(valor)}
+        if valor is None:
+            return {"tipo": "nulo"}
+        return {"tipo": type(valor).__name__}
 
     registro = {
+        "tipo": "rhythmmentor_agent_trace_v1",
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "session_id": session_id,
-        "entrada": entrada,
+        "session_ref": hashlib.sha256(session_id.encode("utf-8")).hexdigest()[:16],
+        "entrada": {"tipo": "texto", "longitud": len(entrada)},
         "acciones": [
             {
                 "herramienta": accion.tool,
-                "argumentos": accion.tool_input,
-                "observacion": observacion,
+                "argumentos": resumen_valor(accion.tool_input),
+                "observacion": resumen_valor(observacion),
             }
             for accion, observacion in resultado.get("intermediate_steps", [])
         ],
-        "respuesta_final": resultado.get("output", ""),
+        "respuesta_final": resumen_valor(resultado.get("output", "")),
     }
 
     with open("trazas_agente.jsonl", "a", encoding="utf-8") as archivo:
