@@ -66,6 +66,7 @@ def evaluar(vectorstore, embeddings, casos: list[dict], valores_k: list[int]) ->
         for k in valores_k:
             documentos_y_scores = vectorstore.similarity_search_by_vector_with_relevance_scores(vector, k=k)
             documentos = [doc for doc, _ in documentos_y_scores]
+            distancias = [score for _, score in documentos_y_scores]
             ids_recuperados = [doc.id for doc in documentos]
             if any(identificador is None for identificador in ids_recuperados):
                 raise ValueError("Chroma devolvió un resultado sin ID estable.")
@@ -78,6 +79,7 @@ def evaluar(vectorstore, embeddings, casos: list[dict], valores_k: list[int]) ->
             por_k[str(k)] = {
                 "ids_recuperados": ids_recuperados,
                 "documentos_recuperados": [doc.metadata.get("document_id") for doc in documentos],
+                "distancias_l2": distancias,
                 "precision_at_k": precision,
                 "recall_at_k": recall,
                 "f1": f1,

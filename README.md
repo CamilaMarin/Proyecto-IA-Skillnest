@@ -194,6 +194,18 @@ python -m src.evaluador_rag_rhythmmentor --aplicar
 
 La evaluación incrusta las consultas con Gemini y guarda IDs recuperados y métricas en `docs/evaluacion_rag_rhythmmentor_resultados.json`. Las consultas sin respaldo se reportan como n/a y no entran en promedios. Si cambian corpus, chunking o IDs, revisa el conjunto antes de comparar resultados. Esta evaluación mide recuperación por IDs y es independiente de las métricas textuales de `src/precision.py`.
 
+### Consultar el servicio RAG protegido de RhythmMentor
+
+Desde la raíz, puedes enviar una pregunta al servicio integrado:
+
+```bash
+python -m src.servicio_rag "¿Cuál es el estado actual de la integración MIDI?"
+```
+
+El servicio genera embeddings con Gemini, busca en `rhythmmentor_rag`, filtra documentos sospechosos o fuera de alcance, y solo genera respuesta si la distancia de los resultados queda dentro del máximo configurado. Chroma ordena por distancia L2: un valor menor indica mayor similitud. El umbral inicial (`0.55`) se calibró con las consultas respaldadas de la evaluación y una consulta real sobre MIDI; sigue siendo provisional. Las distancias de consultas personales sin respaldo se solapan con algunas consultas respaldadas, por lo que el umbral se combina con una regla que abstiene cuando se solicitan historial o desempeño personal. Esa regla de intención también es inicial y debe ampliarse con más casos. Las solicitudes personales se abstienen porque el servicio no consulta datos de práctica de una persona.
+
+El servicio exige citas numéricas vinculadas a fuentes recuperadas. Si no obtiene contexto suficiente, una consulta pide datos personales que no están conectados, o la respuesta omite o inventa una cita, devuelve una abstención segura. El log `rag_logs_rhythmmentor.jsonl` guarda fecha, ID de traza, conteos y códigos de resultado; no incluye la consulta, los documentos ni la respuesta. Ajustes opcionales: `RHYTHMENTOR_CHAT_MODEL` y `RHYTHMENTOR_RAG_MAX_DISTANCE` en `.env`.
+
 Por defecto se incluyen las fichas de `corpus/manual_de_usuario.txt`, los borradores de `corpus/ejercicios_rhythmmentor.jsonl` y el texto extraíble de los artículos que el catálogo YAML marca como elegibles con licencia CC BY y cuya ubicación está dentro de `corpus/fuentes_abiertas/papers/`. Los metadatos guardan la cita, página, URL, licencia y límites de aplicabilidad. El contexto recuperado incluye la cita y esos límites. La extracción solo lee texto; no hace OCR ni extrae imágenes.
 
 Los documentos de `data/books/` y las fichas bibliográficas YAML no se indexan. No se debe inferir permiso de reutilización porque un archivo sea local o descargable. Las fichas de ejercicios están marcadas como borradores no validados: la aplicación no mide la ejecución ni convierte esos ejercicios en instrucciones pedagógicas verificadas. `pypdf` extrae texto, no imágenes ni OCR; `fontTools` permite decodificar algunas fuentes PDF que pypdf no interpreta completamente por sí solo.
