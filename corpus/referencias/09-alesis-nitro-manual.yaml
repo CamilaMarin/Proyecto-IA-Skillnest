@@ -1,0 +1,11 @@
+id: alesis-nitro-module-user-guide
+kind: product_manual
+status: reference_only_copyrighted
+citation: "Alesis. Nitro Drum Module User Guide, v1.2."
+source_url: "https://www.alesis.com/"
+local_file: "data/books/Nitro Drum Module - User Guide - v1.2.pdf"
+license: "Manual de fabricante protegido; copia local de referencia. Sin permiso de redistribución o licencia abierta identificada."
+use: "Usar para preguntas de configuración del módulo Nitro; no como contenido pedagógico general ni redistribuir el PDF."
+summary: "Manual multilingüe para el módulo de batería electrónica Nitro."
+limitations: "Las indicaciones dependen del modelo/versión; no enseña por sí mismo una progresión pedagógica."
+relevance: "Útil para incorporar más adelante orientación sobre configuración del equipo si el MVP lo necesita."

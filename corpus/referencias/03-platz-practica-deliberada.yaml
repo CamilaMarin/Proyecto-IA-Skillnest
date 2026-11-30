@@ -1,0 +1,12 @@
+id: platz-2014-deliberate-practice-meta
+kind: paper
+status: corpus_source_open_access
+citation: "Platz, F., Kopiez, R., Lehmann, A. C., & Wolf, A. (2014). The influence of deliberate practice on musical achievement: a meta-analysis. Frontiers in Psychology, 5, 646."
+doi: "10.3389/fpsyg.2014.00646"
+source_url: "https://doi.org/10.3389/fpsyg.2014.00646"
+local_file: "corpus/fuentes_abiertas/papers/platz_et_al_2014_deliberate_practice_music_meta_analysis.pdf"
+license: "CC BY; atribuir a autores y publicación y señalar adaptaciones."
+use: "Elegible para ingestión RAG con atribución."
+summary: "Metaanálisis de 13 estudios (N=788) que encontró asociación entre práctica relevante para la tarea y rendimiento musical (correlación corregida rc=0.61)."
+limitations: "Asociación, no causalidad ni garantía individual; los estudios no son específicos de batería y el propio artículo advierte que tiempo total de práctica no equivale necesariamente a práctica deliberada."
+relevance: "Favorece sesiones con objetivos, tareas relevantes y seguimiento del desempeño en vez de contar solo minutos."

@@ -1,0 +1,12 @@
+id: luciani-2022-auditory-feedback
+kind: paper
+status: corpus_source_open_access
+citation: "Luciani, M. G., Cortelazzo, A., & Proverbio, A. M. (2022). The role of auditory feedback in the motor learning of music in experienced and novice performers. Scientific Reports, 12, 19700."
+doi: "10.1038/s41598-022-24262-x"
+source_url: "https://doi.org/10.1038/s41598-022-24262-x"
+local_file: "corpus/fuentes_abiertas/papers/luciani_et_al_2022_auditory_feedback_music_learning.pdf"
+license: "CC BY 4.0; confirmar excepciones de material de terceros señaladas en el propio PDF."
+use: "Elegible para ingestión RAG con atribución."
+summary: "Estudio con 115 estudiantes de guitarra y piano que comparó condiciones de práctica con ejecución, silencio y escucha; la retroalimentación auditiva tuvo beneficios, especialmente en principiantes."
+limitations: "No estudió batería; extrapolar a play-alongs o control del groove es una hipótesis de diseño, no un resultado directo."
+relevance: "Justifica probar escucha de referencia, grabación y comparación auditiva dentro de sesiones, evaluando su utilidad con bateristas."

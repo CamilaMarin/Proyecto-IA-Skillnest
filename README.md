@@ -162,6 +162,48 @@ El programa selecciona los cinco casos con menor F1 y los cinco con mayor F1. Pa
 
 La revisión se guarda en docs/revision_manual.json. Deben existir al menos 20 resultados en docs/resultados_metricas.json antes de iniciar la revisión.
 
+### Preparar e indexar el corpus RAG de RhythmMentor
+
+Desde la raíz del repositorio, primero previsualiza qué documentos y artículos se cargarían:
+
+```bash
+python -m src.indexar_corpus
+```
+
+La previsualización extrae texto localmente y no llama a Gemini ni escribe en Chroma. Para crear o actualizar el índice persistente `vectorstore_rhythmmentor/`, ejecuta explícitamente:
+
+```bash
+python -m src.indexar_corpus --aplicar
+```
+
+Esta operación genera embeddings con Gemini y puede consumir cuota o generar costos. Necesita `GEMINI_API_KEY` o `GOOGLE_API_KEY` en el entorno. La actualización usa IDs deterministas para mantener los chunks que no cambiaron y retirar los que quedaron obsoletos.
+
+### Evaluar la recuperación del corpus RhythmMentor
+
+`docs/evaluacion_rag_rhythmmentor.json` contiene 10 consultas con respaldo y 3 sin respaldo, asociadas a IDs estables del índice. Para revisar el conjunto sin llamar a la API:
+
+```bash
+python -m src.evaluador_rag_rhythmmentor
+```
+
+Para medir precision@k, recall@k y F1 con `k=3, 5, 10`:
+
+```bash
+python -m src.evaluador_rag_rhythmmentor --aplicar
+```
+
+La evaluación incrusta las consultas con Gemini y guarda IDs recuperados y métricas en `docs/evaluacion_rag_rhythmmentor_resultados.json`. Las consultas sin respaldo se reportan como n/a y no entran en promedios. Si cambian corpus, chunking o IDs, revisa el conjunto antes de comparar resultados. Esta evaluación mide recuperación por IDs y es independiente de las métricas textuales de `src/precision.py`.
+
+Por defecto se incluyen las fichas de `corpus/manual_de_usuario.txt`, los borradores de `corpus/ejercicios_rhythmmentor.jsonl` y el texto extraíble de los artículos que el catálogo YAML marca como elegibles con licencia CC BY y cuya ubicación está dentro de `corpus/fuentes_abiertas/papers/`. Los metadatos guardan la cita, página, URL, licencia y límites de aplicabilidad. El contexto recuperado incluye la cita y esos límites. La extracción solo lee texto; no hace OCR ni extrae imágenes.
+
+Los documentos de `data/books/` y las fichas bibliográficas YAML no se indexan. No se debe inferir permiso de reutilización porque un archivo sea local o descargable. Las fichas de ejercicios están marcadas como borradores no validados: la aplicación no mide la ejecución ni convierte esos ejercicios en instrucciones pedagógicas verificadas. `pypdf` extrae texto, no imágenes ni OCR; `fontTools` permite decodificar algunas fuentes PDF que pypdf no interpreta completamente por sí solo.
+
+Para una previsualización que excluya artículos y solo prepare contenido propio:
+
+```bash
+python -m src.indexar_corpus --sin-papers
+```
+
 ### Diseñar una sesión de práctica con LangChain
 
 ```bash
@@ -207,6 +249,11 @@ Las sesiones aprobadas se guardan en `data/sesiones.db`. La carpeta `data/` est�
 
 ```text
 .
+├── corpus/
+│   ├── ejercicios_rhythmmentor.jsonl   # Borradores propios; pendientes de validación musical
+│   ├── manual_de_usuario.txt           # Hechos del producto y límites actuales
+│   ├── fuentes_abiertas/papers/         # Papers CC BY preparados para extracción de texto
+│   └── referencias/                     # Fichas de cita/licencia; no se indexan
 ├── data/                         # Base local; excluida de Git
 ├── docs/
 │   ├── comparativas de modelos
@@ -227,10 +274,12 @@ Las sesiones aprobadas se guardan en `data/sesiones.db`. La carpeta `data/` est�
 │   ├── consumir_gemini.py
 │   ├── enrutamiento.py
 │   ├── herramientas_rhythmmentor.py
+│   ├── indexar_corpus.py
 │   ├── pipeline_limpieza.py
 │   ├── pipeline_texto.py
 │   ├── precision.py
 │   ├── repositorio_sesiones.py
+│   ├── rag_indexer.py
 │   ├── revision_manual.py
 │   └── prompts/
 │       ├── banco.py

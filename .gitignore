@@ -5,6 +5,8 @@ env/
 
 # Variables de entorno (secretos, nunca se sube)
 .env
+.env.*
+!.env.example
 
 # Cachés y compilados de Python
 __pycache__/
@@ -17,14 +19,22 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Logs
+# Logs operativos y registros locales (pueden contener datos de consultas)
 *.log
+rag_logs.jsonl
+registros_latencia_costo_rhythmmentor.jsonl
+
+# Configuración local de Postman/colección compartida de workspace
+.postman/
+postman/globals/
 
 # Datos locales del proyecto (sesiones de práctica)
 data/
 
-# Datos 
+# Bases e índices locales generados
 chroma_db/
+vectorstore_rhythmmentor/
+vectorstore_ejemplo/
 
 #Credenciales
 credenciales.json

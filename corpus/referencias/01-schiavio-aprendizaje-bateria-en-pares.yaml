@@ -1,0 +1,12 @@
+id: schiavio-2021-drum-peer
+kind: paper
+status: corpus_source_open_access
+citation: "Schiavio, A., Stupacher, J., Xypolitaki, E., Parncutt, R., & Timmers, R. (2021). Musical novices perform with equal accuracy when learning to drum alone or with a peer. Scientific Reports, 11, 13200."
+doi: "10.1038/s41598-021-91820-0"
+source_url: "https://doi.org/10.1038/s41598-021-91820-0"
+local_file: "corpus/fuentes_abiertas/papers/schiavio_et_al_2021_novices_drum_alone_or_peer.pdf"
+license: "CC BY 4.0; confirmar excepciones de material de terceros señaladas en el propio PDF."
+use: "Elegible para ingestión RAG con atribución."
+summary: "Estudio experimental de principiantes musicales que comparó aprender/tocar un patrón de batería individualmente o en dúo; no halló diferencias significativas de precisión entre condiciones."
+limitations: "Resultado de una tarea y muestra concretas; no demuestra equivalencia para todo aprendizaje colaborativo ni para progresión prolongada."
+relevance: "Apoya explorar ejercicios de imitación o turnos compartidos como opción, no como superioridad probada."

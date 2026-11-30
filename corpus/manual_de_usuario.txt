@@ -1,0 +1,56 @@
+# Guía funcional de RhythmMentor para recuperación RAG
+# Contenido propio contrastado con el código y la documentación del proyecto.
+# Estado de referencia: 30 de noviembre de 2026.
+# No contiene transcripciones de libros ni manuales de terceros.
+
+--- ID: rm_alcance ---
+RhythmMentor busca ayudar a personas principiantes que practican batería electrónica de forma autodidacta a organizar sus sesiones, elegir qué practicar, repartir el tiempo y avanzar gradualmente. El objetivo del MVP es reducir el esfuerzo de planificación y proponer sesiones ajustadas al nivel, objetivo y tiempo que comunica la persona. La propuesta se genera con un modelo de lenguaje y no equivale a una evaluación profesional de técnica musical.
+Fuente interna: docs/ficha-diseno-funcional.md, secciones 1 y 2.
+
+--- ID: rm_niveles ---
+El público inicial de RhythmMentor son personas principiantes en batería electrónica. La aplicación recibe el nivel como texto indicado por la persona y lo incorpora a la propuesta. El prototipo no define ni valida una escala formal de niveles musicales, no asigna un nivel a partir de una prueba y no debe inferir el nivel si la persona no lo informa.
+Fuente interna: docs/ficha-diseno-funcional.md, sección 1; src/cadena_tres_pasos.py; src/herramientas_rhythmmentor.py, esquema ArgumentosGuardarSesion.
+
+--- ID: rm_plan_sesion ---
+Para proponer una sesión, RhythmMentor usa el nivel, el objetivo de práctica y la duración disponible que comunica la persona; también conserva el BPM inicial cuando se indica. La cadena actual trabaja en tres pasos: extrae requisitos de la solicitud, propone ejercicios y revisa la propuesta contra la solicitud original. Si falta un dato necesario, el prompt indica que se debe pedir aclaración en vez de inventarlo. La suma de las duraciones de los ejercicios debe coincidir con el tiempo total solicitado.
+Fuente interna: src/cadena_tres_pasos.py; docs/ficha-diseno-funcional.md, RF-01 y RF-02.
+
+--- ID: rm_distribucion ---
+La herramienta distribuir_duracion_sesion reparte el tiempo total en minutos enteros entre la cantidad solicitada o propuesta de ejercicios. Reparte los minutos de la manera más uniforme posible y asigna los minutos sobrantes, de uno en uno, a los primeros ejercicios. La suma siempre coincide con el tiempo total. Si el tiempo total es menor que la cantidad de ejercicios, no alcanza para asignar al menos un minuto a cada uno y la herramienta informa que no puede hacer la distribución. Esta herramienta calcula duraciones; no elige qué ejercicios musicales realizar.
+Fuente interna: src/herramientas_rhythmmentor.py, función distribuir_duracion_sesion.
+
+--- ID: rm_progresion ---
+RhythmMentor busca proponer una progresión gradual. El prompt de ajuste de dificultad pide recomendar cambios graduales de tempo o complejidad y explicar el motivo. El proyecto no tiene una regla numérica validada para decidir cuándo subir el BPM ni mide automáticamente si una persona domina un ejercicio. El prompt de creación conserva el BPM indicado y no propone aumentarlo sin datos que lo justifiquen.
+Fuente interna: src/prompts/banco.py, prompts ajustar_dificultad y crear_sesion_practica; src/cadena_tres_pasos.py, paso de diseño; docs/ficha-diseno-funcional.md, alcance.
+
+--- ID: rm_ajuste_bpm ---
+El BPM inicial es opcional. Cuando la persona lo informa, la cadena de diseño debe conservarlo y la revisión debe comprobar que la sesión respete ese tempo. Si no hay datos de desempeño que justifiquen un cambio, el prompt de diseño indica que no se aumente el tempo. No existe actualmente un umbral implementado —por ejemplo, una cantidad de sesiones completadas— que autorice subir BPM automáticamente. Cualquier recomendación generada es una propuesta del modelo, no una medición de precisión rítmica.
+Fuente interna: src/cadena_tres_pasos.py; src/prompts/banco.py; src/herramientas_rhythmmentor.py, campo tempo_inicial_bpm.
+
+--- ID: rm_evaluacion_sesion ---
+La revisión de una sesión generada compara el plan con los requisitos originales: nivel, objetivo, tiempo disponible y BPM indicado; también comprueba que las duraciones sumen el total solicitado. El repositorio valida que cada ejercicio guardado tenga duración entera positiva y que la suma de las duraciones coincida con la duración total. Estas comprobaciones validan la estructura de la sesión; no certifican que el ejercicio sea musicalmente correcto ni miden la ejecución de la persona.
+Fuente interna: src/cadena_tres_pasos.py, paso de revisión; src/repositorio_sesiones.py, validación de datos; docs/ficha-diseno-funcional.md, RNF-01.
+
+--- ID: rm_autoevaluacion_progreso ---
+La autoevaluación posterior a la práctica está definida como parte del alcance previsto: registrar si la sesión se completó, la dificultad percibida en una escala de 1 a 5 y un comentario opcional. El plan funcional propone consultar hasta las tres autoevaluaciones más recientes para orientar una sesión futura. Esta adaptación basada en progreso todavía está pendiente de implementación; el prototipo no debe afirmar que ya analiza resultados persistidos ni que mide automáticamente el desempeño.
+Fuente interna: docs/ficha-diseno-funcional.md, RF-04 y alcance; docs/TODO.md, sección de prioridad Gate 3.
+
+--- ID: rm_guardado ---
+La herramienta guardar_sesion_practica solo intenta guardar una sesión cuando la persona lo solicita explícitamente. Antes de escribir, muestra un resumen y pide aprobación humana. Solo la respuesta "s" seguida de Enter dentro de 15 segundos aprueba el guardado. El rechazo, el timeout, una interrupción o la falta de una terminal interactiva cancelan la escritura. También se rechaza el guardado si las duraciones de los ejercicios no suman el total de la sesión.
+Fuente interna: src/herramientas_rhythmmentor.py, funciones esperar_aprobacion y guardar_sesion_practica; docs/ficha-diseno-funcional.md, RF-06 y RNF-02.
+
+--- ID: rm_persistencia ---
+Las sesiones aprobadas se guardan en SQLite. El repositorio permite guardar, consultar, listar, editar y eliminar sesiones. Aunque el repositorio tiene una operación de eliminación permanente, eliminar una sesión todavía no está disponible como herramienta del agente. El guardado persistente requiere la aprobación descrita en este corpus.
+Fuente interna: src/repositorio_sesiones.py; src/herramientas_rhythmmentor.py; docs/limites_autonomia_agente.md.
+
+--- ID: rm_memoria ---
+El historial de conversación del agente se conserva temporalmente en memoria RAM y se separa por session_id. Se pierde al cerrar el proceso. Este historial no es la misma información que las sesiones de práctica guardadas en SQLite ni constituye un historial persistente de progreso.
+Fuente interna: README.md, sección Agente con herramientas y memoria; src/agente_con_memoria.py.
+
+--- ID: rm_limites_prototipo ---
+El prototipo genera propuestas a partir de texto y no escucha ni analiza la ejecución musical. No mide precisión, estabilidad del pulso, velocidad real, coordinación ni postura; tampoco confirma que la persona haya realizado los ejercicios. La calidad musical de las respuestas todavía no cuenta con una evaluación cualitativa sistemática. RhythmMentor no sustituye la enseñanza de una persona calificada ni debe presentar una propuesta del modelo como diagnóstico o consejo médico.
+Fuente interna: docs/ficha-diseno-funcional.md, alcance y CA-02; docs/decision-arquitectura.md, sección Calidad de las respuestas.
+
+--- ID: rm_estado_midi ---
+La conexión con una batería física Alesis Nitro Mesh y la captura de eventos MIDI todavía no están implementadas en RhythmMentor. El proyecto no recibe eventos de los pads, no conoce notas o velocidades MIDI y no calcula métricas a partir de golpes. La integración con la batería, el mapeo de notas y la gestión de desconexiones están registrados como trabajo futuro.
+Fuente interna: docs/ficha-diseno-funcional.md, Fuera de alcance; docs/TODO.md, Integración futura con la batería Alesis Nitro Mesh.

@@ -1,0 +1,12 @@
+id: how-2021-prisma-music-practice
+kind: review
+status: reference_only_all_rights_reserved
+citation: "How, E. R., Tan, L., & Miksza, P. (2021). A PRISMA review of research on music practice. Musicae Scientiae."
+doi: "10.1177/10298649211005531"
+source_url: "https://doi.org/10.1177/10298649211005531"
+local_file: "data/books/MS-2021-005531.pdf"
+license: "El archivo es manuscrito aceptado con aviso de copyright SAGE y todos los derechos reservados. Acceso no equivale a licencia abierta."
+use: "Referencia bibliográfica y síntesis propia con atribución; no incluir PDF íntegro en corpus RAG."
+summary: "Revisión PRISMA de investigación sobre práctica musical entre 1928 y junio de 2020; incluye 296 estudios y cubre práctica deliberada, estrategias, práctica mental, metacognición, autorregulación y autoeficacia."
+limitations: "Revisión amplia de música, no guía validada de batería."
+relevance: "Mapa para buscar evidencia específica sobre diseño de prácticas y autorregulación."
