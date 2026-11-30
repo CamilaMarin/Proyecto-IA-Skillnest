@@ -2,6 +2,25 @@
 
 Lista de pruebas unitarias que conviene agregar en futuras iteraciones de RhythmMentor. Las pruebas deben usar mocks o datos temporales para evitar llamadas reales a Gemini y escrituras sobre los resultados del proyecto.
 
+## Prioridad de las tres semanas restantes: Gate 3
+
+El orden, el contrato de endpoints y los hitos están desarrollados en [gates/gate3/planificacion-frontend-api.md](gates/gate3/planificacion-frontend-api.md).
+
+- [ ] Integrar el recuperador Chroma al flujo principal de generación de sesiones y devolver las fuentes utilizadas.
+- [ ] Ampliar el registro SQLite de sesiones con una autoevaluación posterior a la práctica: completada (sí/no), dificultad percibida de 1 a 5 y comentario opcional.
+- [ ] Consultar hasta las tres sesiones más recientes del perfil local y usar sus autoevaluaciones para ajustar la siguiente propuesta; si no existen, generar una sesión inicial. No usar la memoria conversacional como sustituto del progreso persistente.
+- [ ] Añadir pruebas para persistencia/consulta de autoevaluaciones y adaptación con cero, una y tres sesiones previas.
+- [ ] Implementar endpoints FastAPI para generación de sesiones y registro/consulta de progreso, con validación de entradas y respuestas HTTP documentadas.
+- [ ] Crear Dockerfile y `.dockerignore`; inyectar credenciales por variables de entorno y verificar que SQLite/vector store persistan donde corresponde al reiniciar el contenedor.
+- [ ] Ejecutar una prueba end-to-end con datos simulados en Docker y documentar instalación, configuración y ejecución en el README.
+- [ ] Reservar tiempo para completar matriz de pruebas, revisión de riesgos, evidencia de ejecución y preparación de la demo/defensa.
+
+### Frontend de demo
+
+- [ ] Crear un cliente React + TypeScript + Vite para generar sesiones, ver fuentes, confirmar guardado y registrar el resultado de la práctica; seguir los contratos en `docs/gates/gate3/planificacion-frontend-api.md`.
+- [ ] Mostrar el patrón como cuadrícula de 16 pasos para bombo, caja y hi-hat, con reproducción/pausa, tempo y resaltado del paso actual usando datos estructurados de la API.
+- [ ] Mantener la partitura tradicional con VexFlow o LilyPond como ampliación posterior; no pedir al modelo que genere imágenes de partituras.
+
 ## Cliente y respuestas del proveedor
 
 - [ ] `armar_peticion`: rechazar preguntas vacías y comprobar que incluye `system_instruction`, `response_schema` y el modelo indicado.
@@ -53,11 +72,11 @@ Lista de pruebas unitarias que conviene agregar en futuras iteraciones de Rhythm
 - [x] Implementar `guardar_sesion_practica` con aprobación explícita y timeout que cancela el guardado.
 - [x] Probar aprobación, rechazo, timeout simulado y rechazo de duraciones inconsistentes, sin llamadas a Gemini.
 - [x] Registrar interacciones reales de distribución y guardado en `trazas_agente.jsonl`.
-- [x] Actualizar `docs/limites_autonomia_agente.md`: documentar `guardar_sesion_practica`, su aprobación y el timeout; aclarar que el borrado permanente todavía no está expuesto como herramienta.
+- [x] Actualizar `docs/governance/limites_autonomia_agente.md`: documentar `guardar_sesion_practica`, su aprobación y el timeout; aclarar que el borrado permanente todavía no está expuesto como herramienta.
 - [x] Alinear el plan ante errores del documento con la política actual: preguntar si falta el tiempo total; si falta la cantidad de ejercicios, el agente puede proponerla y explicitar que es su propuesta.
 - [ ] Distinguir en la observación de la herramienta un rechazo explícito de un timeout, para que las trazas permitan auditarlos por separado.
 - [ ] Probar manualmente el flujo del timeout en una terminal Windows; el código tiene una rama específica para Windows, pero las pruebas ejecutadas fueron en el entorno macOS.
 - [ ] Revisar la migración desde `InMemoryChatMessageHistory`, que genera una advertencia de obsolescencia con la versión instalada de LangChain.
 - [ ] Actualizar el README con los agentes, SQLite, aprobación, timeout y archivos nuevos.
 - [ ] Decidir si se implementará una herramienta HITL para el borrado permanente de sesiones; actualmente solo existe el método del repositorio.
-- [x] pruebas CRUD de SQLite: ya existe `tests/test_repositorio_sesiones.py` con guardado/lectura, edición, borrado y validación de duraciones.
+- [x] pruebas CRUD de SQLite: ya existe `tests/sessions/test_repositorio_sesiones.py` con guardado/lectura, edición, borrado y validación de duraciones.
