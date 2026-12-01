@@ -1,49 +1,48 @@
-# Calendario alternativo: incluye fines de semana y feriado
+# Calendario vigente de Gate 3: inicio 30 de noviembre
 
-Este calendario distribuye las mismas tareas seleccionadas en todos los días entre el **26 de noviembre y el 17 de diciembre de 2026**, incluidos sábados, domingos y el feriado del 8 de diciembre. El **18 de diciembre** queda reservado para Gate 3, demo y defensa.
+**Horizonte:** lunes 30 de noviembre a lunes 14 de diciembre de 2026, ambos inclusive (**15 días calendario**).
+**Organización:** cinco periodos consecutivos de tres días. Se cuentan fines de semana y el feriado nacional del martes 8 de diciembre.
+**Gate 3:** demo y defensa el viernes 18 de diciembre. Los días 15–17 quedan para contingencia y ensayo, sin sumar funcionalidades.
 
-## Carga estimada
+## Cálculo de carga
 
-- Estimación central del sitio: **54,8 h** (rango de **24,6 a 101,4 h**).
-- La suma de las horas visibles por tarea es aproximadamente **55,5 h** por redondeo.
-- En 22 días calendario, el promedio es de aproximadamente **2 h 30 min diarios** según el total central; con las horas visibles, queda en **2 h 31 min diarios**.
-- Si se reparten también **4 h de contingencia**, la dedicación media recomendada es de aproximadamente **2 h 42 min diarios**.
+Se conserva como base la estimación ya usada: **55,5 h** de trabajo visible (estimación central interna: **54,8 h**, rango de **24,6–101,4 h**) y **4 h de contingencia aparte**.
 
-## Distribución diaria
+- Trabajo promedio por periodo: **55,5 h ÷ 5 = 11,1 h** (11 h 6 min por cada tres días); la carga concreta varía entre 10 y 12 h.
+- Promedio de trabajo diario: **55,5 h ÷ 15 = 3 h 42 min**.
+- Reserva proporcional: **4 h ÷ 5 = 48 min por periodo**.
+- Promedio diario contando la reserva: **59,5 h ÷ 15 = 3 h 58 min**.
 
-Se fraccionan algunas tareas para repartir el trabajo de manera continua; las cifras indican horas de dedicación ese día.
+Estas horas proceden del estimador completo y comprenden tareas ya realizadas y extras fuera del MVP; sirven de referencia de carga, no representan el esfuerzo neto pendiente. Las horas de clase no están incluidas.
 
-| Fecha | Trabajo del día | Horas |
-| --- | --- | ---: |
-| **Jue. 26 nov.** | Configurar API key y primera llamada; prompt de sistema y plantillas. | **2,2 h** |
-| **Vie. 27 nov.** | Salida estructurada; streaming de respuestas. | **2,7 h** |
-| **Sáb. 28 nov.** | Cambiar entre proveedores o modelos. | **2,2 h** |
-| **Dom. 29 nov.** | Cadena LCEL básica; inicio de carga y fragmentación de documentos. | **2,5 h** |
-| **Lun. 30 nov.** | Terminar carga y fragmentación; inicio de embeddings y base vectorial. | **2,5 h** |
-| **Mar. 1 dic.** | Terminar embeddings; inicio de retriever y cadena RAG. | **2,5 h** |
-| **Mié. 2 dic.** | Terminar RAG; memoria conversacional; inicio de herramientas personalizadas. | **2,5 h** |
-| **Jue. 3 dic.** | Terminar herramientas personalizadas; inicio de agente con herramientas. | **2,5 h** |
-| **Vie. 4 dic.** | Terminar agente con herramientas; aristas condicionales/enrutamiento. | **2,5 h** |
-| **Sáb. 5 dic.** | Terminar enrutamiento; inicio de grafo LangGraph básico. | **2,5 h** |
-| **Dom. 6 dic.** | Terminar grafo LangGraph; inicio de persistencia/checkpointing. | **2,5 h** |
-| **Lun. 7 dic.** | Terminar checkpointing; inicio de humano en el ciclo. | **2,5 h** |
-| **Mar. 8 dic. (feriado)** | Terminar humano en el ciclo; inicio de multiagente con supervisor. | **2,5 h** |
-| **Mié. 9 dic.** | Terminar multiagente; inicio de endpoint FastAPI. | **2,5 h** |
-| **Jue. 10 dic.** | Terminar endpoint; inicio de streaming con FastAPI. | **2,5 h** |
-| **Vie. 11 dic.** | Terminar streaming; endpoints asíncronos/errores HTTP; autenticación básica. | **2,5 h** |
-| **Sáb. 12 dic.** | Pruebas de API; Dockerfile; inicio de Docker Compose. | **2,5 h** |
-| **Dom. 13 dic.** | Terminar Docker Compose; optimizar imagen; inicio de despliegue. | **2,5 h** |
-| **Lun. 14 dic.** | Terminar despliegue; manejo de errores y reintentos. | **2,5 h** |
-| **Mar. 15 dic.** | Pruebas y casos de evaluación; inicio de trazas con LangSmith. | **2,5 h** |
-| **Mié. 16 dic.** | Terminar trazas; interfaz simple. | **2,5 h** |
-| **Jue. 17 dic.** | Terminar interfaz simple; README y documentación. | **3,0 h** |
-| **Vie. 18 dic.** | Gate 3: demo y defensa técnica. | **Fuera de la estimación** |
+## Hitos por periodos de tres días
 
-## Comparación con el calendario de días hábiles
+| Hito | Fechas | Trabajo asignado en el periodo | Entrega verificable | Horas |
+| --- | --- | --- | --- | ---: |
+| H1 | 30 nov.–2 dic. | API y contrato (6 h); inicio de RAG (2 h); esquema de feedback (1 h); esqueleto de frontend con datos simulados (1 h). | Contrato y modelos API; generación inicial validada; servicios y frontend pueden trabajar contra interfaces acordadas. | 10 h |
+| H2 | 3–5 dic. | Terminar RAG (6 h); persistencia/consulta de feedback (3 h); formulario y vista de resultados (2 h). | Generación RAG entrega fuentes; feedback queda guardado; frontend muestra una respuesta simulada o real. | 11 h |
+| H3 | 6–8 dic. | Adaptación, aprobación y timeout (6 h); cuadrícula y reproducción local (3 h); base de Compose (2 h). | Progreso considera hasta tres registros; patrón se reproduce desde datos estructurados; Compose queda preparado. | 11 h |
+| H4 | 9–11 dic. | Conectar frontend/API (4 h); completar Compose, entorno y persistencia (6 h); preparar matriz de pruebas (2 h). | Dos servicios conectados, persistencia verificada y casos de prueba listos. | 12 h |
+| H5 | 12–14 dic. | Interfaz/integración final (2 h); pruebas end-to-end, correcciones, README, evidencia y ensayo (9,5 h). | Recorrido completo con datos simulados, documentación y evidencia de Gate 3. | 11,5 h |
+| **Total** | **15 días** | **Cinco periodos de tres días** |  | **55,5 h** |
 
-| Opción | Días con trabajo | Promedio central | Con 4 h de contingencia |
-| --- | ---: | ---: | ---: |
-| Solo días hábiles, excluyendo el feriado | 15 | 3 h 39 min/día | 3 h 55 min/día |
-| Incluye fines de semana y feriado | 22 | 2 h 30 min/día | 2 h 42 min/día |
+La carga de cada periodo suma **10 + 11 + 11 + 12 + 11,5 = 55,5 h**. Las cuatro horas de contingencia quedan fuera de los hitos.
 
-Este segundo ritmo requiere trabajar todos los días del periodo, incluidos sábados, domingos y el feriado. No descuenta tareas ya realizadas ni tareas fuera del MVP. Las horas de clase no están incluidas.
+## Vista tipo carta Gantt
+
+Las barras muestran el tiempo de calendario de cada línea de trabajo; algunas se solapan. Las estimaciones de horas por línea son API: 6 h, RAG: 8 h, progreso: 10 h, frontend: 12 h, Docker: 8 h y QA/entrega: 11,5 h.
+
+```mermaid
+gantt
+    title Gate 3 · líneas de trabajo paralelas
+    dateFormat YYYY-MM-DD
+    axisFormat %d %b
+    API y contratos (6 h): api, 2026-11-30, 3d
+    Integración RAG (8 h): rag, 2026-11-30, 6d
+    Progreso y guardado (10 h): progreso, 2026-12-01, 8d
+    Frontend con mocks e integración (12 h): frontend, 2026-12-01, 14d
+    Docker Compose y persistencia (8 h): docker, 2026-12-06, 6d
+    Pruebas, documentación y entrega (11.5 h): qa, 2026-12-09, 6d
+```
+
+El calendario cuenta sábados, domingos y el feriado del 8 de diciembre como parte de los periodos; la dedicación diaria se distribuye dentro de cada bloque. El 15–17 de diciembre es reserva final y el 18 es la defensa.

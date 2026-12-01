@@ -1,6 +1,6 @@
 # Plan de frontend y API para RhythmMentor
 
-**Horizonte:** aproximadamente tres semanas, del 26 de noviembre al sprint Gate 3 del 14–18 de diciembre de 2026.
+**Horizonte:** construcción del 30 de noviembre al 14 de diciembre de 2026, en cinco periodos de tres días; del 15 al 17 queda contingencia y ensayo. Gate 3, demo y defensa se reservan para el 18 de diciembre.
 **Meta:** entregar un flujo de extremo a extremo que genere una práctica con RAG, la muestre visualmente, permita registrar progreso y se ejecute mediante FastAPI dentro de Docker.
 
 **Diagrama de arquitectura objetivo:** [docs/diagrama_arquitectura_mvp_v2.svg](diagrama_arquitectura_mvp_v2.svg).
@@ -16,7 +16,7 @@
 | Notación futura | VexFlow | Considerarlo después del Gate 3 para dibujar partitura convencional. No es requisito de la primera demo. |
 | API | FastAPI + modelos Pydantic | Validar solicitudes y respuestas, exponer OpenAPI y llamar a los componentes de sesión y RAG que ya existen. |
 | Datos | SQLite y Chroma locales | SQLite para sesiones y autoevaluaciones; Chroma para recuperar material educativo. Gemini se conserva como proveedor del modelo y embeddings. |
-| Entrega | Docker | Construir la interfaz estática y servirla junto con la API para el capstone. Mantener los datos persistentes en un volumen e inyectar la API key por entorno. |
+| Entrega | Docker Compose | Ejecutar dos servicios coordinados: frontend web y API FastAPI. El frontend envía `/api` a la API; datos persistentes en volúmenes e API key inyectada por entorno. |
 
 Vite es una herramienta de desarrollo y compilación que genera assets estáticos; React documenta su uso con herramientas de build como Vite. FastAPI permite definir modelos de request/response y genera documentación OpenAPI. Si frontend y API se ejecutan en orígenes distintos durante el desarrollo, configurar el proxy de Vite o permitir explícitamente el origen local con CORS. [Guía oficial de Vite](https://vite.dev/guide/), [React: crear una app desde cero](https://react.dev/learn/build-a-react-app-from-scratch), [modelos de respuesta de FastAPI](https://fastapi.tiangolo.com/tutorial/response-model/), [CORS en FastAPI](https://fastapi.tiangolo.com/tutorial/cors/).
 
@@ -91,20 +91,15 @@ Los índices de pasos van de 0 a 15. El frontend no interpreta texto libre para 
 - Añadir consulta ordenada de las tres autoevaluaciones más recientes para alimentar el prompt de generación.
 - Reutilizar el indexador/recuperador Chroma existente desde un servicio de aplicación y devolver fuente/cita al frontend.
 - Añadir una representación estructurada del patrón en la salida de sesión; validar que los índices estén entre 0 y 15.
-- Crear los modelos Pydantic de petición/respuesta y las rutas en un módulo `src/api/`.
+- Crear los modelos Pydantic de petición/respuesta y las rutas en `api/`, reutilizando la lógica de `src/rhythmmentor/`.
 - Mover la aprobación del guardado desde la confirmación interactiva de terminal al flujo de usuario: vista previa, confirmación en pantalla y petición de guardado. No llamar desde HTTP a una función que bloquea esperando teclado en terminal.
-- Servir el build de Vite desde FastAPI en la imagen final para mantener un origen en la demo; si se prefiere un contenedor web separado, documentar el proxy/CORS de forma explícita.
+- Ejecutar frontend y API como servicios separados en Docker Compose. Configurar el servidor del frontend para enviar `/api` a FastAPI y mantener un origen único en la demo; documentar el proxy y sus puertos.
 
-## Calendario propuesto
+## Calendario propuesto y carta Gantt
 
-| Fechas del curso | Trabajo | Resultado comprobable |
-| --- | --- | --- |
-| **26–27 nov.** | Definir contrato JSON y levantar FastAPI; crear modelos Pydantic, `health` y el esqueleto de generación de vista previa. Validar casos correctos e incorrectos con un servicio simulado si la integración todavía no está lista. | `/docs` muestra rutas; la API valida la solicitud y responde con la estructura acordada. |
-| **30 nov.–2 dic.** | Añadir persistencia de autoevaluación y consulta de las últimas tres; integrar RAG al flujo principal. | Prueba de generación sin historial y con historial; RAG devuelve citas. |
-| **3–4 dic.** | Crear frontend React/Vite: formulario, patrón de 16 pasos, reproducción local, confirmación para guardar y formulario de progreso. Conectar a la API. | Recorrido completo en navegador con datos de prueba. |
-| **7–9 dic.** | Preparar Dockerfile, incluir los assets compilados, configurar variables de entorno y volumen de datos; ejecutar API y frontend desde el contenedor. | Imagen construida y demo local reproducible; reiniciar conserva SQLite/Chroma según configuración. |
-| **10–11 dic.** | Pruebas integradas de entradas válidas/inválidas, guardado, progreso, citas y fallos de proveedor; README y evidencia de ejecución. | Checklist de Gate 3, documentación y logs sin secretos. |
-| **14–18 dic.** | Congelar alcance, corregir fallos críticos, ensayar demo y defensa técnica. | Demo reproducible del flujo de extremo a extremo. |
+El plan de trabajo está dividido en cinco bloques de tres días, desde el 30 de noviembre hasta el 14 de diciembre. Incluye fines de semana y el feriado del 8 de diciembre; el reparto de tareas, horas y la carta Gantt con líneas paralelas están en el [calendario vigente de Gate 3](calendario-estimacion-incluye-fines-de-semana.md). El 15–17 de diciembre queda para contingencias y ensayo, sin añadir funcionalidades.
+
+La composición final usa dos servicios Docker Compose: frontend y API. La partitura tradicional, edición de patrones, MIDI, cuentas y despliegue público siguen fuera del alcance.
 
 **Regla de recorte:** si se atrasa el calendario, mantener API, RAG, patrón estructurado, feedback básico y Docker; reducir primero navegación, historial visual extendido y variaciones de notación. No implementar VexFlow, MIDI, cuentas ni edición de partituras dentro de estas tres semanas.
 
