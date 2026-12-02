@@ -1,0 +1,47 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      RHYTHMENTOR_CHAT_MODEL: ${RHYTHMENTOR_CHAT_MODEL:-gemini-3.5-flash-lite}
+      RHYTHMENTOR_RAG_MAX_DISTANCE: ${RHYTHMENTOR_RAG_MAX_DISTANCE:-0.55}
+      RHYTHMENTOR_DB_PATH: /app/data/sesiones.db
+    volumes:
+      - sesiones:/app/data
+      - vectorstore:/app/vectorstore_rhythmmentor
+    expose:
+      - "8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  sesiones:
+  vectorstore:
