@@ -1,32 +1,35 @@
+"""Ejecuta los casos compartidos contra una API RhythmMentor ya levantada."""
+
+import os
+import sys
+
 import httpx2
 
+try:
+    from .casos import CASOS, ejecutar_caso
+except ImportError:  # Permite `python api/cliente_externo.py` desde la raíz.
+    from casos import CASOS, ejecutar_caso
+
+
+BASE_URL = os.getenv("RHYTHMENTOR_API_URL", "http://127.0.0.1:8000")
+
+
+def ejecutar(base_url: str = BASE_URL) -> tuple[int, int]:
+    correctos = 0
+    with httpx2.Client(base_url=base_url, timeout=60) as cliente:
+        for caso in CASOS:
+            try:
+                ok, estado, cuerpo = ejecutar_caso(cliente, caso)
+            except httpx2.RequestError as error:
+                print(f"{caso['id']} ERROR ({type(error).__name__})")
+                continue
+            correctos += int(ok)
+            detalle = "PASA" if ok else f"FALLA; HTTP {estado}; {cuerpo[:180]}"
+            print(f"{caso['id']} {caso['metodo']} {caso['ruta']}: {detalle}")
+    return correctos, len(CASOS)
+
+
 if __name__ == "__main__":
-    #1. Crear el cliente y que este apunte a mi servidor
-    with httpx2.Client(base_url="http://127.0.0.1:8000") as cliente:
-
-        #2. Generar la petición: GET
-        peticion_bienvenido = cliente.get("/bienvenido")
-        print("GET /bienvenido ->", peticion_bienvenido.status_code, peticion_bienvenido.json())
-
-        #3. Generar la petición: POST
-        #pregunta = input("Ingresa tu pregunta.") 
-        peticion_consulta = cliente.post("/consultas_v2", json={"pregunta": "¿Cuánto tiempo tengo para la devolucion?"})
-        #peticion_consulta = cliente.post("/consultas_v2", json={"pregunta": pregunta})
-        print("POST /consultas_v2 (con pregunta) ->", peticion_consulta.status_code, peticion_consulta.json())
-
-        #4. Generar una petición: POST mostrando error
-        peticion_consulta_vacia = cliente.post("/consultas_v2", json={"pregunta": ""})
-        print("POST /consultas_v2 (sin pregunta) ->", peticion_consulta_vacia.status_code, peticion_consulta_vacia.json())
-
-        #5. Generar una peticion "genérica"
-        """
-        CASOS = [
-            {
-                "id": "V-001",
-                "descripcion": "ABC123",
-                ...
-                "metodo": "POST"
-            }
-        ]
-        """
-        #cliente.request(metodo, ruta, json=diccionario_json)
+    aprobados, total = ejecutar(sys.argv[1] if len(sys.argv) > 1 else BASE_URL)
+    print(f"Resultado: {aprobados}/{total} casos")
+    sys.exit(0 if aprobados == total else 1)

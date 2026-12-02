@@ -97,6 +97,7 @@ class RepositorioSesiones:
             instrucciones = ejercicio.get("instrucciones", "")
             duracion = ejercicio.get("duracion_minutos")
             tempo = ejercicio.get("tempo_bpm")
+            patron = ejercicio.get("patron")
 
             if not isinstance(nombre, str) or not nombre.strip():
                 raise ValueError(f"El ejercicio {indice} necesita un nombre.")
@@ -116,14 +117,28 @@ class RepositorioSesiones:
                     f"El tempo del ejercicio {indice} debe ser un entero positivo o None."
                 )
 
-            ejercicios_normalizados.append(
-                {
-                    "nombre": nombre.strip(),
-                    "instrucciones": instrucciones.strip(),
-                    "duracion_minutos": duracion,
-                    "tempo_bpm": tempo,
-                }
-            )
+            if patron is not None:
+                if not isinstance(patron, dict):
+                    raise ValueError(f"El patrón del ejercicio {indice} debe ser un objeto.")
+                if patron.get("subdivisiones_por_compas") != 16:
+                    raise ValueError("El patrón debe usar 16 subdivisiones por compás.")
+                if not isinstance(patron.get("pistas"), list):
+                    raise ValueError("Las pistas del patrón deben ser una lista.")
+                for pista in patron["pistas"]:
+                    if not isinstance(pista, dict) or not isinstance(pista.get("pasos"), list):
+                        raise ValueError("Cada pista debe incluir una lista de pasos.")
+                    if any(type(paso) is not int or paso < 0 or paso > 15 for paso in pista["pasos"]):
+                        raise ValueError("Los pasos del patrón deben ser enteros entre 0 y 15.")
+
+            ejercicio_normalizado = {
+                "nombre": nombre.strip(),
+                "instrucciones": instrucciones.strip(),
+                "duracion_minutos": duracion,
+                "tempo_bpm": tempo,
+            }
+            if patron is not None:
+                ejercicio_normalizado["patron"] = patron
+            ejercicios_normalizados.append(ejercicio_normalizado)
 
         suma_duraciones = sum(
             ejercicio["duracion_minutos"]

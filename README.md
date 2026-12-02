@@ -83,16 +83,18 @@ Usa también `python3` en lugar de `python` en los comandos de ejecución de est
 Desde la raíz del repositorio, ejecuta:
 
 ```bash
-python -m pytest tests -v
+python -m pytest -v
 ```
 
 En macOS/Linux, si python no está disponible:
 
 ```bash
-python3 -m pytest tests -v
+python3 -m pytest -v
 ```
 
 Las pruebas usan pytest, unittest.mock y RunnableLambda para simular respuestas y fallos. No envían solicitudes reales a Gemini ni necesitan una API key.
+
+La suite de test para la API está en `api/test/`; ejecuta los casos de API con `TestClient` y generación simulada. La ejecución contra una API real usa los casos compartidos de `api/casos.py` mediante `api/cliente_externo.py` o `api/registrar_pruebas.py`, y requiere el servicio levantado y Gemini/Chroma configurados. Consulta [api/README.md](api/README.md) para los comandos.
 
 La suite cubre:
 
@@ -133,6 +135,34 @@ GEMINI_API_KEY=tu_api_key_de_gemini_aqui
 ```
 
 La integración actual busca la variable `GEMINI_API_KEY`. El archivo `.env` contiene credenciales, está excluido por `.gitignore` y no debe subirse ni compartirse. `.env.example` solo debe contener nombres de variables y valores ficticios, nunca una llave real.
+
+## Ejecutar API y frontend con Docker Compose
+
+Desde la raíz del repositorio, crea `.env` a partir de `.env.example` y agrega una clave válida de Gemini. Antes del primer arranque, indexa el corpus en el volumen persistente de Chroma:
+
+```bash
+docker compose run --build --rm api python -m src.rhythmmentor.rag.indexar_corpus --aplicar
+```
+
+Luego inicia API y frontend:
+
+```bash
+docker compose up --build -d
+```
+
+- Frontend: <http://localhost:8080>
+- Documentación de la API a través del frontend: <http://localhost:8080/api/docs>
+- Para cambiar el puerto del frontend, define `FRONTEND_PORT` en `.env`.
+
+Compose ejecuta la API desde `api/servicio/` y sirve el frontend estático desde Nginx en otro contenedor. Los volúmenes `sesiones` y `vectorstore` persisten SQLite y Chroma entre reinicios. La clave se inyecta al contenedor de API como variable de entorno; no se copia a la imagen. El backend ya expone los endpoints de salud, generación, guardado, historial, feedback y progreso. El frontend actual sigue siendo una pantalla mínima de estado; la interfaz completa de práctica aún está pendiente.
+
+Para ejecutar el registro de pruebas contra la API servida a través del frontend:
+
+```bash
+python -m api.registrar_pruebas http://localhost:8080
+```
+
+El reporte se guarda en `api/docs/registro_pruebas.md`. Los casos de generación llaman a Gemini y pueden consumir cuota. Si configuraste otro `FRONTEND_PORT`, usa ese puerto en la URL.
 
 ## Ejecutar los programas
 
@@ -371,7 +401,12 @@ Este ejercicio histórico recorre un banco genérico de prompts y cuenta cuánta
 ## Estructura del proyecto
 
 ```text
-
+api/servicio/              # FastAPI, esquemas, errores y servicios de aplicación
+api/                       # Casos HTTP, cliente externo, registro y pruebas 
+api/test/test_api.py       # Pruebas de contrato con FastAPI TestClient
+src/rhythmmentor/          # Lógica existente de RAG, sesiones y agentes
+docs/gates/gate3/          # Diseño, criterios, planificación y evidencia del Gate 3
+```
 ## Mapa de carpetas
 
 - `src/rhythmmentor/agents/`: cadenas, enrutamiento, agentes y herramientas de práctica.
@@ -382,6 +417,6 @@ Este ejercicio histórico recorre un banco genérico de prompts y cuenta cuánta
 - `src/rhythmmentor/governance/`, `prompts/` y `observability/`: decisiones, versiones de prompt y registros RAG.
 - `docs/`: arquitectura, evidencia de Gates, evaluaciones y operación.
 - `examples/curso/`: ejercicios históricos; `archivo_chroma/` contiene demos que dependen de índices locales no distribuidos.
-- `tests/`: pruebas agrupadas por área; pytest las descubre desde `tests/`.
+- `tests/`: pruebas agrupadas por área; `api/test/` contiene la suite HTTP de la API. Pytest descubre ambas ubicaciones desde la raíz.
 
 `data/`, `vectorstore_rhythmmentor/` y los logs operativos son locales y están excluidos de Git. El detalle de los ensayos de instalación se conserva en [docs/operations/ensayos_instalacion.md](docs/operations/ensayos_instalacion.md).
