@@ -47,7 +47,7 @@
   <text x="905" y="311" text-anchor="middle" class="body">POST /sessions/generate</text>
   <text x="905" y="335" text-anchor="middle" class="body">POST /sessions · GET /progress</text>
   <text x="905" y="359" text-anchor="middle" class="body">POST /sessions/{id}/feedback</text>
-  <text x="905" y="383" text-anchor="middle" class="small">OpenAPI · /docs · respuestas JSON</text>
+  <text x="905" y="383" text-anchor="middle" class="small">OpenAPI · /api/docs · respuestas JSON</text>
 
   <!-- Application service -->
   <rect x="730" y="445" width="350" height="190" rx="16" class="focus"/>

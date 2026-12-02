@@ -21,7 +21,7 @@ Estas horas proceden del estimador completo y comprenden tareas ya realizadas y 
 | --- | --- | --- | --- | ---: |
 | H1 | 30 nov.–2 dic. | API y contrato (6 h); inicio de RAG (2 h); esquema de feedback (1 h); esqueleto de frontend con datos simulados (1 h). | Contrato y modelos API; generación inicial validada; servicios y frontend pueden trabajar contra interfaces acordadas. | 10 h |
 | H2 | 3–5 dic. | Terminar RAG (6 h); persistencia/consulta de feedback (3 h); formulario y vista de resultados (2 h). | Generación RAG entrega fuentes; feedback queda guardado; frontend muestra una respuesta simulada o real. | 11 h |
-| H3 | 6–8 dic. | Adaptación, aprobación y timeout (6 h); cuadrícula y reproducción local (3 h); base de Compose (2 h). | Progreso considera hasta tres registros; patrón se reproduce desde datos estructurados; Compose queda preparado. | 11 h |
+| H3 | 6–8 dic. | Adaptación y aprobación explícita (6 h); cuadrícula y reproducción local (3 h); base de Compose (2 h). | Progreso considera hasta tres registros; patrón se reproduce desde datos estructurados; Compose queda preparado. | 11 h |
 | H4 | 9–11 dic. | Conectar frontend/API (4 h); completar Compose, entorno y persistencia (6 h); preparar matriz de pruebas (2 h). | Dos servicios conectados, persistencia verificada y casos de prueba listos. | 12 h |
 | H5 | 12–14 dic. | Interfaz/integración final (2 h); pruebas end-to-end, correcciones, README, evidencia y ensayo (9,5 h). | Recorrido completo con datos simulados, documentación y evidencia de Gate 3. | 11,5 h |
 | **Total** | **15 días** | **Cinco periodos de tres días** |  | **55,5 h** |

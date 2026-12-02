@@ -15,7 +15,7 @@
 | Audio de práctica | Web Audio API | Reproducir un pulso/click local y mover el cursor por los pasos según BPM; no se envían llamadas al servidor por cada nota. |
 | Notación futura | VexFlow | Considerarlo después del Gate 3 para dibujar partitura convencional. No es requisito de la primera demo. |
 | API | FastAPI + modelos Pydantic | Validar solicitudes y respuestas, exponer OpenAPI y llamar a los componentes de sesión y RAG que ya existen. |
-| Datos | SQLite y Chroma locales | SQLite para sesiones y autoevaluaciones; Chroma para recuperar material educativo. Gemini se conserva como proveedor del modelo y embeddings. |
+| Datos | SQLite y Chroma locales | SQLite es un archivo usado por la API, no un contenedor de base de datos; Compose persiste `/app/data/sesiones.db` en el volumen `sesiones`. Chroma conserva el material educativo en su propio volumen. Gemini se conserva como proveedor del modelo y embeddings. |
 | Entrega | Docker Compose | Ejecutar dos servicios coordinados: frontend web y API FastAPI. El frontend envía `/api` a la API; datos persistentes en volúmenes e API key inyectada por entorno. |
 
 Vite es una herramienta de desarrollo y compilación que genera assets estáticos; React documenta su uso con herramientas de build como Vite. FastAPI permite definir modelos de request/response y genera documentación OpenAPI. Si frontend y API se ejecutan en orígenes distintos durante el desarrollo, configurar el proxy de Vite o permitir explícitamente el origen local con CORS. [Guía oficial de Vite](https://vite.dev/guide/), [React: crear una app desde cero](https://react.dev/learn/build-a-react-app-from-scratch), [modelos de respuesta de FastAPI](https://fastapi.tiangolo.com/tutorial/response-model/), [CORS en FastAPI](https://fastapi.tiangolo.com/tutorial/cors/).
@@ -43,7 +43,7 @@ Usar el prefijo `/api/v1`. Los modelos Pydantic definen y validan los JSON; las 
 | --- | --- | --- |
 | `GET /api/v1/health` | Verificar que la API responde y configurar el chequeo del contenedor. | `200` con estado de servicio. No debe exponer secretos ni datos de usuario. |
 | `POST /api/v1/sessions/generate` | Generar una vista previa sin guardar. | Recibe nivel, objetivo, duración total y BPM opcional. Usa RAG y hasta tres autoevaluaciones recientes. Devuelve ejercicios, patrón estructurado, fuentes y cuántos registros de progreso se consideraron. |
-| `POST /api/v1/sessions` | Guardar el plan que la persona confirmó en el frontend. | Recibe los datos validados de la vista previa y `confirmacion_usuario: true`; guarda en SQLite y devuelve el ID. Si falta confirmación, rechaza sin escribir. |
+| `POST /api/v1/sessions` | Guardar el plan que la persona confirmó en el frontend. | Recibe los datos validados de la vista previa y `confirmacion_usuario: true`; guarda en SQLite y devuelve el ID. Si falta confirmación, rechaza sin escribir. La confirmación no vence por tiempo; si la persona rechaza, el frontend no envía la petición. |
 | `GET /api/v1/sessions?limit=20` | Mostrar historial de planes guardados. | Devuelve sesiones recientes, ordenadas por fecha; limitar el máximo permitido. |
 | `POST /api/v1/sessions/{session_id}/feedback` | Registrar el resultado posterior a la práctica. | Recibe `completada` (booleano), `dificultad_percibida` (entero de 1 a 5) y `comentario` opcional. Devuelve el registro guardado. |
 | `GET /api/v1/progress?limit=3` | Mostrar el progreso reciente. | Devuelve hasta tres sesiones con autoevaluación; la generación también consulta internamente esos registros. |
@@ -63,18 +63,26 @@ Usar el prefijo `/api/v1`. Los modelos Pydantic definen y validan los JSON; las 
 
 ```json
 {
-  "compas": "4/4",
-  "subdivisiones_por_compas": 16,
-  "bpm": 60,
-  "pistas": [
-    { "instrumento": "hi_hat", "pasos": [0, 2, 4, 6, 8, 10, 12, 14] },
-    { "instrumento": "snare", "pasos": [4, 12] },
-    { "instrumento": "kick", "pasos": [0, 8] }
+  "ejercicios": [
+    {
+      "nombre": "Pulso y hi-hat",
+      "duracion_minutos": 4,
+      "patron": {
+        "compas": "4/4",
+        "subdivisiones_por_compas": 16,
+        "bpm": 60,
+        "pistas": [
+          { "instrumento": "hi_hat", "pasos": [0, 2, 4, 6, 8, 10, 12, 14] },
+          { "instrumento": "snare", "pasos": [4, 12] },
+          { "instrumento": "kick", "pasos": [0, 8] }
+        ]
+      }
+    }
   ]
 }
 ```
 
-Los índices de pasos van de 0 a 15. El frontend no interpreta texto libre para inferir golpes: pinta las posiciones de `pasos` y reproduce los eventos locales.
+Cada ejercicio puede incluir su propio `patron`; es opcional cuando el ejercicio no usa un patrón rítmico, y puede enviarse como `null` o omitirse. Cuando existe, los índices van de 0 a 15, `compas` indica el compás y `bpm` el tempo de reproducción. El frontend no interpreta texto libre para inferir golpes: pinta las posiciones de `pasos` y reproduce los eventos localmente.
 
 ### Validaciones y errores
 
@@ -92,7 +100,7 @@ Los índices de pasos van de 0 a 15. El frontend no interpreta texto libre para 
 - Reutilizar el indexador/recuperador Chroma existente desde un servicio de aplicación y devolver fuente/cita al frontend.
 - Añadir una representación estructurada del patrón en la salida de sesión; validar que los índices estén entre 0 y 15.
 - Crear los modelos Pydantic de petición/respuesta y las rutas en `api/`, reutilizando la lógica de `src/rhythmmentor/`.
-- Mover la aprobación del guardado desde la confirmación interactiva de terminal al flujo de usuario: vista previa, confirmación en pantalla y petición de guardado. No llamar desde HTTP a una función que bloquea esperando teclado en terminal.
+- Mover la aprobación del guardado desde la confirmación interactiva de terminal al flujo de usuario: vista previa, confirmación en pantalla y petición de guardado. La confirmación no vence por tiempo. No llamar desde HTTP a una función que bloquea esperando teclado en terminal.
 - Ejecutar frontend y API como servicios separados en Docker Compose. Configurar el servidor del frontend para enviar `/api` a FastAPI y mantener un origen único en la demo; documentar el proxy y sus puertos.
 
 ## Calendario propuesto y carta Gantt

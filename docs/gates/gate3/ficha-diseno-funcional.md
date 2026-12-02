@@ -21,13 +21,13 @@ Las personas principiantes que practican batería electrónica de forma autodida
 - **RF-03:** Recuperar fragmentos pertinentes del corpus de apoyo mediante búsqueda semántica y usarlos como contexto en la respuesta, indicando la fuente recuperada.
 - **RF-04:** Permitir que la persona registre tras practicar si completó la sesión y qué dificultad percibió (escala de 1 a 5; comentario opcional); en la siguiente solicitud, consultar hasta sus tres registros más recientes y usar esa información para ajustar la propuesta. Si aún no hay registros, generar una sesión inicial sin asumir resultados previos.
 - **RF-05:** Exponer la generación de sesiones y el registro/consulta del progreso mediante endpoints HTTP con FastAPI y respuestas estructuradas.
-- **RF-06:** Guardar la sesión y su autoevaluación solo cuando la persona lo solicite y apruebe explícitamente la escritura antes del timeout.
+- **RF-06:** Guardar la sesión y su autoevaluación solo cuando la persona lo solicite y apruebe explícitamente la escritura en la interfaz. La aprobación no vence por tiempo.
 - **RF-07:** Permitir desde una interfaz web mínima crear una solicitud de práctica, revisar la sesión y sus fuentes, visualizar el patrón rítmico, confirmar el guardado y registrar el resultado.
 
 ### Requerimientos no funcionales
 
 - **RNF-01 — Integridad:** 100 % de las sesiones persistidas deben tener duraciones positivas y suma de ejercicios igual a la duración total; verificar con pruebas de datos válidos e inválidos.
-- **RNF-02 — Control de escritura:** 0 sesiones se persisten sin aprobación explícita; la aprobación vence a los 15 segundos. Verificar con pruebas de aprobación, rechazo y timeout.
+- **RNF-02 — Control de escritura:** 0 sesiones ni autoevaluaciones se persisten sin aprobación explícita. Verificar con pruebas de aprobación y rechazo.
 - **RNF-03 — Calidad de recuperación (objetivo inicial):** alcanzar precisión@3 ≥ 0,70 y exhaustividad@3 ≥ 0,70 en el conjunto de evaluación RAG de 20 consultas; medir con el evaluador del proyecto. Revisar estos umbrales con los resultados del Gate 2.
 - **RNF-04 — Rendimiento:** completar el flujo RAG en ≤ 30 segundos en al menos 19 de 20 consultas de evaluación; medir latencia de extremo a extremo y registrar el costo estimado por consulta.
 - **RNF-05 — Validación HTTP:** responder con error 4xx a 100 % de las entradas inválidas definidas en la matriz de pruebas y con 0 errores 5xx para esos casos; verificar mediante el cliente de pruebas de FastAPI.
@@ -67,9 +67,9 @@ Cada criterio describe una situación de prueba y un resultado que se puede obse
 - CA-08 (RF-04): Si la autoevaluación más reciente del mismo objetivo tiene dificultad 4 o 5 y la sesión registrada tenía un tempo de 60 BPM, la siguiente propuesta conserva el objetivo y recomienda un tempo igual o inferior a 60 BPM.
 - CA-09 (RF-05): Las rutas documentadas permiten generar una sesión, guardar una sesión confirmada, registrar su resultado y consultar el progreso reciente; las respuestas exitosas cumplen los esquemas publicados en OpenAPI.
 - CA-10 (RF-06): Al guardar una sesión con `confirmacion_usuario: true`, la sesión se escribe una sola vez en SQLite y la respuesta incluye su identificador.
-- CA-11 (RF-06): Si la confirmación falta, es falsa, se rechaza o vence el plazo de 15 segundos, no se crea ningún registro; rechazo y timeout quedan identificados como resultados distintos.
+- CA-11 (RF-06): Si la confirmación falta o es falsa, no se crea ningún registro; si la persona rechaza en la interfaz, no se envía la petición de guardado.
 - CA-12 (RNF-01): En las pruebas de persistencia, el 100 % de las sesiones guardadas tiene duraciones de ejercicio positivas y una suma igual a la duración total solicitada; las entradas que incumplen esas condiciones no se guardan.
-- CA-13 (RNF-02): En las pruebas de guardado, ninguna sesión queda persistida sin aprobación explícita dentro de 15 segundos; aprobación, rechazo y timeout se comprueban consultando SQLite después de cada caso.
+- CA-13 (RNF-02): En las pruebas de guardado, ninguna sesión queda persistida sin aprobación explícita; aprobación y ausencia/rechazo se comprueban consultando SQLite.
 - CA-14 (RNF-03): En el conjunto de 20 consultas de evaluación RAG, precisión@3 y exhaustividad@3 son ambas iguales o superiores a 0,70; se conserva el reporte con los resultados observados. Si un umbral no se alcanza, se documenta el valor real y no se declara cumplido.
 - CA-15 (RNF-04): En 20 consultas de evaluación de extremo a extremo, al menos 19 completan el flujo en 30 segundos o menos; se conserva la latencia y el costo estimado por consulta.
 - CA-16 (RNF-05): Cada entrada inválida incluida en la matriz de pruebas recibe una respuesta HTTP 4xx y ninguna recibe 5xx; cada caso identifica la entrada enviada y el estado recibido.
@@ -78,7 +78,7 @@ Cada criterio describe una situación de prueba y un resultado que se puede obse
 - CA-19 (RNF-06): Una ejecución end-to-end en Docker con datos simulados completa generación, consulta de fuentes, confirmación de guardado y registro de autoevaluación; la evidencia incluye comandos, resultado y configuración sin secretos.
 - CA-20 (RF-07): Desde el navegador, al completar nivel, objetivo, duración y BPM y seleccionar «Generar», la interfaz muestra los ejercicios devueltos por la API y las fuentes recibidas, sin inventar fuentes en el cliente.
 - CA-21 (RF-07): Dado un patrón con golpes en pasos conocidos, la cuadrícula muestra 16 pasos y ubica bombo, caja y hi-hat en los índices recibidos; reproducir, pausar y cambiar BPM actualiza la reproducción local sin enviar una petición por cada golpe.
-- CA-22 (RF-07): La interfaz no envía la petición de guardado hasta que la persona confirma explícitamente; al rechazar, no solicita la escritura.
+- CA-22 (RF-07): La interfaz no envía la petición de guardado hasta que la persona confirma explícitamente; esa confirmación no vence por tiempo y, al rechazar, no solicita la escritura.
 - CA-23 (RF-07): Después de practicar, la interfaz permite marcar completada sí/no, dificultad de 1 a 5 y comentario opcional, y muestra el resultado de la respuesta de la API.
 
 **Condición de aceptación:** se revisan CA-01 a CA-23 con la evidencia indicada. Los umbrales de CA-14 y CA-15 son objetivos verificables: cualquier incumplimiento se informa con el resultado medido y limita la aceptación de calidad. Streaming, multiagente, cambio de proveedor, despliegue público y notación musical tradicional quedan fuera del MVP descrito aquí.
@@ -92,7 +92,7 @@ Margen de imprevistos: 4 h
 
 - H1 (10 h): Cerrar contratos y modelos de FastAPI; iniciar la integración RAG y la definición del registro de feedback; crear el esqueleto del frontend con datos simulados. Cubre: RF-01, RF-02, RF-03, RF-04, RF-05, RF-07, RNF-05. Se comprueba con: CA-01, CA-02, CA-03, CA-05, CA-09, CA-16, CA-20. Periodo: 30 nov.–2 dic.
 - H2 (11 h): Completar RAG y fuentes; persistir feedback y consultar hasta tres registros recientes; avanzar el formulario y la vista de resultados. Cubre: RF-03, RF-04, RF-07, RNF-03. Se comprueba con: CA-03, CA-04, CA-05, CA-06, CA-07, CA-14, CA-20. Periodo: 3–5 dic. (incluye fin de semana).
-- H3 (11 h): Completar adaptación, confirmación y timeout; implementar patrón de 16 pasos y reproducción local; preparar Docker Compose. Cubre: RF-04, RF-06, RF-07, RNF-01, RNF-02. Se comprueba con: CA-05, CA-06, CA-07, CA-08, CA-10, CA-11, CA-12, CA-13, CA-21, CA-22, CA-23. Periodo: 6–8 dic. (incluye fin de semana y feriado del 8 dic.).
+- H3 (11 h): Completar adaptación y confirmación; implementar patrón de 16 pasos y reproducción local; preparar Docker Compose. Cubre: RF-04, RF-06, RF-07, RNF-01, RNF-02. Se comprueba con: CA-05, CA-06, CA-07, CA-08, CA-10, CA-11, CA-12, CA-13, CA-21, CA-22, CA-23. Periodo: 6–8 dic. (incluye fin de semana y feriado del 8 dic.).
 - H4 (12 h): Conectar frontend y API; completar contenedores, variables de entorno y persistencia; preparar la matriz de pruebas. Cubre: RF-05, RF-07, RNF-05, RNF-06. Se comprueba con: CA-09, CA-16, CA-17, CA-18, CA-19, CA-20, CA-21, CA-22, CA-23. Periodo: 9–11 dic.
 - H5 (11,5 h): Ejecutar la matriz y el end-to-end con datos simulados; medir latencia/costo; corregir fallos críticos, documentar instalación y resultados, y preparar la demo. Cubre: RF-01, RF-02, RF-03, RF-04, RF-05, RF-06, RF-07, RNF-01, RNF-02, RNF-03, RNF-04, RNF-05, RNF-06. Se comprueba con: CA-01, CA-02, CA-03, CA-04, CA-05, CA-06, CA-07, CA-08, CA-09, CA-10, CA-11, CA-12, CA-13, CA-14, CA-15, CA-16, CA-17, CA-18, CA-19, CA-20, CA-21, CA-22, CA-23. Periodo: 12–14 dic. (incluye fin de semana).
 
