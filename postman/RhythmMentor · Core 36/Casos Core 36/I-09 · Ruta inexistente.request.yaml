@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/ruta-inexistente"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 404", function () { pm.response.to.have.status(404); });
+      pm.test("Código de ruta ausente", function () { pm.expect(pm.response.json().codigo).to.eql("no_encontrado"); });
+    language: text/javascript
+order: 16000

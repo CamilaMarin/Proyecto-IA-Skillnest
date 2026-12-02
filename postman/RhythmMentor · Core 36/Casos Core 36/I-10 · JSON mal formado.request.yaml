@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/sessions/generate"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"nivel":'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 422", function () { pm.response.to.have.status(422); });
+      pm.test("Formato de error uniforme", function () { pm.expect(pm.response.json().codigo).to.eql("entrada_invalida"); });
+    language: text/javascript
+order: 17000

@@ -81,3 +81,19 @@ python -m api.registrar_pruebas http://localhost:8080
 
 La generación real usa Gemini y puede consumir cuota. El registro queda en
 `api/docs/registro_pruebas.md`.
+
+## Pruebas desde Postman
+
+La colección versionada en el workspace de Postman está en
+`postman/RhythmMentor · Core 36/`; contiene la carpeta **Casos Core 36** con
+las solicitudes en archivos `.request.yaml`. Abre esa colección en Postman y
+ejecuta los casos en orden. Su definición y la variable `baseUrl` están en
+`postman/RhythmMentor · Core 36/.resources/definition.yaml`:
+`http://localhost:8080` para Docker Compose. Para la API local, cambia el valor
+a `http://127.0.0.1:8000`.
+
+La solicitud V-03 guarda `sessionId` en la colección para que V-04, V-05 y V-06
+lo reutilicen al comprobar historial y progreso. V-02 y V-07 llaman a Gemini y pueden
+consumir cuota. V-03 y V-05 escriben datos sintéticos en SQLite; con Compose,
+esos datos permanecen en el volumen `sesiones` incluso después de reiniciar los
+contenedores. Usa una base de pruebas si no quieres conservar esos registros.

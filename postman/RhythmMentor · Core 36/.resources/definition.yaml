@@ -1,0 +1,5 @@
+$kind: collection
+description: Pruebas HTTP de los contratos Core 36. Ejecutar en orden con Docker Compose levantado. La generación llama a Gemini; guardado y feedback escriben datos sintéticos en SQLite.
+variables:
+  baseUrl: http://localhost:8080
+  sessionId: ""

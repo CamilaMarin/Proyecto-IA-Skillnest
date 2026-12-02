@@ -1,0 +1,25 @@
+$kind: http-request
+description: Llama a Gemini; verifica la recuperación real y puede consumir cuota.
+url: "{{baseUrl}}/api/v1/sessions/generate"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nivel": "principiante",
+      "objetivo": "coordinar bombo y caja",
+      "duracion_total_minutos": 8,
+      "tempo_inicial_bpm": 60
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", function () { pm.response.to.have.status(200); });
+      const body = pm.response.json();
+      pm.test("Incluye ejercicios", function () { pm.expect(body.ejercicios).to.be.an("array").that.is.not.empty; });
+      pm.test("RAG devuelve al menos una fuente", function () { pm.expect(body.fuentes).to.be.an("object").that.is.not.empty; });
+      pm.test("Informa el progreso considerado", function () { pm.expect(body.progreso_considerado).to.be.a("number"); });
+    language: text/javascript
+order: 2000

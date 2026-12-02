@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/sessions?limit=5"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", function () { pm.response.to.have.status(200); });
+      const body = pm.response.json();
+      pm.test("Contiene la sesión guardada", function () { pm.expect(body.sesiones).to.be.an("array"); pm.expect(body.sesiones.some(s => s.id === pm.collectionVariables.get("sessionId"))).to.eql(true); });
+    language: text/javascript
+order: 4000

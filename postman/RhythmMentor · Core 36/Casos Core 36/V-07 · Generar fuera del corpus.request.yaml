@@ -1,0 +1,24 @@
+$kind: http-request
+description: Llama a Gemini; la consulta sin respaldo puede consumir cuota.
+url: "{{baseUrl}}/api/v1/sessions/generate"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nivel": "principiante",
+      "objetivo": "cotización bursátil y precio de acciones",
+      "duracion_total_minutos": 8,
+      "tempo_inicial_bpm": 60
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", function () { pm.response.to.have.status(200); });
+      const body = pm.response.json();
+      pm.test("No atribuye fuentes", function () { pm.expect(body.fuentes).to.eql({}); });
+      pm.test("Indica abstención", function () { pm.expect(body.respuesta.toLowerCase()).to.include("no encuentro información suficiente"); });
+    language: text/javascript
+order: 7000

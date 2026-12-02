@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/sessions/no-existe/feedback"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "completada": true,
+      "dificultad_percibida": 3
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 404", function () { pm.response.to.have.status(404); });
+      pm.test("Código de recurso ausente", function () { pm.expect(pm.response.json().codigo).to.eql("no_encontrado"); });
+    language: text/javascript
+order: 14000

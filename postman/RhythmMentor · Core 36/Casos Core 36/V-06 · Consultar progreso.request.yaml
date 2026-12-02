@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/progress?limit=3"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", function () { pm.response.to.have.status(200); });
+      const body = pm.response.json();
+      pm.test("Devuelve el feedback recién guardado", function () { pm.expect(body.registros).to.be.an("array"); pm.expect(body.registros.some(r => r.session_id === pm.collectionVariables.get("sessionId") && r.dificultad_percibida === 3)).to.eql(true); });
+    language: text/javascript
+order: 6000

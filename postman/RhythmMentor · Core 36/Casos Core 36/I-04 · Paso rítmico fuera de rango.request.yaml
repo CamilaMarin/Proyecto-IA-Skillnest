@@ -1,0 +1,43 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/sessions"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nivel": "principiante",
+      "objetivo": "coordinar bombo y caja",
+      "duracion_total_minutos": 5,
+      "tempo_inicial_bpm": 60,
+      "ejercicios": [
+        {
+          "nombre": "Pulso básico",
+          "instrucciones": "Tocar a tempo constante.",
+          "duracion_minutos": 5,
+          "tempo_bpm": 60,
+          "patron": {
+            "compas": "4/4",
+            "subdivisiones_por_compas": 16,
+            "bpm": 60,
+            "pistas": [
+              {
+                "instrumento": "kick",
+                "pasos": [
+                  16
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "confirmacion_usuario": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 422", function () { pm.response.to.have.status(422); });
+      pm.test("Formato de error uniforme", function () { pm.expect(pm.response.json().codigo).to.eql("entrada_invalida"); });
+    language: text/javascript
+order: 11000

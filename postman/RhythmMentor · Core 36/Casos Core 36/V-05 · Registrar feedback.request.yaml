@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/sessions/{{sessionId}}/feedback"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "completada": true,
+      "dificultad_percibida": 3,
+      "comentario": "Prueba Core 36 desde Postman."
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 201", function () { pm.response.to.have.status(201); });
+      const body = pm.response.json();
+      pm.test("Conserva la autoevaluación", function () { pm.expect(body.session_id).to.eql(pm.collectionVariables.get("sessionId")); pm.expect(body.dificultad_percibida).to.eql(3); });
+    language: text/javascript
+order: 5000

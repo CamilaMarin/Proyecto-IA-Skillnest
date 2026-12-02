@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/sessions/generate"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 405", function () { pm.response.to.have.status(405); });
+      pm.test("Código de método", function () { pm.expect(pm.response.json().codigo).to.eql("metodo_no_permitido"); });
+    language: text/javascript
+order: 15000
