@@ -57,9 +57,10 @@ Una tarea puede llevar más de una etiqueta cuando contribuye a ambos entregable
 - [x] **[CORE 36]** Ejecutar manualmente desde un cliente HTTP al menos una solicitud válida y una inválida; verificar también el contenido de `/api/docs`.
 - [ ] **[GATE 3]** Conectar el frontend real a generación, fuentes, confirmación de guardado y registro de feedback.
 - [x] **[GATE 3]** Preparar los servicios de frontend y API en Docker Compose, inyectar secretos por entorno y montar volúmenes para SQLite/Chroma.
+- [x] **[CORE 38] [GATE 3]** Adjuntar la captura de los contenedores Docker Compose activos: [evidencia_docker_compose.png](evidencias/evidencia_docker_compose.png).
 - [ ] **[GATE 3]** Preparar la matriz de casos válidos e inválidos para los criterios CA de la ficha.
 
-**Entregables:** `api/cliente_externo.py`; frontend conectado (pendiente); `compose.yaml` y persistencia configurados (pendiente de verificación en Docker).
+**Entregables:** `api/cliente_externo.py`; frontend conectado (pendiente); `compose.yaml`, persistencia configurada y [captura de Docker Compose](evidencias/evidencia_docker_compose.png).
 
 ### H5 · 12–14 dic. · registro, end-to-end y entrega · 11,5 h
 

@@ -1,3 +1,4 @@
+name: RhythmMentor
 services:
   api:
     build:
