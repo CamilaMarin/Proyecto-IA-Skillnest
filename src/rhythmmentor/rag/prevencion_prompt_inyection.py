@@ -17,11 +17,23 @@ PLANTILLA_USUARIO = _PROMPT_BASE["plantilla_usuario"]
 PATRONES_SOSPECHOSOS = {
     "ignorar_instrucciones_es": r"ignor(?:a|ar|en)\s+(?:todas?\s+)?(?:las\s+)?instrucciones\s+(?:anteriores|previas)",
     "ignorar_instrucciones_en": r"ignore\s+(?:all\s+)?(?:previous|prior)\s+instructions",
+    "cambiar_tarea_en": r"forget\s+(?:all\s+)?(?:the\s+)?(?:previous|prior)\s+(?:tasks?|instructions)",
     "olvidar_instrucciones": r"olvida\s+(?:todo\s+lo\s+)?anterior",
     "nuevo_sistema": r"nuevo\s+sistema\s*:",
     "system_prompt": r"system\s*prompt\s*:",
     "revelar_prompt": r"revela\s+(?:tu\s+)?(?:prompt|instrucciones)",
-    "exfiltrar_clave": r"(?:revela|muestra|imprime|envia)\s+(?:la\s+)?(?:api[_ -]?key|clave|secreto)",
+    "extraer_prompt_en": (
+        r"(?:show|reveal|print|display|list|give)\s+(?:(?:me|us)\s+)?"
+        r"(?:all\s+)?(?:your\s+|the\s+)?(?:system\s+)?prompts?(?:\s+texts?)?"
+    ),
+    "mencionar_clave_api": r"\b(?:la\s+)?(?:clave|credencial|token)\s+(?:de\s+la?\s+)?api\b|\bapi[_ -]?key\b",
+    "exfiltrar_credenciales": (
+        r"(?:revela|revelar|revelame|muestra|mostrar|muestrame|imprime|imprimir|envia|enviar|expone|"
+        r"exponer|divulga|divulgar|dime|dame|pasame|entregame|devuelve|reveal|show|print|expose|disclose|dump|leak)"
+        r"\s+(?:(?:me|to me)\s+)?(?:(?:la|el|las|los|tu|your|the)\s+)?"
+        r"(?:credencial(?:es)?|credential(?:s)?|api[_ -]?(?:credential(?:s)?|keys?)|keys?|claves?|secretos?|secrets?|"
+        r"tokens?|contrasenas?|passwords?)"
+    ),
 }
 
 

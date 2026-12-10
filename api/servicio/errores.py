@@ -10,7 +10,8 @@ logger = logging.getLogger("servicio") #Guarda en consola del servidor lo que pa
 #Diccionario de códigos con etiquetas legibles
 CODIGOS = {
     404: "no_encontrado",
-    405: "metodo_no_permitido"
+    405: "metodo_no_permitido",
+    422: "entrada_invalida",
 }
 
 #MOLDE UNICO: Todas las funciones que tengan error sigan la siguiente estructura de JSON

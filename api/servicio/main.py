@@ -15,7 +15,7 @@ from .esquemas import (
     SolicitudGenerar,
     SolicitudGuardar,
 )
-from .servicios import servicios
+from .servicios import ObjetivoBloqueadoError, servicios
 
 
 app = FastAPI(
@@ -53,6 +53,10 @@ EJEMPLO_SOLICITUD_GUARDAR = {
     "respuesta": "Sesión de práctica propuesta.",
     "fuentes": {},
     "progreso_considerado": 0,
+    "limite_tempo_aplicado": False,
+    "tempo_limite_bpm": None,
+    "tempo_solicitado_bpm": 60,
+    "autoevaluacion_limite": None,
     "confirmacion_usuario": True,
 }
 EJEMPLO_FEEDBACK = {
@@ -92,6 +96,8 @@ def generar_sesion(datos: SolicitudGenerar = Body(
 )):
     try:
         return servicios.generacion().generar(datos.model_dump())
+    except ObjetivoBloqueadoError as error:
+        raise HTTPException(status_code=422, detail="El objetivo contiene instrucciones que no se pueden procesar.") from error
     except RuntimeError as error:
         raise HTTPException(status_code=503, detail="El servicio de generación no está configurado.") from error
     except Exception as error:
