@@ -98,6 +98,17 @@ la generación y `503` si falta configurar la clave. Ejemplo `503`:
 {"codigo":"http_503","mensaje":"El servicio de generación no está configurado."}
 ```
 
+La generación también responde `422` si el filtro de seguridad bloquea el
+objetivo; en ese caso no devuelve errores por campo:
+
+```json
+{"codigo":"entrada_invalida","mensaje":"El objetivo contiene instrucciones que no se pueden procesar."}
+```
+El frontend muestra este mensaje de la API en el banner general. La cobertura de
+fuentes se informa por separado: una rutina genérica puede seguir generándose
+cuando el objetivo de práctica no encuentra respaldo en el corpus; la política
+de ese caso está pendiente de decisión en [`docs/TODO.md`](../docs/TODO.md).
+
 #### `POST /api/v1/sessions` — `201`
 
 Solicitud (la sesión suele ser el resultado revisado de `sessions/generate`):
@@ -256,8 +267,9 @@ ejecutar `python -m api.registrar_pruebas` con la API levantada en
 
 ## Ejecución con Docker Compose
 
-Compose monta Chroma en un volumen nombrado, separado del índice local. Para
-preparar ese volumen, con `.env` configurado con una clave válida de Gemini,
+Compose monta el índice Chroma de `./vectorstore_rhythmmentor` directamente en
+el contenedor, para el demo local de una sola instancia. Para preparar o
+actualizar el índice, con `.env` configurado con una clave válida de Gemini,
 ejecuta desde la raíz:
 
 ```bash

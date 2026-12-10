@@ -1,82 +1,81 @@
-# Seguimiento técnico y pruebas pendientes
+# Pendientes técnicos y decisiones de producto
 
-Lista de pruebas unitarias que conviene agregar en futuras iteraciones de RhythmMentor. Las pruebas deben usar mocks o datos temporales para evitar llamadas reales a Gemini y escrituras sobre los resultados del proyecto.
+Actualizado el 2026-12-09. Los requisitos implementados del Gate 3 están marcados y enlazados a evidencia; este archivo conserva mejoras y decisiones que siguen abiertas. La partitura tradicional, el chat y la integración MIDI no forman parte del MVP.
 
-## Prioridad de las tres semanas restantes: Gate 3
+## Estado del MVP Gate 3
 
-El orden, el contrato de endpoints y los hitos están desarrollados en [gates/gate3/planificacion-frontend-api.md](gates/gate3/planificacion-frontend-api.md).
+- [x] Integrar Chroma en la generación y devolver las fuentes disponibles.
+- [x] Persistir sesiones y autoevaluaciones en SQLite; consultar hasta tres registros recientes para adaptar la propuesta.
+- [x] Exponer generación, guardado con confirmación, historial, feedback y progreso mediante FastAPI.
+- [x] Entregar el frontend React/TypeScript con formulario, vista previa, fuentes/abstención, cuadrícula rítmica, reproducción, confirmación, historial y progreso.
+- [x] Componer API y frontend con Docker/Nginx; mantener el secreto en el entorno del API y persistir los datos.
+- [x] Registrar una ejecución end-to-end real de generación, guardado, feedback, historial y progreso en [evidencia_e2e_demo.md](operations/evidencia_e2e_demo.md).
+- [x] Completar la revisión final de accesibilidad, contraste, responsive y recorrido de error/abstención descrita en [tasks.md](../.kiro/specs/frontend/tasks.md), paso 11.
+- [ ] Completar las verificaciones obligatorias abiertas del [checklist Gate 3](gates/gate3/checklist-hitos-entregables.md): medir latencia/costo y cerrar CA-01 a CA-23; preparar y ensayar la demo/defensa; verificar los criterios no compensables.
 
-- [ ] Integrar el recuperador Chroma al flujo principal de generación de sesiones y devolver las fuentes utilizadas.
-- [ ] Ampliar el registro SQLite de sesiones con una autoevaluación posterior a la práctica: completada (sí/no), dificultad percibida de 1 a 5 y comentario opcional.
-- [ ] Consultar hasta las tres sesiones más recientes del perfil local y usar sus autoevaluaciones para ajustar la siguiente propuesta; si no existen, generar una sesión inicial. No usar la memoria conversacional como sustituto del progreso persistente.
-- [ ] Añadir pruebas para persistencia/consulta de autoevaluaciones y adaptación con cero, una y tres sesiones previas.
-- [ ] Implementar endpoints FastAPI para generación de sesiones y registro/consulta de progreso, con validación de entradas y respuestas HTTP documentadas.
-- [ ] Crear Dockerfile y `.dockerignore`; inyectar credenciales por variables de entorno y verificar que SQLite/vector store persistan donde corresponde al reiniciar el contenedor.
-- [ ] Ejecutar una prueba end-to-end con datos simulados en Docker y documentar instalación, configuración y ejecución en el README.
-- [ ] Reservar tiempo para completar matriz de pruebas, revisión de riesgos, evidencia de ejecución y preparación de la demo/defensa.
+### Entregables opcionales de los cores 41, 43 y 45
 
-### Frontend de demo
+- [ ] **Opcional · Core 41:** ampliar la evidencia E2E con un registro reproducible (commit, comandos, configuración, alcance y aspectos no probados).
+- [ ] **Opcional · Core 43:** consolidar una matriz de riesgos de Gate 3 y adjuntar evidencia de verificación de mitigaciones.
+- [ ] **Opcional · Core 45:** ampliar el registro de decisiones/limitaciones y realizar una prueba de transferencia desde un entorno limpio. La documentación de endpoints de Core 36 ya está completada y sigue siendo requerida.
 
-- [ ] Crear un cliente React + TypeScript + Vite para generar sesiones, ver fuentes, confirmar guardado y registrar el resultado de la práctica; seguir los contratos en `docs/gates/gate3/planificacion-frontend-api.md`.
-- [ ] Mostrar el patrón como cuadrícula de 16 pasos para bombo, caja y hi-hat, con reproducción/pausa, tempo y resaltado del paso actual usando datos estructurados de la API.
-- [ ] Mantener la partitura tradicional con VexFlow o LilyPond como ampliación posterior; no pedir al modelo que genere imágenes de partituras.
+## Decisiones pendientes de seguridad y respaldo
 
-## Cliente y respuestas del proveedor
+- [ ] **Decidir el comportamiento cuando el RAG no encuentra fuentes.** Comparar: (a) permitir una rutina genérica para un objetivo claramente de práctica y mostrar una sola nota de falta de respaldo; (b) abstenerse y no generar rutina. La decisión debe separar falta de evidencia de petición fuera de alcance y documentar su efecto en la experiencia.
+- [ ] **Evaluar un clasificador de prompt injection antes de elegir o entrenar uno.** Probar localmente Llama Prompt Guard 2 86M y comparar con el filtro actual; evaluar español, ataques directos e indirectos y falsos positivos en consultas musicales. No tratar su salida como decisión de alcance del producto.
+- [ ] Mantener aparte la comprobación de alcance: rechazar o pedir aclaración para solicitudes ajenas a RhythmMentor aunque el clasificador no las etiquete como prompt injection.
+- [x] Preparar el conjunto semilla de evaluación [`prompt_injection_eval.jsonl`](evaluations/security/prompt_injection_eval.jsonl), con ataques, solicitudes fuera de alcance y ejemplos musicales legítimos difíciles.
+- [ ] Medir recall de ataques, falsos positivos sobre objetivos legítimos, resultados por idioma y latencia; fijar el umbral y la política de bloqueo solo después de revisar los resultados.
+- [ ] Añadir regresiones a la suite al cambiar patrones, clasificador, umbral o comportamiento cuando no hay fuentes.
 
-- [ ] `armar_peticion`: rechazar preguntas vacías y comprobar que incluye `system_instruction`, `response_schema` y el modelo indicado.
+## Pruebas y deuda técnica
+
+### Historial de sesiones
+
+- [ ] Añadir paginación o carga progresiva a **Mis sesiones**: ahora el frontend solicita 20 registros y no ofrece paginador, aunque la API permite consultar hasta 100. Mantener el orden de más recientes a más antiguas y permitir llegar a sesiones anteriores.
+
+## Mejoras pendientes del ciclo de práctica
+
+- [ ] **Aclarar la adaptación por progreso en la revisión.** Separar el total de autoevaluaciones recientes revisadas del número que coincide con el objetivo y del número que cumple las condiciones de adaptación (dificultad 4 o 5 y BPM registrado). Explicar también cuándo no se aplicó un límite.
+- [ ] **Resolver la discrepancia del BPM generado.** Cuando no se aplica la adaptación, la sesión puede mostrar el BPM solicitado en el resumen y otro BPM en los ejercicios. Definir que `tempo_inicial_bpm` debe corresponder al inicio de la práctica y hacer que el backend valide o corrija los ejercicios/patrones sin eliminar una progresión gradual intencional.
+- [ ] **Subida gradual de tempo (pantalla 8).** En la práctica local, permitir configurar el incremento de BPM cada cierta cantidad de repeticiones y un tope. Definir repetición como un compás completo, y el comportamiento de pausa, reinicio y fin. Mantener el BPM temporal en el navegador, sin modificar la sesión guardada ni enviarlo a la API.
+- [ ] **Partitura simplificada practicable (pantalla 9, opcional).** Dibujar SVG desde `patron.pistas`, con alternancia Grilla/Partitura, cursor sincronizado con la reproducción, bucle y modo para ocultar/revelar las notas. Mantenerla como guía visual propia, no como notación convencional ni VexFlow; definir cómo se representan las 16 posiciones del compás.
+- [ ] **Biblioteca de patrones revisados.** Evaluar patrones fijos, validados por una persona docente, como alternativa local para practicar cuando la generación falle o tarde. No reutilizar fichas de corpus marcadas como borradores sin revisarlas.
+
+### Cliente y respuestas del proveedor
+
+- [ ] `armar_peticion`: rechazar preguntas vacías y comprobar `system_instruction`, `response_schema` y modelo.
 - [ ] `enviar_peticion`: convertir una respuesta HTTP 200 con JSON inválido en `RuntimeError`.
-- [ ] `extraer_texto`: extraer texto de una respuesta válida y manejar respuestas malformadas o sin candidatos/texto.
-- [ ] `calcular_costos`: cubrir ausencia de `usageMetadata`, falta de campos obligatorios y valores inválidos en los tokens de entrada, salida y razonamiento.
-- [ ] `parsear_respuesta_json`: probar JSON malformado, JSON válido, bloques Markdown con JSON y ausencia de claves esperadas.
-- [ ] `con_reintento`: decidir y probar el comportamiento para `intentos` igual a cero o negativo. Actualmente el ciclo no ejecuta la función y devuelve `None`.
-- [ ] `con_reintento`: definir y probar si debe respetar el encabezado `Retry-After` cuando el proveedor responde HTTP 429; actualmente usa su espera exponencial.
+- [ ] `extraer_texto`: manejar respuestas malformadas o sin candidatos/texto.
+- [ ] `calcular_costos`: cubrir ausencia de `usageMetadata`, campos obligatorios y valores inválidos de tokens.
+- [ ] `parsear_respuesta_json`: cubrir JSON malformado/válido, bloques Markdown y claves esperadas ausentes.
+- [ ] `con_reintento`: definir el comportamiento para `intentos` cero/negativos y respetar o descartar `Retry-After` ante HTTP 429.
 
-## Métricas y guardado incremental
+### Métricas y evaluadores
 
-- [ ] `calcular_coincidencia`: probar coincidencia exacta, parcial y nula, además de aclarar el comportamiento esperado ante tokens repetidos.
-- [ ] `calcular_precision_cobertura_f1` y `resumir_metricas`: probar coincidencia completa, tokens repetidos y promedio con varios resultados.
-- [ ] `guardar_resultados`: verificar la escritura JSON y que reemplaza el archivo temporal por el archivo final.
-- [ ] `cargar_resultados`: probar archivo inexistente, migración de resultados antiguos, duplicados, resultados incompatibles y JSON inválido.
-- [ ] `ejecutar_evaluacion`: simular respuestas del cliente para verificar que omite casos ya guardados, guarda después de cada éxito y conserva el avance cuando una llamada falla.
+- [ ] `calcular_coincidencia`: probar coincidencia exacta, parcial, nula y tokens repetidos.
+- [ ] `calcular_precision_cobertura_f1` y `resumir_metricas`: probar coincidencia completa, tokens repetidos y promedios múltiples.
+- [ ] `guardar_resultados` y `cargar_resultados`: probar escritura atómica, archivo inexistente, migración, duplicados, incompatibles y JSON inválido.
+- [ ] `ejecutar_evaluacion`: simular reanudación, guardado incremental y fallos.
+- [ ] `revision_manual.py`, `comparar_modelos.py`, `consistencia.py` y `enrutamiento.py`: cubrir lógica y registro con respuestas simuladas, sin llamadas reales.
+- [ ] Crear `docs/pruebas.md` con los comandos y la cobertura por archivo.
+- [x] Documentar las rutas HTTP en OpenAPI; mantener su contrato y ejemplos alineados con `api/README.md`.
 
-## Procesamiento manual y scripts de evaluación
+### Progreso, agentes y mantenimiento
 
-- [ ] `revision_manual.py`: probar la validación de entradas, la selección de casos y el rechazo cuando ya existe el archivo de revisión, usando archivos temporales y entradas simuladas.
-- [ ] `comparar_modelos.py`: probar el cálculo del resumen y la escritura Markdown con respuestas simuladas, sin contactar al proveedor.
-- [ ] `consistencia.py`: separar la lógica ejecutable de la importación del módulo y probar validación y registro con respuestas simuladas, sin llamadas reales.
-- [ ] `enrutamiento.py`: probar que el fallback registra el tipo y mensaje del error en un archivo de log temporal, sin incluir un traceback.
-
-## Documentación técnica de funciones y pruebas
-
-- [ ] Añadir docstrings a las funciones públicas de `src/`, explicando propósito, parámetros, retorno y excepciones relevantes.
-- [ ] Crear `docs/pruebas.md` con el comando para ejecutar pytest y un resumen de qué cubre cada archivo de pruebas.
-- [ ] Evaluar MkDocs con mkdocstrings para generar una referencia navegable desde Markdown y los docstrings; incorporarlo solo si el proyecto necesita un sitio de documentación.
-- [ ] Cuando RhythmMentor tenga endpoints FastAPI, aprovechar su documentación OpenAPI interactiva para las rutas HTTP y mantener aparte la referencia de funciones internas y pruebas.
-
-## Integración futura con la batería Alesis Nitro Mesh
-
-- [ ] Confirmar que el módulo Nitro Mesh aparece como dispositivo USB-MIDI en el Mac.
-- [ ] Comprobar qué eventos MIDI envía cada pad y documentar la correspondencia entre notas MIDI y componentes de la batería.
-- [ ] Probar la recepción de golpes MIDI y distinguir los datos disponibles —como nota y velocidad— de métricas que RhythmMentor tendría que calcular.
-- [ ] Definir qué datos de una sesión guardar, por ejemplo fecha, duración, ejercicio y resumen de eventos o métricas.
-- [ ] Probar el guardado y la lectura de sesiones capturadas desde el instrumento.
-- [ ] Manejar y probar desconexiones, ausencia de eventos y cierre de la sesión.
-- [ ] Mantener pruebas automatizadas con eventos MIDI simulados; documentar por separado las comprobaciones manuales que requieren conectar la batería.
-
-## Agentes, memoria, persistencia y HITL
-
-- [x] Adaptar las herramientas y los prompts de los agentes al dominio de RhythmMentor.
-- [x] Verificar que el mismo `session_id` reutiliza su historial y que IDs distintos tienen historiales separados.
-- [x] Implementar el repositorio SQLite para guardar, consultar, listar, editar y eliminar sesiones.
-- [x] Excluir `data/` de Git.
-- [x] Implementar `guardar_sesion_practica` con aprobación explícita y timeout que cancela el guardado.
-- [x] Probar aprobación, rechazo, timeout simulado y rechazo de duraciones inconsistentes, sin llamadas a Gemini.
-- [x] Registrar interacciones reales de distribución y guardado en `trazas_agente.jsonl`.
-- [x] Actualizar `docs/governance/limites_autonomia_agente.md`: documentar `guardar_sesion_practica`, su aprobación y el timeout; aclarar que el borrado permanente todavía no está expuesto como herramienta.
-- [x] Alinear el plan ante errores del documento con la política actual: preguntar si falta el tiempo total; si falta la cantidad de ejercicios, el agente puede proponerla y explicitar que es su propuesta.
-- [ ] Distinguir en la observación de la herramienta un rechazo explícito de un timeout, para que las trazas permitan auditarlos por separado.
-- [ ] Probar manualmente el flujo del timeout en una terminal Windows; el código tiene una rama específica para Windows, pero las pruebas ejecutadas fueron en el entorno macOS.
+- [ ] Añadir pruebas de adaptación de progreso con cero, una y al menos cuatro autoevaluaciones; confirmar que solo se usan las tres más recientes.
+- [ ] Diferenciar en la observabilidad de la herramienta un rechazo explícito de un timeout.
+- [ ] Probar manualmente el timeout en Windows; las pruebas automatizadas actuales corren en el entorno macOS.
 - [ ] Revisar la migración desde `InMemoryChatMessageHistory`, que genera una advertencia de obsolescencia con la versión instalada de LangChain.
-- [ ] Actualizar el README con los agentes, SQLite, aprobación, timeout y archivos nuevos.
-- [ ] Decidir si se implementará una herramienta HITL para el borrado permanente de sesiones; actualmente solo existe el método del repositorio.
-- [x] pruebas CRUD de SQLite: ya existe `tests/sessions/test_repositorio_sesiones.py` con guardado/lectura, edición, borrado y validación de duraciones.
+- [x] Documentar agentes, SQLite, aprobación, timeout y límites en el README y [límites de autonomía](governance/limites_autonomia_agente.md).
+- [ ] Decidir si se expondrá una herramienta HITL de borrado permanente; hoy el repositorio tiene la operación, pero el agente no la ofrece.
+- [ ] Añadir docstrings a las funciones públicas de `src/`, con propósito, parámetros, retorno y excepciones relevantes.
+
+## Ampliaciones fuera del MVP
+
+- [ ] Evaluar una herramienta de preguntas sueltas con RAG, sin memoria conversacional, solo después de cerrar el MVP.
+- [ ] Evaluar racha y minutos semanales; requiere ampliar el endpoint de progreso más allá de los tres registros recientes.
+- [ ] Evaluar impresión/exportación de sesiones a PDF mediante estilos de impresión.
+- [ ] Explorar editor de patrones, plan semanal, PWA y otros instrumentos.
+- [ ] Explorar integración MIDI con Alesis Nitro Mesh: enumerar dispositivos/eventos, definir métricas, persistencia, desconexiones y pruebas simuladas.
+- [ ] Considerar autenticación, multiusuario, streaming, observabilidad LangSmith y despliegue público en una etapa posterior.

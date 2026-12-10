@@ -1,0 +1,223 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "0. Inspeccionar instrucciones, frontend stub, OpenAPI, Docker/Nginx y estructura de pruebas; verificar los contratos actuales y no sobrescribir los cambios locales existentes.": [
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796842001231
+      },
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796842004819
+      },
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796842081645
+      }
+    ],
+    "1. Andamiaje React + TypeScript + Vite dentro de `frontend/` solo si no existe ya; proxy `/api` en desarrollo y comprobación de `GET /api/v1/health`.": [
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796842001292
+      },
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796842083955
+      },
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796842583519
+      }
+    ],
+    "2. Cliente API, tipos desde OpenAPI (o tipos fieles documentados), normalizador único de errores y fixtures/MSW.": [
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796842001319
+      },
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796842588555
+      },
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796842738547
+      }
+    ],
+    "3. Tokens «Estudio nocturno», layout responsive y navegación Mi práctica / Mis sesiones / Progreso.": [
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796842001361
+      },
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796842740930
+      },
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796844014423
+      }
+    ],
+    "4. Pantalla Mi práctica: nivel, objetivo libre, duración, BPM, ejemplos, validación y estados de generación.": [
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796842001377
+      },
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796844016815
+      },
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796844664482
+      }
+    ],
+    "5. Pantalla de revisión: lista de ejercicios, Notas del mentor, fuentes numeradas, abstención y progreso considerado.": [
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796842001394
+      },
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796844666987
+      },
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796845011537
+      }
+    ],
+    "6. Secuenciador de 16 pasos basado en `patron.pistas`, legible también en móvil; tolerar patrón null/desconocido.": [
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796842001410
+      },
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796845015169
+      },
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796845411064
+      }
+    ],
+    "7. Audio, BPM local y cursor con limpieza correcta del scheduler; no mutar preview API.": [
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796842001427
+      },
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796845413701
+      },
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796845837785
+      }
+    ],
+    "8. Confirmación explícita y guardado exacto una sola vez; ningún POST antes de aceptar.": [
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796842001442
+      },
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796845840421
+      },
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796846909993
+      }
+    ],
+    "9. Feedback, historial y progreso consumiendo endpoints existentes; estados loading/empty/error y campos disponibles únicamente.": [
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796842001474
+      },
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796846912926
+      },
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796847068062
+      }
+    ],
+    "10. Integración Docker/Nginx/evidencia end-to-end de acuerdo con el repo completo. Resolver el contexto de build y timeout como indica el roadmap adjunto.": [
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796842001488
+      },
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796847070944
+      },
+      {
+        "executionId": "878373ac-eecb-4416-be8a-162354a197f2",
+        "chatSessionId": "sess_c3e35631-5984-473c-82cf-4ae86516866f",
+        "timestamp": 1796847484059
+      }
+    ],
+    "11. Revisar accesibilidad, responsive, contrastes, manejo de error/abstención y recorrido completo.": [
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796842001502
+      },
+      {
+        "executionId": "bfb5da9f-27b9-40aa-91de-2e387b8be394",
+        "chatSessionId": "sess_35ed9ecc-4439-4ed7-aceb-0263edbdb581",
+        "timestamp": 1796869160208
+      },
+      {
+        "executionId": "bfb5da9f-27b9-40aa-91de-2e387b8be394",
+        "chatSessionId": "sess_35ed9ecc-4439-4ed7-aceb-0263edbdb581",
+        "timestamp": 1796869877849
+      }
+    ],
+    "12. Solo tras terminar el paso 10 y confirmar capacidad: backend `POST /api/v1/ask` como envoltorio de `servicio_rag.consultar`, pruebas/contrato OpenAPI y luego panel de pregunta independiente, sin memoria, con citas/abstención. Estimación de Claude: unas 3,5 h; queda fuera del MVP y se recorta primero junto con la partitura.": [
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796842001516
+      }
+    ],
+    "13. Partitura simplificada SVG desde el patrón compartido. Prioridad baja; no VexFlow ni notación tradicional.": [
+      {
+        "executionId": "5c028227-c607-409a-8039-6f2f212162cd",
+        "chatSessionId": "sess_92e3aab1-2143-4447-9cf2-f60c666ba81a",
+        "timestamp": 1796842001531
+      }
+    ]
+  }
+}

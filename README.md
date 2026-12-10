@@ -111,6 +111,12 @@ La suite cubre:
 - Guardado HITL: aprobación, rechazo, timeout y rechazo de planes con duraciones inconsistentes, usando mocks y sin llamar a Gemini.
 - Gate 2 integrado: persistencia e idempotencia de Chroma, recuperación y citas, filtro, abstención, correlación de logs, minimización de trazas, supervisión de prompts y guardado con aprobación/rechazo.
 
+El conjunto inicial para evaluar prompt injection y distinguirlo de objetivos
+musicales legítimos está en
+[`docs/evaluations/security/`](docs/evaluations/security/README.md). La decisión
+de política cuando falta respaldo RAG y la selección de un clasificador siguen
+pendientes en [`docs/TODO.md`](docs/TODO.md).
+
 ## Configurar Gemini para llamadas reales
 
 
@@ -154,7 +160,7 @@ docker compose up --build -d
 - Documentación de la API a través del frontend: <http://localhost:8080/api/docs>
 - Para cambiar el puerto del frontend, define `FRONTEND_PORT` en `.env`.
 
-Compose ejecuta la API desde `api/servicio/` y sirve el frontend estático desde Nginx en otro contenedor. Los volúmenes `sesiones` y `vectorstore` persisten SQLite y Chroma entre reinicios. La clave se inyecta al contenedor de API como variable de entorno; no se copia a la imagen. El backend ya expone los endpoints de salud, generación, guardado, historial, feedback y progreso. El frontend actual sigue siendo una pantalla mínima de estado; la interfaz completa de práctica aún está pendiente.
+Compose ejecuta la API y sirve desde Nginx la aplicación React de práctica, revisión, secuenciador, guardado, historial y progreso. SQLite persiste en el volumen `sesiones`; Chroma se monta desde `./vectorstore_rhythmmentor` para esta demo de una sola instancia. La clave se inyecta al contenedor de API como variable de entorno y no se copia a la imagen. El recorrido end-to-end está documentado en [la evidencia del demo](docs/operations/evidencia_e2e_demo.md). La revisión de accesibilidad, responsive, contraste y recorrido del frontend está completada; los pendientes de entrega de Gate 3 están resumidos en [docs/TODO.md](docs/TODO.md) y el [checklist](docs/gates/gate3/checklist-hitos-entregables.md).
 
 Para ejecutar el registro de pruebas contra la API servida a través del frontend:
 
@@ -163,6 +169,21 @@ python -m api.registrar_pruebas http://localhost:8080
 ```
 
 El reporte se guarda en `api/docs/registro_pruebas.md`. Los casos de generación llaman a Gemini y pueden consumir cuota. Si configuraste otro `FRONTEND_PORT`, usa ese puerto en la URL.
+
+## Qué puedes hacer en el frontend
+
+- Generar una propuesta de práctica indicando nivel, objetivo, duración y tempo inicial.
+- Revisar los ejercicios, las notas del mentor y las fuentes disponibles; si el corpus no respalda la respuesta, la interfaz muestra la abstención.
+- Practicar patrones en la cuadrícula rítmica, reproducirlos y ajustar el tempo localmente.
+- Confirmar explícitamente el guardado de una sesión.
+- Consultar y repetir sesiones guardadas, y registrar después cómo fue la práctica.
+- Revisar el historial de autoevaluaciones y la regla que puede adaptar el tempo de una sesión nueva.
+
+## Desarrollo del frontend con Kiro
+
+Kiro se utilizó como apoyo para convertir el alcance del frontend —varias pantallas, estados y flujos conectados con la API— en trabajo incremental y revisable. Las decisiones y límites del producto están en `.kiro/steering/`; los requisitos, las pantallas y el plan de tareas están en `.kiro/specs/frontend/`. Mantener estos archivos en el repositorio permitió darle a Kiro contexto persistente y acotado, en vez de depender de un único prompt extenso, y revisar el avance contra criterios concretos.
+
+Kiro apoya la implementación, pero no reemplaza los contratos de FastAPI/OpenAPI, las pruebas ni la revisión del código. Esos artefactos del repositorio siguen siendo la referencia para confirmar el comportamiento real.
 
 ## Ejecutar los programas
 

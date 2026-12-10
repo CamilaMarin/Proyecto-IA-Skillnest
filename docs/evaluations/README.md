@@ -10,4 +10,4 @@ Los informes históricos y los nuevos resultados de comparación están en [comp
 
 ## Otros resultados
 
-Las métricas textuales están en [text_metrics](text_metrics/README.md). Los ejemplos sintéticos de personalización se mantienen separados de las mediciones reales en [personalization](personalization/README.md).
+Las métricas textuales están en [text_metrics](text_metrics/README.md). Los ejemplos sintéticos de personalización se mantienen separados de las mediciones reales en [personalization](personalization/README.md). El conjunto semilla de ataques, casos fuera de alcance y ejemplos musicales benignos está en [security](security/README.md); las decisiones sobre política y clasificador siguen pendientes en `docs/TODO.md`.

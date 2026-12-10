@@ -1,0 +1,272 @@
+<style>
+#rm-mockup {
+  --rm-bg: light-dark(#f5f6f8, #14171b);
+  --rm-surface: light-dark(#ffffff, #1e2228);
+  --rm-surface-soft: light-dark(#f0f2f5, #292e35);
+  --rm-text: light-dark(#20242b, #f0f2f4);
+  --rm-muted: light-dark(#68717c, #aab2bc);
+  --rm-line: light-dark(#dce1e7, #39414a);
+  --rm-accent: light-dark(#39756e, #80c3b8);
+  --rm-accent-soft: light-dark(#e0efec, #263c3a);
+  --rm-hit: light-dark(#39756e, #80c3b8);
+  color: var(--rm-text);
+  font: 400 14px/1.45 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+#rm-mockup *, #rm-mockup *::before, #rm-mockup *::after { box-sizing: border-box; }
+#rm-mockup .rm-window { overflow: hidden; color: var(--rm-text); background: var(--rm-bg); border: 1px solid var(--rm-line); border-radius: 16px; }
+#rm-mockup .rm-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 22px; background: var(--rm-surface); border-bottom: 1px solid var(--rm-line); }
+#rm-mockup .rm-brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+#rm-mockup .rm-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; color: var(--rm-accent); background: var(--rm-accent-soft); font-weight: 700; }
+#rm-mockup .rm-nav { display: flex; gap: 18px; color: var(--rm-muted); }
+#rm-mockup .rm-nav span:first-child { color: var(--rm-text); font-weight: 500; }
+#rm-mockup .rm-profile { color: var(--rm-muted); }
+#rm-mockup .rm-layout { display: grid; grid-template-columns: 190px minmax(0, 1fr); min-height: 560px; }
+#rm-mockup .rm-side { padding: 22px 14px; background: var(--rm-surface); border-right: 1px solid var(--rm-line); }
+#rm-mockup .rm-side-title { margin: 2px 10px 12px; color: var(--rm-muted); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+#rm-mockup .rm-side-item { display: flex; gap: 10px; align-items: center; margin: 3px 0; padding: 10px; border-radius: 8px; color: var(--rm-muted); }
+#rm-mockup .rm-side-item.active { color: var(--rm-text); background: var(--rm-accent-soft); font-weight: 500; }
+#rm-mockup .rm-main { min-width: 0; padding: 30px clamp(18px, 4vw, 48px); }
+#rm-mockup .rm-crumb { margin-bottom: 10px; color: var(--rm-muted); font-size: 12px; }
+#rm-mockup h1 { margin: 0; font-size: clamp(22px, 3vw, 28px); font-weight: 600; letter-spacing: -.025em; }
+#rm-mockup .rm-intro { margin: 6px 0 22px; color: var(--rm-muted); }
+#rm-mockup .rm-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+#rm-mockup .rm-pill { padding: 5px 10px; border-radius: 999px; color: var(--rm-accent); background: var(--rm-accent-soft); font-size: 12px; white-space: nowrap; }
+#rm-mockup .rm-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 22px; align-items: start; }
+#rm-mockup .rm-panel { min-width: 0; padding: 20px; border: 1px solid var(--rm-line); border-radius: 12px; background: var(--rm-surface); }
+#rm-mockup .rm-panel h2 { margin: 0; font-size: 16px; font-weight: 600; }
+#rm-mockup .rm-small { color: var(--rm-muted); font-size: 12px; }
+#rm-mockup .rm-pattern-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 16px; }
+#rm-mockup .rm-time { color: var(--rm-muted); font-size: 12px; }
+#rm-mockup .rm-grid { display: grid; grid-template-columns: 74px repeat(16, minmax(12px, 1fr)); gap: 5px 4px; align-items: center; }
+#rm-mockup .rm-grid .step-label { color: var(--rm-muted); text-align: center; font-size: 10px; }
+#rm-mockup .rm-row-label { color: var(--rm-muted); font-size: 12px; white-space: nowrap; }
+#rm-mockup .rm-step { display: grid; place-items: center; height: 27px; border-radius: 6px; background: var(--rm-surface-soft); color: transparent; font-size: 14px; transition: background-color .12s ease; }
+#rm-mockup .rm-step.hit { color: var(--rm-accent); background: var(--rm-accent-soft); font-weight: 700; }
+#rm-mockup .rm-step.is-playhead, #rm-mockup .rm-staff-slot.is-playhead { outline: 2px solid var(--rm-accent); outline-offset: 1px; }
+#rm-mockup .rm-beat-start { margin-left: 4px; }
+#rm-mockup .rm-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+#rm-mockup .rm-play { min-height: 42px; padding: 0 16px; border: 0; border-radius: 8px; color: #fff; background: #326a63; font: inherit; font-weight: 500; cursor: pointer; }
+#rm-mockup .rm-play:hover { background: #285a54; }
+#rm-mockup .rm-range { display: flex; align-items: center; gap: 9px; color: var(--rm-muted); }
+#rm-mockup input[type="range"] { width: 108px; accent-color: var(--rm-accent); }
+#rm-mockup .rm-bpm { min-width: 55px; color: var(--rm-text); font-variant-numeric: tabular-nums; }
+#rm-mockup .rm-status { min-height: 18px; margin-top: 10px; color: var(--rm-muted); font-size: 12px; }
+#rm-mockup .rm-aside { display: grid; gap: 14px; }
+#rm-mockup .rm-info { padding: 17px; border-radius: 12px; background: var(--rm-surface); border: 1px solid var(--rm-line); }
+#rm-mockup .rm-info h3 { margin: 0 0 10px; font-size: 13px; font-weight: 600; }
+#rm-mockup .rm-info p { margin: 0; color: var(--rm-muted); font-size: 12px; }
+#rm-mockup .rm-info p + p { margin-top: 8px; }
+#rm-mockup .rm-progress { display: flex; gap: 6px; margin-top: 12px; }
+#rm-mockup .rm-progress span { height: 5px; flex: 1; border-radius: 8px; background: var(--rm-accent); opacity: .85; }
+#rm-mockup .rm-progress span:last-child { background: var(--rm-surface-soft); opacity: 1; }
+#rm-mockup .rm-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 15px; color: var(--rm-muted); font-size: 11px; }
+#rm-mockup .rm-legend strong { color: var(--rm-text); }
+#rm-mockup .rm-source { display: inline-block; margin-top: 9px; color: var(--rm-accent); font-size: 12px; }
+#rm-mockup .rm-staff-wrap { margin-top: 8px; }
+#rm-mockup .rm-counts { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; padding-left: 0; margin-bottom: 7px; color: var(--rm-muted); text-align: center; font-size: 11px; }
+#rm-mockup .rm-staff { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); min-height: 178px; position: relative; background: repeating-linear-gradient(to bottom, transparent 0, transparent 34px, var(--rm-line) 35px, transparent 36px); }
+#rm-mockup .rm-staff-slot { position: relative; min-width: 0; }
+#rm-mockup .rm-note { position: absolute; left: 50%; transform: translateX(-50%); z-index: 1; color: var(--rm-text); font-size: 22px; line-height: 1; }
+#rm-mockup .rm-note.hh { top: 8px; color: var(--rm-accent); }
+#rm-mockup .rm-note.snare { top: 71px; }
+#rm-mockup .rm-note.kick { top: 138px; }
+#rm-mockup .rm-staff-legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; color: var(--rm-muted); font-size: 11px; }
+#rm-mockup .rm-staff-legend b { color: var(--rm-text); }
+@media (max-width: 700px) {
+  #rm-mockup .rm-nav, #rm-mockup .rm-profile, #rm-mockup .rm-side { display: none; }
+  #rm-mockup .rm-layout { grid-template-columns: minmax(0, 1fr); }
+  #rm-mockup .rm-main { padding: 22px 14px; }
+  #rm-mockup .rm-workspace { grid-template-columns: minmax(0, 1fr); }
+  #rm-mockup .rm-aside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #rm-mockup .rm-grid { grid-template-columns: 62px repeat(16, minmax(10px, 1fr)); gap: 4px 2px; }
+  #rm-mockup .rm-step { height: 24px; font-size: 12px; }
+  #rm-mockup .rm-grid .step-label { font-size: 9px; }
+}
+@media (max-width: 430px) {
+  #rm-mockup .rm-panel { padding: 14px 10px; }
+  #rm-mockup .rm-grid { grid-template-columns: 54px repeat(16, minmax(9px, 1fr)); gap: 3px 2px; }
+  #rm-mockup .rm-step { height: 21px; border-radius: 4px; }
+  #rm-mockup .rm-grid .step-label { font-size: 8px; }
+  #rm-mockup .rm-aside { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+<div class="viz-carousel viz-dotted-background" id="rm-mockup" aria-label="Vistas de RhythmMentor" data-previous-label="Vista anterior" data-next-label="Vista siguiente">
+  <section data-variant="Cuadrícula rítmica" aria-label="Pantalla RhythmMentor con cuadrícula de batería">
+    <div class="rm-window">
+      <header class="rm-topbar">
+        <div class="rm-brand"><span class="rm-mark" aria-hidden="true">R</span><span>RhythmMentor</span></div>
+        <nav class="rm-nav" aria-label="Navegación principal"><span>Mi práctica</span><span>Mis sesiones</span><span>Progreso</span></nav>
+        <span class="rm-profile">Perfil principiante</span>
+      </header>
+      <div class="rm-layout">
+        <aside class="rm-side" aria-label="Secciones">
+          <div class="rm-side-title">Práctica</div>
+          <div class="rm-side-item active"><span aria-hidden="true">◉</span> Sesión de hoy</div>
+          <div class="rm-side-item"><span aria-hidden="true">▤</span> Historial</div>
+          <div class="rm-side-item"><span aria-hidden="true">♫</span> Material</div>
+        </aside>
+        <main class="rm-main">
+          <div class="rm-crumb">Mi práctica / Sesión de hoy</div>
+          <div class="rm-title-row"><div><h1>Coordinación básica</h1><p class="rm-intro">Una sesión breve para practicar bombo, caja y hi-hat.</p></div><span class="rm-pill">Principiante · 10 min</span></div>
+          <div class="rm-workspace">
+            <section class="rm-panel" aria-labelledby="grid-title">
+              <div class="rm-pattern-head"><h2 id="grid-title">Patrón 1 · Rock básico</h2><span class="rm-time">4/4 · 1 compás</span></div>
+              <div class="rm-grid" role="img" aria-label="Patrón de 16 pasos: bombo en los pulsos 1 y 3, caja en los pulsos 2 y 4, hi-hat en corcheas.">
+                <span></span>
+                <span class="step-label">1</span><span class="step-label">e</span><span class="step-label">&amp;</span><span class="step-label">a</span>
+                <span class="step-label">2</span><span class="step-label">e</span><span class="step-label">&amp;</span><span class="step-label">a</span>
+                <span class="step-label">3</span><span class="step-label">e</span><span class="step-label">&amp;</span><span class="step-label">a</span>
+                <span class="step-label">4</span><span class="step-label">e</span><span class="step-label">&amp;</span><span class="step-label">a</span>
+                <span class="rm-row-label">Hi-hat</span>
+                <span class="rm-step hit" data-step="0">×</span><span class="rm-step" data-step="1"></span><span class="rm-step hit" data-step="2">×</span><span class="rm-step" data-step="3"></span>
+                <span class="rm-step hit" data-step="4">×</span><span class="rm-step" data-step="5"></span><span class="rm-step hit" data-step="6">×</span><span class="rm-step" data-step="7"></span>
+                <span class="rm-step hit" data-step="8">×</span><span class="rm-step" data-step="9"></span><span class="rm-step hit" data-step="10">×</span><span class="rm-step" data-step="11"></span>
+                <span class="rm-step hit" data-step="12">×</span><span class="rm-step" data-step="13"></span><span class="rm-step hit" data-step="14">×</span><span class="rm-step" data-step="15"></span>
+                <span class="rm-row-label">Caja</span>
+                <span class="rm-step" data-step="0"></span><span class="rm-step" data-step="1"></span><span class="rm-step" data-step="2"></span><span class="rm-step" data-step="3"></span>
+                <span class="rm-step hit" data-step="4">●</span><span class="rm-step" data-step="5"></span><span class="rm-step" data-step="6"></span><span class="rm-step" data-step="7"></span>
+                <span class="rm-step" data-step="8"></span><span class="rm-step" data-step="9"></span><span class="rm-step" data-step="10"></span><span class="rm-step" data-step="11"></span>
+                <span class="rm-step hit" data-step="12">●</span><span class="rm-step" data-step="13"></span><span class="rm-step" data-step="14"></span><span class="rm-step" data-step="15"></span>
+                <span class="rm-row-label">Bombo</span>
+                <span class="rm-step hit" data-step="0">●</span><span class="rm-step" data-step="1"></span><span class="rm-step" data-step="2"></span><span class="rm-step" data-step="3"></span>
+                <span class="rm-step" data-step="4"></span><span class="rm-step" data-step="5"></span><span class="rm-step" data-step="6"></span><span class="rm-step" data-step="7"></span>
+                <span class="rm-step hit" data-step="8">●</span><span class="rm-step" data-step="9"></span><span class="rm-step" data-step="10"></span><span class="rm-step" data-step="11"></span>
+                <span class="rm-step" data-step="12"></span><span class="rm-step" data-step="13"></span><span class="rm-step" data-step="14"></span><span class="rm-step" data-step="15"></span>
+              </div>
+              <div class="rm-legend"><span><strong>×</strong> Hi-hat</span><span><strong>●</strong> Caja</span><span><strong>●</strong> Bombo</span><span>Lee de izquierda a derecha</span></div>
+              <div class="rm-controls">
+                <button class="rm-play" type="button" data-play aria-pressed="false">▶ Escuchar patrón</button>
+                <label class="rm-range"><span>Tempo</span><input type="range" min="40" max="100" value="60" data-tempo><output class="rm-bpm" data-bpm>60 BPM</output></label>
+              </div>
+              <div class="rm-status" data-status aria-live="polite">Pulso inicial: 60 BPM · puedes bajarlo para practicar.</div>
+            </section>
+            <aside class="rm-aside" aria-label="Detalles de la sesión">
+              <section class="rm-info"><h3>En esta sesión</h3><p>1. Calentamiento · 2 min</p><p>2. Rock básico · 5 min</p><p>3. Revisión lenta · 3 min</p><div class="rm-progress" role="img" aria-label="Dos de tres ejercicios completados"><span></span><span></span><span></span></div><p style="margin-top:8px">2 de 3 ejercicios</p></section>
+              <section class="rm-info"><h3>Objetivo</h3><p>Mantener un pulso estable coordinando bombo y caja. Empieza lento; prioriza tocar relajada.</p><span class="rm-source">Material: ritmo básico 4/4</span></section>
+            </aside>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+  <section data-variant="Partitura simplificada" aria-label="Pantalla RhythmMentor con partitura simplificada" hidden>
+    <div class="rm-window">
+      <header class="rm-topbar">
+        <div class="rm-brand"><span class="rm-mark" aria-hidden="true">R</span><span>RhythmMentor</span></div>
+        <nav class="rm-nav" aria-label="Navegación principal"><span>Mi práctica</span><span>Mis sesiones</span><span>Progreso</span></nav>
+        <span class="rm-profile">Perfil principiante</span>
+      </header>
+      <div class="rm-layout">
+        <aside class="rm-side" aria-label="Secciones"><div class="rm-side-title">Práctica</div><div class="rm-side-item active">◉ &nbsp;Sesión de hoy</div><div class="rm-side-item">▤ &nbsp;Historial</div><div class="rm-side-item">♫ &nbsp;Material</div></aside>
+        <main class="rm-main">
+          <div class="rm-crumb">Mi práctica / Sesión de hoy</div>
+          <div class="rm-title-row"><div><h1>Coordinación básica</h1><p class="rm-intro">Sigue el patrón y escucha cómo encajan las piezas.</p></div><span class="rm-pill">Principiante · 10 min</span></div>
+          <div class="rm-workspace">
+            <section class="rm-panel" aria-labelledby="staff-title">
+              <div class="rm-pattern-head"><h2 id="staff-title">Rock básico · partitura guía</h2><span class="rm-time">4/4 · 1 compás</span></div>
+              <p class="rm-small">Vista simplificada de percusión. Usa la leyenda para identificar cada voz.</p>
+              <div class="rm-staff-wrap" role="img" aria-label="Partitura simplificada de un compás. Hi-hat toca corcheas; bombo en pulsos 1 y 3; caja en pulsos 2 y 4.">
+                <div class="rm-counts"><span>1</span><span>&amp;</span><span>2</span><span>&amp;</span><span>3</span><span>&amp;</span><span>4</span><span>&amp;</span></div>
+                <div class="rm-staff">
+                  <div class="rm-staff-slot" data-step="0"><span class="rm-note hh">×</span><span class="rm-note kick">●</span></div>
+                  <div class="rm-staff-slot" data-step="1"><span class="rm-note hh">×</span></div>
+                  <div class="rm-staff-slot" data-step="2"><span class="rm-note hh">×</span><span class="rm-note snare">●</span></div>
+                  <div class="rm-staff-slot" data-step="3"><span class="rm-note hh">×</span></div>
+                  <div class="rm-staff-slot" data-step="4"><span class="rm-note hh">×</span><span class="rm-note kick">●</span></div>
+                  <div class="rm-staff-slot" data-step="5"><span class="rm-note hh">×</span></div>
+                  <div class="rm-staff-slot" data-step="6"><span class="rm-note hh">×</span><span class="rm-note snare">●</span></div>
+                  <div class="rm-staff-slot" data-step="7"><span class="rm-note hh">×</span></div>
+                </div>
+              </div>
+              <div class="rm-staff-legend"><span><b>×</b> Hi-hat</span><span><b>● medio</b> Caja</span><span><b>● abajo</b> Bombo</span></div>
+              <div class="rm-controls">
+                <button class="rm-play" type="button" data-play aria-pressed="false">▶ Escuchar patrón</button>
+                <label class="rm-range"><span>Tempo</span><input type="range" min="40" max="100" value="60" data-tempo><output class="rm-bpm" data-bpm>60 BPM</output></label>
+              </div>
+              <div class="rm-status" data-status aria-live="polite">Sigue los pulsos 1, 2, 3 y 4.</div>
+            </section>
+            <aside class="rm-aside" aria-label="Detalles de la sesión">
+              <section class="rm-info"><h3>Cómo practicar</h3><p>1. Cuenta “1 y 2 y 3 y 4 y”.</p><p>2. Toca hi-hat en cada cuenta.</p><p>3. Añade bombo en 1 y 3, caja en 2 y 4.</p></section>
+              <section class="rm-info"><h3>Objetivo</h3><p>Mantén un pulso parejo. Repite cuatro veces y descansa si notas tensión.</p><span class="rm-source">Material: ritmo básico 4/4</span></section>
+            </aside>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("rm-mockup");
+  if (!root) return;
+  root.querySelectorAll("[data-variant]").forEach((variant) => {
+    const playButton = variant.querySelector("[data-play]");
+    const tempoInput = variant.querySelector("[data-tempo]");
+    const bpmOutput = variant.querySelector("[data-bpm]");
+    const status = variant.querySelector("[data-status]");
+    const steps = [...variant.querySelectorAll("[data-step]")];
+    const kickSteps = new Set([0, 8]);
+    const snareSteps = new Set([4, 12]);
+    const hatSteps = new Set([0, 2, 4, 6, 8, 10, 12, 14]);
+    let audio = null;
+    let timer = null;
+    let stepIndex = 0;
+    let playing = false;
+
+    function tone(frequency, duration, type = "sine", gainValue = 0.035) {
+      if (!audio) return;
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+      oscillator.type = type;
+      oscillator.frequency.setValueAtTime(frequency, audio.currentTime);
+      gain.gain.setValueAtTime(gainValue, audio.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + duration);
+      oscillator.connect(gain);
+      gain.connect(audio.destination);
+      oscillator.start();
+      oscillator.stop(audio.currentTime + duration);
+    }
+
+    function soundForStep(index) {
+      if (kickSteps.has(index)) tone(78, 0.12, "sine", 0.09);
+      if (snareSteps.has(index)) tone(190, 0.055, "triangle", 0.045);
+      if (hatSteps.has(index)) tone(850, 0.025, "square", 0.012);
+    }
+
+    function clearPlayhead() { steps.forEach((step) => step.classList.remove("is-playhead")); }
+    function tick() {
+      clearPlayhead();
+      steps.filter((step) => Number(step.dataset.step) === stepIndex).forEach((step) => step.classList.add("is-playhead"));
+      soundForStep(stepIndex);
+      stepIndex = (stepIndex + 1) % 16;
+      const interval = 60000 / Number(tempoInput.value) / 4;
+      timer = window.setTimeout(tick, interval);
+    }
+    function stop() {
+      playing = false;
+      window.clearTimeout(timer);
+      clearPlayhead();
+      playButton.textContent = "▶ Escuchar patrón";
+      playButton.setAttribute("aria-pressed", "false");
+      status.textContent = `Pausado · ${tempoInput.value} BPM`;
+    }
+    playButton.addEventListener("click", async () => {
+      if (playing) { stop(); return; }
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextClass && !audio) audio = new AudioContextClass();
+      if (audio?.state === "suspended") await audio.resume();
+      playing = true;
+      stepIndex = 0;
+      playButton.textContent = "Ⅱ Pausar";
+      playButton.setAttribute("aria-pressed", "true");
+      status.textContent = `Reproduciendo · ${tempoInput.value} BPM`;
+      tick();
+    });
+    tempoInput.addEventListener("input", () => {
+      bpmOutput.value = `${tempoInput.value} BPM`;
+      bpmOutput.textContent = `${tempoInput.value} BPM`;
+      if (playing) status.textContent = `Reproduciendo · ${tempoInput.value} BPM`;
+    });
+  });
+})();
+</script>
