@@ -1,0 +1,52 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), opacity var(--transition-fast);
+  white-space: nowrap;
+  min-height: 2.75rem; /* objetivo táctil cómodo */
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn--primario {
+  background-color: var(--color-accent);
+  color: #0a1a18;
+  border-color: var(--color-accent);
+}
+
+.btn--primario:hover:not(:disabled) {
+  background-color: var(--color-accent-dim);
+  border-color: var(--color-accent-dim);
+}
+
+.btn--secundario {
+  background-color: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn--secundario:hover:not(:disabled) {
+  background-color: var(--color-surface-2);
+}
+
+.btn--peligro {
+  background-color: transparent;
+  color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+.btn--peligro:hover:not(:disabled) {
+  background-color: rgba(224, 112, 112, 0.1);
+}

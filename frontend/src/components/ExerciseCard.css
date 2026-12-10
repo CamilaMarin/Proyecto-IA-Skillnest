@@ -1,0 +1,10 @@
+.exercise-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  transition: border-color var(--transition-fast);
+}
+
+.exercise-card--activo {
+  border-color: var(--color-accent);
+}

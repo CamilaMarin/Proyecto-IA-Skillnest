@@ -1,0 +1,56 @@
+.session-practice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6, 1.5rem);
+}
+
+.session-practice__resumen {
+  padding: var(--space-4, 1rem);
+}
+
+.session-practice__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4, 1rem) var(--space-6, 1.5rem);
+}
+
+.session-practice__meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.95rem;
+}
+
+.session-practice__meta-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+}
+
+.session-practice__section-titulo {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-3, 0.75rem);
+}
+
+.session-practice__ejercicios {
+  display: flex;
+  flex-direction: column;
+}
+
+.session-practice__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3, 0.75rem);
+  padding: var(--space-4, 1rem) 0;
+  border-top: 1px solid var(--color-border, #39424b);
+  margin-top: var(--space-2, 0.5rem);
+}
+
+.session-practice__actions .btn {
+  text-decoration: none;
+}
+
+.session-practice__volver a {
+  color: var(--color-accent, #7fcdb9);
+}

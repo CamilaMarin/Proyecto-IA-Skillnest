@@ -1,0 +1,77 @@
+.tempo-banner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 0.75rem);
+  padding: var(--space-5, 1.25rem) var(--space-5, 1.25rem);
+  background-color: rgba(128, 195, 184, 0.12);
+  border: 1px solid var(--color-accent, #80c3b8);
+  border-left: 6px solid var(--color-accent, #80c3b8);
+  border-radius: var(--radius-md, 8px);
+}
+
+.tempo-banner__encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3, 0.75rem);
+}
+
+.tempo-banner__titulo {
+  font-size: var(--font-size-lg, 1.125rem);
+  margin: 0;
+  color: var(--color-text, #f0f4f3);
+}
+
+.tempo-banner__bpm {
+  margin: 0;
+  font-size: var(--font-size-xl, 1.25rem);
+  font-weight: 700;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2, 0.5rem);
+  white-space: nowrap;
+}
+
+.tempo-banner__bpm-solicitado {
+  color: var(--color-text-muted, #9aa5a3);
+  text-decoration: line-through;
+  font-weight: 600;
+  font-size: var(--font-size-lg, 1.125rem);
+}
+
+.tempo-banner__bpm-flecha {
+  color: var(--color-text-muted, #9aa5a3);
+}
+
+.tempo-banner__bpm-actual {
+  color: var(--color-accent, #80c3b8);
+}
+
+.tempo-banner__texto {
+  margin: 0;
+  font-size: var(--font-size-md, 1rem);
+  line-height: 1.6;
+  color: var(--color-text, #f0f4f3);
+}
+
+.tempo-banner__detalle {
+  margin: 0;
+  font-size: var(--font-size-sm, 0.875rem);
+  color: var(--color-text-muted, #9aa5a3);
+}
+
+@media (max-width: 600px) {
+  .tempo-banner {
+    border-left-width: 4px;
+    padding: var(--space-4, 1rem);
+  }
+  .tempo-banner__encabezado {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2, 0.5rem);
+  }
+  .tempo-banner__bpm {
+    font-size: var(--font-size-lg, 1.125rem);
+  }
+}

@@ -1,0 +1,156 @@
+.pattern-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  overflow: hidden; /* no horizontal scroll at page level */
+  min-width: 0;
+}
+
+.pattern-grid__vacio {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-style: italic;
+  padding: var(--space-3) 0;
+}
+
+/* Legend */
+.pattern-grid__leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.pattern-grid__leyenda-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.pattern-grid__leyenda-simbolo {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* Tracks */
+.pattern-grid__tracks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pattern-grid__track {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  flex-wrap: wrap; /* allows rows to wrap on narrow containers */
+}
+
+.pattern-grid__track-label {
+  min-width: 3.5rem;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  padding-top: var(--space-2);
+  flex-shrink: 0;
+}
+
+.pattern-grid__row {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Step cells */
+.pattern-grid__cell {
+  aspect-ratio: 1;
+  min-width: 1.75rem;
+  min-height: 1.75rem;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  transition: background-color var(--transition-fast);
+  position: relative;
+}
+
+.pattern-grid__cell--inactivo {
+  background-color: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+}
+
+/* Active cells by instrument */
+.pattern-grid__cell--hihat {
+  background-color: rgba(94, 200, 200, 0.2);
+  border: 1px solid var(--color-hihat);
+  color: var(--color-hihat);
+}
+
+.pattern-grid__cell--snare {
+  background-color: rgba(224, 112, 112, 0.2);
+  border: 1px solid var(--color-snare);
+  color: var(--color-snare);
+}
+
+.pattern-grid__cell--kick {
+  background-color: rgba(212, 168, 50, 0.2);
+  border: 1px solid var(--color-kick);
+  color: var(--color-kick);
+}
+
+.pattern-grid__cell--desconocido {
+  background-color: rgba(138, 154, 176, 0.2);
+  border: 1px solid var(--color-text-muted);
+  color: var(--color-text-muted);
+}
+
+/* Cursor highlight */
+.pattern-grid__cell--cursor {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+  z-index: 1;
+}
+
+.pattern-grid__simbolo {
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Beat markers: 8 columnas alineadas con las filas de pasos;
+   cada etiqueta ocupa 4 pasos (un tiempo). 1 y 2 en la primera
+   fila implícita, 3 y 4 en la segunda, igual que las celdas. */
+.pattern-grid__beats {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  padding-left: calc(3.5rem + var(--space-2)); /* align with cells */
+  gap: 3px;
+}
+
+.pattern-grid__beat-label {
+  grid-column: span 4;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+/* When inside narrow containers (mobile) */
+@media (max-width: 480px) {
+  .pattern-grid__track-label {
+    min-width: 100%;
+    padding-top: 0;
+    padding-bottom: var(--space-1);
+  }
+
+  .pattern-grid__row {
+    flex-basis: 100%;
+  }
+
+  .pattern-grid__cell {
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+  }
+}

@@ -1,0 +1,140 @@
+.progress-page {
+  max-width: 48rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.progress-page__vacio {
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.progress-page__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.progress-page__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.progress-page__fecha {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.progress-page__objetivo {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin: 0;
+}
+
+.progress-page__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.progress-page__meta-item {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.progress-page__meta-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+.progress-page__resultado {
+  display: flex;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+  padding: var(--space-4) var(--space-5);
+  background-color: var(--color-surface-2);
+  border-radius: var(--radius-md);
+}
+
+.progress-page__completada {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.progress-page__completada-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.progress-page__completada-valor {
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-base);
+}
+
+.progress-page__completada-valor--si {
+  color: var(--color-success);
+}
+
+.progress-page__completada-valor--no {
+  color: var(--color-text-muted);
+}
+
+.progress-page__dificultad {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1;
+}
+
+.progress-page__dificultad-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.progress-page__dificultad-escala {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.progress-page__punto {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background-color: var(--color-border);
+  transition: background-color var(--transition-fast);
+}
+
+.progress-page__punto--activo {
+  background-color: var(--color-accent);
+}
+
+.progress-page__dificultad-texto {
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.progress-page__comentario {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  font-style: italic;
+  margin: 0;
+  border-left: 2px solid var(--color-border);
+  padding-left: var(--space-4);
+}
