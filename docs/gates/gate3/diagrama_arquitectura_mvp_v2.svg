@@ -1,116 +1,145 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1080" viewBox="0 0 1440 1080" role="img" aria-labelledby="title desc">
-  <title id="title">RhythmMentor: arquitectura objetivo final del MVP, versión 2</title>
-  <desc id="desc">Una persona usa un frontend React servido por FastAPI dentro de Docker. FastAPI valida y coordina LangChain, que consulta las tres autoevaluaciones más recientes en SQLite, recupera material de Chroma y solicita a Gemini un plan con patrón rítmico y fuentes. El usuario confirma antes de guardar y registra su autoevaluación al terminar.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1530" height="1280" viewBox="0 0 1530 1280" role="img" aria-labelledby="title desc">
+  <title id="title">RhythmMentor: arquitectura actual del demo local</title>
+  <desc id="desc">Docker Compose ejecuta dos servicios: Nginx sirve el frontend React estático y proxifica las rutas API a FastAPI. La API valida y protege solicitudes, coordina RAG con Chroma y Gemini, consulta SQLite para el progreso y persiste una sesión solo tras confirmación. SQLite usa un volumen Docker nombrado; Chroma usa un bind mount local. Los eventos RAG JSONL están en el filesystem del contenedor y no tienen almacenamiento persistente configurado.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#456b8c"/></marker>
-    <marker id="arrow-back" markerWidth="10" markerHeight="10" refX="2" refY="5" orient="auto"><path d="M10 0L0 5L10 10z" fill="#456b8c"/></marker>
     <style>
-      text{font-family:Arial,sans-serif;fill:#202b38}.title{font-size:30px;font-weight:700}.subtitle{font-size:16px;fill:#526578}.section{font-size:16px;font-weight:700}.heading{font-size:18px;font-weight:700}.body{font-size:14px}.small{font-size:12px;fill:#526578}.label{font-size:12px;font-weight:700;fill:#456b8c}.container{fill:#f8fbfd;stroke:#587a99;stroke-width:2.5;stroke-dasharray:10 7}.box{fill:#fff;stroke:#7893aa;stroke-width:1.8}.focus{fill:#eef6f6;stroke:#4c887f;stroke-width:2}.data{fill:#f1f4f8;stroke:#7e8fa1;stroke-width:1.8}.external{fill:#fff7e9;stroke:#c79649;stroke-width:2}.flow{fill:none;stroke:#456b8c;stroke-width:2.4;marker-end:url(#arrow)}.return{fill:none;stroke:#456b8c;stroke-width:2.2;marker-end:url(#arrow);marker-start:url(#arrow-back)}.light{fill:none;stroke:#728ba0;stroke-width:2;stroke-dasharray:6 5;marker-end:url(#arrow)}.chip{fill:#e5f1ef}.chipText{font-size:12px;font-weight:700;fill:#356c64}
+      text{font-family:Arial,sans-serif;fill:#202b38}.title{font-size:30px;font-weight:700}.subtitle{font-size:16px;fill:#526578}.section{font-size:16px;font-weight:700}.heading{font-size:18px;font-weight:700}.body{font-size:14px}.small{font-size:12px;fill:#526578}.label{font-size:12px;font-weight:700;fill:#456b8c}.boundary{fill:#f8fbfd;stroke:#587a99;stroke-width:2.5;stroke-dasharray:10 7}.box{fill:#fff;stroke:#7893aa;stroke-width:1.8}.frontend{fill:#eef6f6;stroke:#4c887f;stroke-width:2}.api{fill:#f1f4f8;stroke:#526f8a;stroke-width:2}.data{fill:#f4f1fa;stroke:#8973a9;stroke-width:1.8}.external{fill:#fff7e9;stroke:#c79649;stroke-width:2}.warning{fill:#fff5e9;stroke:#c79649;stroke-width:1.5}.flow{fill:none;stroke:#456b8c;stroke-width:2.4;marker-end:url(#arrow)}.runtime{fill:#e5f1ef;stroke:#4c887f;stroke-width:1.5}
     </style>
   </defs>
-  <rect width="1440" height="1080" fill="#ffffff"/>
-  <text x="720" y="52" text-anchor="middle" class="title">RhythmMentor · arquitectura objetivo del MVP</text>
-  <text x="720" y="82" text-anchor="middle" class="subtitle">Versión 2 · interfaz visual, generación con RAG, progreso y ejecución reproducible</text>
+  <rect width="1530" height="1280" fill="#ffffff"/>
+  <text x="720" y="48" text-anchor="middle" class="title">RhythmMentor · arquitectura actual del demo local</text>
+  <text x="720" y="78" text-anchor="middle" class="subtitle">Docker Compose · React servido por Nginx · FastAPI · SQLite + Chroma · Gemini</text>
 
-  <!-- Browser client -->
-  <rect x="35" y="300" width="225" height="250" rx="18" class="box"/>
-  <text x="147" y="337" text-anchor="middle" class="heading">Navegador</text>
-  <text x="147" y="365" text-anchor="middle" class="body">Persona principiante</text>
-  <line x1="65" y1="385" x2="230" y2="385" stroke="#d8e0e8"/>
-  <text x="147" y="414" text-anchor="middle" class="body">Solicita una sesión</text>
-  <text x="147" y="438" text-anchor="middle" class="body">Revisa fuentes y ejercicios</text>
-  <text x="147" y="462" text-anchor="middle" class="body">Confirma antes de guardar</text>
-  <text x="147" y="486" text-anchor="middle" class="body">Registra dificultad (1–5)</text>
-  <text x="147" y="520" text-anchor="middle" class="small">Un perfil local · sin cuentas</text>
+  <!-- User browser -->
+  <rect x="28" y="255" width="200" height="310" rx="18" class="box"/>
+  <text x="128" y="292" text-anchor="middle" class="heading">Navegador</text>
+  <text x="128" y="320" text-anchor="middle" class="body">Persona usuaria</text>
+  <line x1="52" y1="340" x2="204" y2="340" stroke="#d8e0e8"/>
+  <text x="128" y="372" text-anchor="middle" class="body">Genera y revisa</text>
+  <text x="128" y="397" text-anchor="middle" class="body">Reproduce patrones</text>
+  <text x="128" y="422" text-anchor="middle" class="body">Guarda con confirmación</text>
+  <text x="128" y="447" text-anchor="middle" class="body">Repite y evalúa</text>
+  <text x="128" y="483" text-anchor="middle" class="small">Web Audio y tempo local</text>
+  <text x="128" y="514" text-anchor="middle" class="small">Sin cuenta ni aislamiento</text>
+  <text x="128" y="535" text-anchor="middle" class="small">entre personas</text>
 
-  <!-- Docker boundary -->
-  <rect x="300" y="125" width="830" height="755" rx="24" class="container"/>
-  <text x="330" y="160" class="section">Contenedor Docker · app del MVP</text>
-  <rect x="880" y="138" width="220" height="30" rx="15" class="chip"/>
-  <text x="990" y="158" text-anchor="middle" class="chipText">mismo origen · assets + API</text>
+  <!-- Actual local deployment boundary -->
+  <rect x="260" y="125" width="950" height="850" rx="24" class="boundary"/>
+  <text x="292" y="160" class="section">Docker Compose · demo de una sola instancia</text>
+  <text x="1178" y="160" text-anchor="end" class="small">dos servicios de aplicación</text>
 
-  <!-- Frontend -->
-  <rect x="340" y="200" width="330" height="200" rx="16" class="focus"/>
-  <text x="505" y="237" text-anchor="middle" class="heading">Frontend · React + TypeScript</text>
-  <text x="505" y="264" text-anchor="middle" class="body">Vite compila los archivos estáticos</text>
-  <line x1="375" y1="282" x2="635" y2="282" stroke="#cbdedb"/>
-  <text x="505" y="310" text-anchor="middle" class="body">Cuadrícula rítmica de 16 pasos</text>
-  <text x="505" y="334" text-anchor="middle" class="body">Tempo, playhead y Web Audio local</text>
-  <text x="505" y="358" text-anchor="middle" class="body">Fuentes · aprobación · autoevaluación</text>
-  <text x="505" y="383" text-anchor="middle" class="small">Dibuja el patrón desde JSON; no desde texto libre</text>
+  <!-- Frontend container -->
+  <rect x="300" y="195" width="370" height="270" rx="16" class="frontend"/>
+  <text x="485" y="230" text-anchor="middle" class="heading">Servicio frontend · Nginx</text>
+  <line x1="328" y1="248" x2="642" y2="248" stroke="#cbdedb"/>
+  <text x="485" y="278" text-anchor="middle" class="body">Sirve el build estático de React + TypeScript</text>
+  <text x="485" y="304" text-anchor="middle" class="body">Vite compila · Nginx entrega los archivos</text>
+  <text x="485" y="340" text-anchor="middle" class="body">Proxy /api/* → http://api:8000</text>
+  <text x="485" y="366" text-anchor="middle" class="body">Un origen; no requiere CORS en Compose</text>
+  <text x="485" y="405" text-anchor="middle" class="small">La reproducción y los cambios de BPM</text>
+  <text x="485" y="425" text-anchor="middle" class="small">ocurren en el navegador</text>
 
-  <!-- API -->
-  <rect x="730" y="200" width="350" height="200" rx="16" class="box"/>
-  <text x="905" y="237" text-anchor="middle" class="heading">API · FastAPI + Pydantic</text>
-  <text x="905" y="266" text-anchor="middle" class="body">Valida entradas y estructura de salida</text>
-  <line x1="765" y1="284" x2="1045" y2="284" stroke="#d8e0e8"/>
-  <text x="905" y="311" text-anchor="middle" class="body">POST /sessions/generate</text>
-  <text x="905" y="335" text-anchor="middle" class="body">POST /sessions · GET /progress</text>
-  <text x="905" y="359" text-anchor="middle" class="body">POST /sessions/{id}/feedback</text>
-  <text x="905" y="383" text-anchor="middle" class="small">OpenAPI · /api/docs · respuestas JSON</text>
+  <!-- API container -->
+  <rect x="710" y="195" width="460" height="470" rx="16" class="api"/>
+  <text x="940" y="230" text-anchor="middle" class="heading">Servicio API · FastAPI + Pydantic</text>
+  <line x1="740" y1="248" x2="1140" y2="248" stroke="#d8e0e8"/>
+  <text x="940" y="278" text-anchor="middle" class="body">Valida solicitudes y filtra instrucciones sospechosas</text>
+  <text x="940" y="304" text-anchor="middle" class="body">Coordina generación, historial y autoevaluación</text>
+  <text x="940" y="340" text-anchor="middle" class="body">RAG: recupera fuentes de Chroma; Gemini genera</text>
+  <text x="940" y="366" text-anchor="middle" class="body">una respuesta con estructura de sesión</text>
+  <text x="940" y="402" text-anchor="middle" class="body">Consulta hasta 3 autoevaluaciones recientes globales</text>
+  <text x="940" y="428" text-anchor="middle" class="body">Limita tempo si coincide objetivo + dificultad 4/5 + BPM</text>
+  <text x="940" y="464" text-anchor="middle" class="body">Generar entrega una vista previa; no la persiste</text>
+  <text x="940" y="490" text-anchor="middle" class="body">Guardar escribe solo con confirmación explícita</text>
+  <line x1="740" y1="512" x2="1140" y2="512" stroke="#d8e0e8"/>
+  <text x="940" y="538" text-anchor="middle" class="small">Rutas bajo /api/v1</text>
+  <text x="940" y="560" text-anchor="middle" class="small">POST /sessions/generate · POST /sessions</text>
+  <text x="940" y="582" text-anchor="middle" class="small">GET /sessions?limit=20 · GET /progress</text>
+  <text x="940" y="604" text-anchor="middle" class="small">POST /sessions/{id}/feedback · GET /health</text>
+  <text x="940" y="632" text-anchor="middle" class="small">OpenAPI: /api/docs · sesión repetida desde el listado</text>
 
-  <!-- Application service -->
-  <rect x="730" y="445" width="350" height="190" rx="16" class="focus"/>
-  <text x="905" y="482" text-anchor="middle" class="heading">Orquestación · LangChain</text>
-  <text x="905" y="510" text-anchor="middle" class="body">Construye la consulta y llama al modelo</text>
-  <text x="905" y="534" text-anchor="middle" class="body">Combina RAG + hasta 3 autoevaluaciones</text>
-  <text x="905" y="558" text-anchor="middle" class="body">Devuelve plan + patrón + fuentes</text>
-  <text x="905" y="590" text-anchor="middle" class="small">Generar vista previa no escribe en SQLite</text>
-  <text x="905" y="613" text-anchor="middle" class="small">Guardar solo tras confirmación en pantalla</text>
+  <!-- Runtime data stores -->
+  <rect x="300" y="730" width="270" height="185" rx="14" class="data"/>
+  <text x="435" y="760" text-anchor="middle" class="heading">SQLite</text>
+  <text x="435" y="780" text-anchor="middle" class="body">Sesiones + feedback</text>
+  <text x="435" y="802" text-anchor="middle" class="small">Docker named volume:</text>
+  <text x="435" y="824" text-anchor="middle" class="small">sesiones → /app/data</text>
+  <text x="435" y="862" text-anchor="middle" class="small">Persistente en este Compose local</text>
 
-  <!-- Persistent volume -->
-  <rect x="340" y="690" width="740" height="145" rx="16" class="data"/>
-  <text x="710" y="720" text-anchor="middle" class="section">Volúmenes persistentes montados en Docker</text>
-  <rect x="365" y="738" width="330" height="78" rx="11" class="box"/>
-  <text x="530" y="766" text-anchor="middle" class="heading">SQLite</text>
-  <text x="530" y="792" text-anchor="middle" class="body">planes + feedback posterior a la práctica</text>
-  <rect x="725" y="738" width="330" height="78" rx="11" class="box"/>
-  <text x="890" y="766" text-anchor="middle" class="heading">Chroma + corpus</text>
-  <text x="890" y="792" text-anchor="middle" class="body">chunks educativos + metadatos de fuente</text>
+  <rect x="600" y="730" width="270" height="185" rx="14" class="data"/>
+  <text x="735" y="760" text-anchor="middle" class="heading">Chroma + corpus</text>
+  <text x="735" y="780" text-anchor="middle" class="body">Índice y fragmentos RAG</text>
+  <text x="735" y="802" text-anchor="middle" class="small">Bind mount del repositorio:</text>
+  <text x="735" y="824" text-anchor="middle" class="small">./vectorstore_rhythmmentor</text>
+  <text x="735" y="862" text-anchor="middle" class="small">Montaje local; no servicio gestionado</text>
 
-  <!-- Gemini external -->
-  <rect x="1180" y="470" width="225" height="175" rx="18" class="external"/>
-  <text x="1292" y="510" text-anchor="middle" class="heading">Google Gemini</text>
-  <text x="1292" y="539" text-anchor="middle" class="body">Genera la sesión</text>
-  <text x="1292" y="563" text-anchor="middle" class="body">Embeddings para RAG</text>
-  <text x="1292" y="597" text-anchor="middle" class="small">API key inyectada al ejecutar</text>
-  <text x="1292" y="620" text-anchor="middle" class="small">Nunca dentro del frontend/imagen</text>
+  <rect x="900" y="730" width="270" height="185" rx="14" class="warning"/>
+  <text x="1035" y="760" text-anchor="middle" class="heading">Eventos RAG · JSONL</text>
+  <text x="1035" y="780" text-anchor="middle" class="body">trace_id, tiempos, códigos,</text>
+  <text x="1035" y="798" text-anchor="middle" class="body">versión de prompt</text>
+  <text x="1035" y="830" text-anchor="middle" class="small">Filesystem local del contenedor;</text>
+  <text x="1035" y="852" text-anchor="middle" class="small">sin volumen ni centralización</text>
+  <text x="1035" y="874" text-anchor="middle" class="small">configurados</text>
 
-  <!-- External user and runtime configuration -->
-  <rect x="1180" y="700" width="225" height="135" rx="16" class="external"/>
-  <text x="1292" y="735" text-anchor="middle" class="section">Configuración runtime</text>
-  <text x="1292" y="762" text-anchor="middle" class="body">GEMINI_API_KEY por entorno</text>
-  <text x="1292" y="786" text-anchor="middle" class="body">logs de costo y latencia</text>
-  <text x="1292" y="814" text-anchor="middle" class="small">fuera de la imagen Docker</text>
+  <!-- External Gemini and runtime config -->
+  <rect x="1270" y="235" width="180" height="200" rx="16" class="external"/>
+  <text x="1360" y="270" text-anchor="middle" class="heading">Google Gemini</text>
+  <text x="1360" y="304" text-anchor="middle" class="body">Embeddings RAG</text>
+  <text x="1360" y="330" text-anchor="middle" class="body">+ generación</text>
+  <text x="1360" y="374" text-anchor="middle" class="small">Proveedor externo</text>
+  <text x="1360" y="398" text-anchor="middle" class="small">costos por uso</text>
 
-  <!-- Flows -->
-  <path d="M260 365H330" class="flow"/>
-  <text x="295" y="350" text-anchor="middle" class="label">HTTP</text>
-  <path d="M670 288H720" class="return"/>
-  <text x="695" y="274" text-anchor="middle" class="label">/api/v1 · JSON</text>
-  <path d="M905 400V435" class="flow"/>
-  <text x="924" y="424" class="label">caso de uso</text>
-  <path d="M1080 535H1170" class="return"/>
-  <text x="1124" y="518" text-anchor="middle" class="label">prompt ↔ respuesta</text>
-  <path d="M790 635C755 670 675 675 640 730" class="return"/>
-  <text x="710" y="674" text-anchor="middle" class="label">leer / guardar sesión y feedback</text>
-  <path d="M1015 635C1055 664 1015 690 970 730" class="return"/>
-  <text x="1075" y="683" class="label">buscar / citar</text>
-  <path d="M1180 770H1140V605H1088" class="light"/>
-  <text x="1160" y="754" text-anchor="end" class="small">configura el servicio</text>
+  <rect x="1270" y="495" width="180" height="170" rx="16" class="runtime"/>
+  <text x="1360" y="530" text-anchor="middle" class="section">Entorno runtime</text>
+  <text x="1360" y="566" text-anchor="middle" class="body">GEMINI_API_KEY</text>
+  <text x="1360" y="592" text-anchor="middle" class="small">CHAT_MODEL</text>
+  <text x="1360" y="614" text-anchor="middle" class="small">RAG_MAX_DISTANCE</text>
+  <text x="1360" y="642" text-anchor="middle" class="small">No va al navegador</text>
 
-  <!-- Data flow explanation -->
-  <text x="45" y="930" class="section">Recorrido de extremo a extremo</text>
-  <rect x="45" y="950" width="420" height="90" rx="14" class="box"/>
-  <text x="65" y="979" class="label">1 · GENERAR</text>
-  <text x="65" y="1005" class="body">RAG + progreso → Gemini → preview con fuentes y patrón.</text>
-  <text x="65" y="1026" class="small">No se persiste hasta que la persona lo confirma.</text>
-  <rect x="510" y="950" width="420" height="90" rx="14" class="box"/>
-  <text x="530" y="979" class="label">2 · PRACTICAR Y GUARDAR</text>
-  <text x="530" y="1005" class="body">La interfaz reproduce el patrón y envía la aprobación.</text>
-  <text x="530" y="1026" class="small">FastAPI guarda el plan confirmado en SQLite.</text>
-  <rect x="975" y="950" width="420" height="90" rx="14" class="box"/>
-  <text x="995" y="979" class="label">3 · REGISTRAR PROGRESO</text>
-  <text x="995" y="1005" class="body">La persona informa completitud y dificultad (1–5).</text>
-  <text x="995" y="1026" class="small">Los últimos 3 registros orientan la próxima sesión.</text>
+  <!-- Connections -->
+  <path d="M228 360H290" class="flow"/>
+  <text x="258" y="345" text-anchor="middle" class="label">HTTPS/HTTP</text>
+  <path d="M670 328H700" class="flow"/>
+  <text x="685" y="310" text-anchor="middle" class="label">/api</text>
+  <path d="M1170 340H1260" class="flow"/>
+  <text x="1240" y="322" text-anchor="middle" class="label">modelos</text>
+  <path d="M740 665V690H435V720" class="flow"/> <!-- API to Sqlite -->
+  <path d="M940 665V690H760V720" class="flow"/> <!-- API to Chroma -->
+  <path d="M1040 665V700H1040V720" class="flow"/> <!-- API to RAG -->
+  <path d="M1270 580H1195V580H1178" class="flow"/> <!-- runtime to API -->
+
+  <!-- Practical production limitation -->
+  <rect x="28" y="610" width="200" height="285" rx="14" class="warning"/>
+  <text x="128" y="644" text-anchor="middle" class="section">Límite actual</text>
+  <text x="128" y="680" text-anchor="middle" class="small">No hay autenticación</text>
+  <text x="128" y="702" text-anchor="middle" class="small">ni separación de datos</text>
+  <text x="128" y="724" text-anchor="middle" class="small">por persona. La base</text>
+  <text x="128" y="746" text-anchor="middle" class="small">es compartida por la</text>
+  <text x="128" y="768" text-anchor="middle" class="small">instancia local; no usar</text>
+  <text x="128" y="790" text-anchor="middle" class="small">datos personales en un</text>
+  <text x="128" y="812" text-anchor="middle" class="small">demo público.</text>
+  <text x="128" y="856" text-anchor="middle" class="small">No representa producción</text>
+  <text x="128" y="878" text-anchor="middle" class="small">multiusuario.</text>
+
+  <!-- End-to-end user flow -->
+  <text x="40" y="1025" class="section">Ciclo de práctica que implementa el frontend</text>
+  <rect x="40" y="1050" width="425" height="160" rx="14" class="box"/>
+  <text x="64" y="1082" class="label">1 · GENERAR Y REVISAR</text>
+  <text x="64" y="1112" class="body">RAG + progreso → Gemini → vista previa</text>
+  <text x="64" y="1138" class="body">con ejercicios, fuentes o abstención.</text>
+  <text x="64" y="1178" class="small">No se guarda durante la generación.</text>
+
+  <rect x="505" y="1050" width="425" height="160" rx="14" class="box"/>
+  <text x="529" y="1082" class="label">2 · CONFIRMAR Y PRACTICAR</text>
+  <text x="529" y="1112" class="body">La persona confirma; FastAPI guarda</text>
+  <text x="529" y="1138" class="body">en SQLite. El patrón suena localmente.</text>
+  <text x="529" y="1178" class="small">El tempo local no cambia la sesión guardada.</text>
+
+  <rect x="970" y="1050" width="425" height="160" rx="14" class="box"/>
+  <text x="994" y="1082" class="label">3 · REPETIR Y REGISTRAR RESULTADO</text>
+  <text x="994" y="1112" class="body">Historial → repetir sesión → feedback</text>
+  <text x="994" y="1138" class="body">→ las últimas 3 autoevaluaciones orientan</text>
+  <text x="994" y="1164" class="body">la siguiente propuesta.</text>
+  <text x="994" y="1190" class="small">La adaptación requiere mismo objetivo, dificultad 4/5 y BPM.</text>
 </svg>

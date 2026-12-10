@@ -3,7 +3,7 @@
 **Horizonte:** construcción del 30 de noviembre al 14 de diciembre de 2026, en cinco periodos de tres días; del 15 al 17 queda contingencia y ensayo. Gate 3, demo y defensa se reservan para el 18 de diciembre.
 **Meta:** entregar un flujo de extremo a extremo que genere una práctica con RAG, la muestre visualmente, permita registrar progreso y se ejecute mediante FastAPI dentro de Docker.
 
-**Diagrama de arquitectura objetivo:** [docs/diagrama_arquitectura_mvp_v2.svg](diagrama_arquitectura_mvp_v2.svg).
+**Diagrama de arquitectura actual del demo local:** [diagrama_arquitectura_mvp_v2.svg](diagrama_arquitectura_mvp_v2.svg). Los flujos de interacción del frontend están en [flujo-frontend.md](flujo-frontend.md); la propuesta visual inicial se conserva como registro histórico en [diagrama_ficha_funcional.svg](diagrama_ficha_funcional.svg).
 
 ## Decisión tecnológica
 
