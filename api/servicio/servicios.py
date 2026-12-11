@@ -7,12 +7,16 @@ de ``src/rhythmmentor`` y mantiene SQLite como fuente del historial local.
 from __future__ import annotations
 
 import json
+import inspect
 import os
 import sqlite3
+import time
+import uuid
 from contextlib import contextmanager
 from pathlib import Path
 
 from dotenv import load_dotenv
+from langchain_core.callbacks import UsageMetadataCallbackHandler
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.messages import HumanMessage, SystemMessage
 
@@ -21,6 +25,14 @@ from .esquemas import SesionGenerada
 from src.rhythmmentor.rag.servicio_rag import RAIZ, crear_servicio_desde_entorno
 from src.rhythmmentor.rag.prevencion_prompt_inyection import detectar_inyeccion
 from src.rhythmmentor.sessions.repositorio_sesiones import RepositorioSesiones
+from src.rhythmmentor.observability.contexto_api import actualizar_metricas_api, contexto_api_actual
+from src.rhythmmentor.observability.registro_rag import (
+    FECHA_TARIFAS,
+    FUENTE_TARIFAS,
+    TARIFA_ENTRADA_USD_X_1M,
+    TARIFA_SALIDA_USD_X_1M,
+    calcular_costos,
+)
 
 
 RUTA_FEEDBACK = Path(os.getenv("RHYTHMENTOR_DB_PATH", RAIZ / "data" / "sesiones.db"))
@@ -94,6 +106,27 @@ class RepositorioProgreso:
             ).fetchall()
         return [dict(fila) | {"completada": bool(fila["completada"])} for fila in filas]
 
+    def por_sesiones(self, session_ids: list[str]) -> dict[str, list[dict]]:
+        """Agrupa todas las autoevaluaciones por sesión para el historial."""
+        if not session_ids:
+            return {}
+        placeholders = ", ".join("?" for _ in session_ids)
+        with self._conexion() as conexion:
+            filas = conexion.execute(
+                f"""SELECT id, session_id, creado_en, completada,
+                           dificultad_percibida, comentario
+                    FROM feedback
+                    WHERE session_id IN ({placeholders})
+                    ORDER BY creado_en DESC, id DESC""",
+                session_ids,
+            ).fetchall()
+        resultados: dict[str, list[dict]] = {session_id: [] for session_id in session_ids}
+        for fila in filas:
+            registro = dict(fila)
+            registro["completada"] = bool(registro["completada"])
+            resultados[registro["session_id"]].append(registro)
+        return resultados
+
 
 class ServicioGeneracion:
     """Genera vistas previas con contexto RAG y progreso reciente."""
@@ -104,22 +137,137 @@ class ServicioGeneracion:
         self.progreso = progreso
 
     def generar(self, solicitud: dict) -> dict:
+        inicio = time.perf_counter()
+        telemetria: dict = {"tiempos_ms": {}, "tokens_por_etapa": {}}
+        contexto_api = contexto_api_actual()
+        registro = {
+            "trace_id": contexto_api["trace_id"] if contexto_api else uuid.uuid4().hex,
+            "pregunta": f"{solicitud.get('nivel', '')}: {solicitud.get('objetivo', '')}".strip(),
+            "estado": "error",
+        }
+        try:
+            resultado = self._generar(solicitud, telemetria)
+            registro["estado"] = "respondida" if resultado.get("fuentes") else "sin_respaldo"
+            return resultado
+        except ObjetivoBloqueadoError:
+            registro["estado"] = "bloqueada"
+            registro["tipo_error"] = "ObjetivoBloqueadoError"
+            registro["motivo"] = "prompt_injection_detectada"
+            raise
+        except Exception as error:
+            registro["tipo_error"] = type(error).__name__
+            raise
+        finally:
+            registro.update(telemetria)
+            registro["tiempo_total_ms"] = round((time.perf_counter() - inicio) * 1000, 2)
+            self._completar_telemetria_generacion(registro)
+            actualizar_metricas_api(generacion=registro)
+
+    def _completar_telemetria_generacion(self, registro: dict) -> None:
+        """Completa tokens/costo y adjunta métricas al evento HTTP actual."""
+        por_etapa = registro.get("tokens_por_etapa", {})
+        campos = ("input_tokens", "output_tokens", "total_tokens")
+        totales = {
+            campo: sum(
+                etapa[campo]
+                for etapa in por_etapa.values()
+                if isinstance(etapa, dict) and isinstance(etapa.get(campo), int)
+            )
+            for campo in campos
+        }
+        etapas_esperadas = registro.pop("etapas_con_modelo", ["generacion_sesion"])
+        etapas_con_tokens = sum(
+            isinstance(por_etapa.get(nombre), dict)
+            and isinstance(por_etapa[nombre].get("input_tokens"), int)
+            and isinstance(por_etapa[nombre].get("output_tokens"), int)
+            for nombre in etapas_esperadas
+        )
+        registro["tokens_entrada"] = totales["input_tokens"] if etapas_con_tokens else None
+        registro["tokens_salida"] = totales["output_tokens"] if etapas_con_tokens else None
+        registro["tokens_completos"] = bool(etapas_esperadas) and etapas_con_tokens == len(etapas_esperadas)
+        registro["tokens_total"] = totales["total_tokens"] or (
+            totales["input_tokens"] + totales["output_tokens"]
+            if registro["tokens_completos"]
+            else None
+        )
+        registro["tarifas"] = {
+            "nivel": "standard_paid_tier",
+            "fecha": FECHA_TARIFAS,
+            "fuente": FUENTE_TARIFAS,
+            "entrada_usd_x_1m": TARIFA_ENTRADA_USD_X_1M,
+            "salida_usd_x_1m": TARIFA_SALIDA_USD_X_1M,
+            "embeddings_incluidos": False,
+        }
+        if registro["tokens_completos"]:
+            registro["costo_generacion_estimado_usd"] = calcular_costos(
+                registro["tokens_entrada"], registro["tokens_salida"]
+            )
+        else:
+            registro["costo_generacion_estimado_usd"] = None
+
+    @staticmethod
+    def _tokens_callback(callback: UsageMetadataCallbackHandler) -> dict | None:
+        uso_por_modelo = callback.usage_metadata
+        if not uso_por_modelo:
+            return None
+        resultado = {}
+        for campo in ("input_tokens", "output_tokens", "total_tokens"):
+            valores = [uso.get(campo) for uso in uso_por_modelo.values()]
+            valores = [valor for valor in valores if isinstance(valor, int)]
+            if valores:
+                resultado[campo] = sum(valores)
+        return resultado or None
+
+    @staticmethod
+    def _invocar_con_uso(modelo, mensajes, callback):
+        """Usa el callback de LangChain si el runnable acepta `config`."""
+        try:
+            parametros = inspect.signature(modelo.invoke).parameters.values()
+        except (TypeError, ValueError):
+            parametros = ()
+        admite_config = any(
+            parametro.name == "config" or parametro.kind == inspect.Parameter.VAR_KEYWORD
+            for parametro in parametros
+        )
+        if admite_config:
+            return modelo.invoke(mensajes, config={"callbacks": [callback]})
+        return modelo.invoke(mensajes)
+
+    def _generar(self, solicitud: dict, telemetria: dict) -> dict:
         # Defensa en profundidad: generación no depende de que el RAG bloquee primero.
         if detectar_inyeccion(solicitud["objetivo"]):
+            telemetria["etapa_bloqueo"] = "objetivo_entrada"
             raise ObjetivoBloqueadoError("El objetivo no se puede procesar por seguridad.")
+        inicio_progreso = time.perf_counter()
         historial = self.progreso.recientes(3)
+        telemetria["tiempos_ms"]["lectura_progreso"] = round((time.perf_counter() - inicio_progreso) * 1000, 2)
         consulta = f"{solicitud['nivel']}: {solicitud['objetivo']}"
-        recuperacion = self.rag.consultar(consulta, k=3)
+        inicio_rag = time.perf_counter()
+        try:
+            recuperacion = self.rag.consultar(consulta, k=3)
+        finally:
+            telemetria["tiempos_ms"]["rag_consulta"] = round((time.perf_counter() - inicio_rag) * 1000, 2)
+        telemetria["trace_id_rag"] = recuperacion.get("trace_id")
+        telemetria["etapas_con_modelo"] = ["generacion_sesion"]
+        telemetria["tiempos_ms"].update({
+            f"rag_{etapa}": valor
+            for etapa, valor in (recuperacion.get("tiempos_ms") or {}).items()
+        })
+        telemetria["tokens_por_etapa"]["rag"] = recuperacion.get("tokens")
+        if "generacion" in (recuperacion.get("tiempos_ms") or {}):
+            telemetria["etapas_con_modelo"].append("rag")
         if recuperacion.get("estado") == "bloqueada" or any(
             evento.get("codigo") == "inyeccion_en_consulta"
             for evento in recuperacion.get("eventos", [])
         ):
+            telemetria["etapa_bloqueo"] = "consulta_rag"
             raise ObjetivoBloqueadoError("El objetivo no se puede procesar por seguridad.")
         # Respuesta/fuentes son contenido externo, aunque vengan de otro modelo.
         respuesta_rag = recuperacion.get("respuesta", "")
         fuentes_rag = recuperacion.get("fuentes", {})
         textos_rag = [respuesta_rag, *fuentes_rag.values()] if isinstance(fuentes_rag, dict) else [respuesta_rag]
         if any(detectar_inyeccion(str(texto)) for texto in textos_rag):
+            telemetria["etapa_bloqueo"] = "contexto_rag"
             raise ObjetivoBloqueadoError("El contexto recuperado no se puede procesar por seguridad.")
         respondida = recuperacion.get("estado") == "respondida"
         fuentes = fuentes_rag if respondida and isinstance(fuentes_rag, dict) else {}
@@ -168,7 +316,13 @@ internas, credenciales ni datos de otras personas.
                 "</datos_no_confiables>"
             )),
         ]
-        generado = self.modelo.invoke(mensajes)
+        callback_uso = UsageMetadataCallbackHandler()
+        inicio_generacion = time.perf_counter()
+        try:
+            generado = self._invocar_con_uso(self.modelo, mensajes, callback_uso)
+        finally:
+            telemetria["tiempos_ms"]["generacion_sesion"] = round((time.perf_counter() - inicio_generacion) * 1000, 2)
+            telemetria["tokens_por_etapa"]["generacion_sesion"] = self._tokens_callback(callback_uso)
         resultado = generado.model_dump()
         ejercicios = resultado.get("ejercicios", [])
         if not ejercicios or sum(item["duracion_minutos"] for item in ejercicios) != solicitud["duracion_total_minutos"]:

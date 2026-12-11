@@ -128,6 +128,35 @@ export default function HistoryPage() {
                         </span>
                       )}
                     </div>
+                    <section
+                      className="history-page__resultados"
+                      aria-label={`Resultados de práctica: ${sesion.objetivo}`}
+                    >
+                      <h3 className="history-page__resultados-titulo">Resultados de práctica</h3>
+                      {(sesion.resultados ?? []).length === 0 ? (
+                        <p className="history-page__sin-resultados">Todavía no hay resultados registrados.</p>
+                      ) : (
+                        <ul className="history-page__resultados-lista">
+                          {(sesion.resultados ?? []).map((resultado) => (
+                            <li key={resultado.id} className="history-page__resultado">
+                              <p className="history-page__resultado-fecha">
+                                Práctica registrada el {formatearFecha(resultado.creado_en)}
+                              </p>
+                              <p className="history-page__resultado-resumen">
+                                {resultado.completada ? 'Completada' : 'No completada'}
+                                {' · Dificultad '}
+                                {resultado.dificultad_percibida}/5
+                              </p>
+                              {resultado.comentario && (
+                                <p className="history-page__resultado-comentario">
+                                  {resultado.comentario}
+                                </p>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </section>
                   </div>
                   <button
                     type="button"

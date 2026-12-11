@@ -100,6 +100,52 @@
   opacity: 0.7;
 }
 
+.history-page__resultados {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-3);
+}
+
+.history-page__resultados-titulo {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.history-page__sin-resultados,
+.history-page__resultado-fecha,
+.history-page__resultado-resumen,
+.history-page__resultado-comentario {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
+.history-page__sin-resultados,
+.history-page__resultado-fecha,
+.history-page__resultado-comentario {
+  color: var(--color-text-muted);
+}
+
+.history-page__resultados-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history-page__resultado {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.history-page__resultado-resumen {
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
 .history-page__ejercicios {
   border-top: 1px solid var(--color-border);
   padding-top: var(--space-4);

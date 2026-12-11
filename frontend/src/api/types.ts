@@ -66,6 +66,16 @@ export interface SesionGuardada {
   duracion_total_minutos: number;
   tempo_inicial_bpm: number | null;
   ejercicios: Ejercicio[];
+  resultados: ResultadoSesion[];
+}
+
+export interface ResultadoSesion {
+  id: string;
+  session_id: string;
+  creado_en: string;
+  completada: boolean;
+  dificultad_percibida: number;
+  comentario: string | null;
 }
 
 export interface ListaSesionesResponse {

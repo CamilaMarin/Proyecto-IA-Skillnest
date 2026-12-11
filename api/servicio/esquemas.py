@@ -126,6 +126,15 @@ class HealthResponse(ModeloAPI):
     model_config = ConfigDict(extra="forbid", json_schema_extra={"examples": [{"estado": "disponible"}]})
 
 
+class ResultadoSesion(ModeloAPI):
+    id: str
+    session_id: str
+    creado_en: datetime
+    completada: bool
+    dificultad_percibida: int = Field(ge=1, le=5)
+    comentario: str | None = None
+
+
 class SesionGuardada(ModeloAPI):
     id: str
     creado_en: datetime
@@ -135,6 +144,7 @@ class SesionGuardada(ModeloAPI):
     duracion_total_minutos: int
     tempo_inicial_bpm: int | None
     ejercicios: list[Ejercicio]
+    resultados: list[ResultadoSesion] = Field(default_factory=list)
 
     model_config = ConfigDict(extra="forbid", json_schema_extra={"examples": [{
         "id": "c1a4a9b0-7d6f-4ef1-9f40-2cc6a70f2e12",

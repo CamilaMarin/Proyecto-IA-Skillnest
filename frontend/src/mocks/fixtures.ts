@@ -96,6 +96,14 @@ export const SESION_GUARDADA: SesionGuardada = {
   duracion_total_minutos: 20,
   tempo_inicial_bpm: 70,
   ejercicios: SESION_CON_FUENTES.ejercicios,
+  resultados: [{
+    id: 'baf3d247-f218-4530-905f-3d0c54a8fca5',
+    session_id: 'c1a4a9b0-7d6f-4ef1-9f40-2cc6a70f2e12',
+    creado_en: '2026-12-02T12:10:00+00:00',
+    completada: true,
+    dificultad_percibida: 3,
+    comentario: 'Pude mantener el pulso pero la coordinación todavía cuesta.',
+  }],
 }
 
 export const REGISTRO_PROGRESO: RegistroProgreso = {
