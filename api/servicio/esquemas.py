@@ -61,6 +61,8 @@ class SesionGenerada(SolicitudGenerar):
     # tempo_solicitado_bpm es el BPM pedido en la solicitud y
     # autoevaluacion_limite describe la autoevaluación que activó la regla.
     limite_tempo_aplicado: bool = Field(default=False)
+    # True solo si la regla bajó el BPM inicial, de un ejercicio o de un patrón.
+    tempo_reducido_por_limite: bool = Field(default=False)
     tempo_limite_bpm: int | None = Field(default=None, gt=0, le=300)
     tempo_solicitado_bpm: int | None = Field(default=None, gt=0, le=300)
     autoevaluacion_limite: AutoevaluacionLimite | None = None
@@ -103,6 +105,7 @@ class SesionGenerada(SolicitudGenerar):
             "fuentes": {"1": "Catálogo propio de RhythmMentor: Escucha y autorrevisión de un fragmento"},
             "progreso_considerado": 2,
             "limite_tempo_aplicado": False,
+            "tempo_reducido_por_limite": False,
             "tempo_limite_bpm": None,
             "tempo_solicitado_bpm": 60,
             "autoevaluacion_limite": None,

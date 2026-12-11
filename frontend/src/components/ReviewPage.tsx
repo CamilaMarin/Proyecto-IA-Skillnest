@@ -77,8 +77,10 @@ export default function ReviewPage({
       {limiteAplicado && tempoLimite != null && (
         <TempoAdaptadoBanner
           tempoSolicitado={tempoSolicitado}
+          tempoSesion={sesion.tempo_inicial_bpm}
           tempoLimite={tempoLimite}
           dificultad={dificultadLimite}
+          tempoReducidoPorLimite={sesion.tempo_reducido_por_limite === true}
         />
       )}
 

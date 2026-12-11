@@ -337,27 +337,34 @@ internas, credenciales ni datos de otras personas.
             previas_mismo_objetivo[0]["tempo_inicial_bpm"]
             if previas_mismo_objetivo else None
         )
+        tempo_reducido_por_limite = False
         if previas_mismo_objetivo:
             tempo_maximo = tempo_limite
-            propuesto = resultado.get("tempo_inicial_bpm") or tempo_maximo
-            resultado["tempo_inicial_bpm"] = min(propuesto, tempo_maximo)
             for ejercicio in ejercicios:
                 tempo = ejercicio.get("tempo_bpm")
                 if tempo is not None:
+                    tempo_reducido_por_limite |= tempo > tempo_maximo
                     ejercicio["tempo_bpm"] = min(tempo, tempo_maximo)
                 patron = ejercicio.get("patron")
                 if patron:
+                    tempo_reducido_por_limite |= patron["bpm"] > tempo_maximo
                     patron["bpm"] = min(patron["bpm"], tempo_maximo)
         resultado.update(solicitud)
         if previas_mismo_objetivo:
+            tempo_solicitado = solicitud.get("tempo_inicial_bpm")
+            tempo_base = tempo_solicitado if tempo_solicitado is not None else tempo_maximo
+            tempo_reducido_por_limite |= (
+                tempo_solicitado is not None and tempo_solicitado > tempo_maximo
+            )
             resultado["tempo_inicial_bpm"] = min(
-                solicitud.get("tempo_inicial_bpm") or tempo_maximo,
+                tempo_base,
                 tempo_maximo,
             )
         # La adaptación por progreso se informa de forma explícita para que la
         # revisión no tenga que deducirla comparando BPM.
         autoevaluacion_activadora = previas_mismo_objetivo[0] if previas_mismo_objetivo else None
         resultado["limite_tempo_aplicado"] = bool(previas_mismo_objetivo)
+        resultado["tempo_reducido_por_limite"] = tempo_reducido_por_limite
         resultado["tempo_limite_bpm"] = tempo_limite
         resultado["tempo_solicitado_bpm"] = solicitud.get("tempo_inicial_bpm")
         resultado["autoevaluacion_limite"] = (

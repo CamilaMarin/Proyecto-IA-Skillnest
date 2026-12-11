@@ -39,6 +39,7 @@ export interface SesionGenerada {
   // Adaptación por progreso: el backend la informa explícitamente; el
   // frontend no debe deducirla comparando BPM.
   limite_tempo_aplicado: boolean;
+  tempo_reducido_por_limite: boolean;
   tempo_limite_bpm: number | null; // BPM máximo usado para limitar
   tempo_solicitado_bpm: number | null; // BPM pedido en la solicitud
   autoevaluacion_limite: {

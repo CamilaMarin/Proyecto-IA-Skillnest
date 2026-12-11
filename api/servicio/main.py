@@ -118,6 +118,7 @@ EJEMPLO_SOLICITUD_GUARDAR = {
     "fuentes": {},
     "progreso_considerado": 0,
     "limite_tempo_aplicado": False,
+    "tempo_reducido_por_limite": False,
     "tempo_limite_bpm": None,
     "tempo_solicitado_bpm": 60,
     "autoevaluacion_limite": None,
