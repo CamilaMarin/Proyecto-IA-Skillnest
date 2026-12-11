@@ -9,6 +9,8 @@ Esta carpeta reúne el diseño y la planificación del siguiente hito:
 - [Flujos de uso del frontend: generación, guardado, historial y feedback](flujo-frontend.md)
 - [Diagrama de ficha funcional: propuesta inicial histórica](diagrama_ficha_funcional.svg)
 - [Calendario vigente: cinco bloques de tres días y carta Gantt](calendario-estimacion-incluye-fines-de-semana.md)
+- [Guion del video de demo](guion_video_gate3.md)
+- [Observabilidad: JSONL, volumen local y acceso](../../operations/observabilidad_gate3.md)
 
 El checklist de los bloques core está en la carpeta de [Gate 2](../gate2/plan_trabajo_core_rhythmmentor.md), donde se documentó la implementación e integración de esas piezas.
 
