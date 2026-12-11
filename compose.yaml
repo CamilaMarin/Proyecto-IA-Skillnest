@@ -10,8 +10,11 @@ services:
       RHYTHMENTOR_CHAT_MODEL: ${RHYTHMENTOR_CHAT_MODEL:-gemini-3.5-flash-lite}
       RHYTHMENTOR_RAG_MAX_DISTANCE: ${RHYTHMENTOR_RAG_MAX_DISTANCE:-0.55}
       RHYTHMENTOR_DB_PATH: /app/data/sesiones.db
+      RHYTHMENTOR_API_LOG_PATH: /app/logs/solicitudes_api.jsonl
+      RHYTHMENTOR_RAG_LOG_PATH: /app/logs/rag_runtime.jsonl
     volumes:
       - sesiones:/app/data
+      - logs:/app/logs
       # Demo de una sola instancia: el índice Chroma se monta desde el
       # repositorio para que la generación RAG tenga respaldo sin copiar
       # 8 MB de índice dentro de la imagen.
@@ -50,3 +53,4 @@ services:
 
 volumes:
   sesiones:
+  logs:

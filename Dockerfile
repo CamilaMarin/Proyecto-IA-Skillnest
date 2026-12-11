@@ -21,7 +21,7 @@ COPY src/ ./src/
 COPY corpus/ ./corpus/
 COPY docs/prompts/ ./docs/prompts/
 
-RUN mkdir -p /app/data /app/vectorstore_rhythmmentor \
+RUN mkdir -p /app/data /app/logs /app/vectorstore_rhythmmentor \
     && chown -R app:app /app
 
 USER app

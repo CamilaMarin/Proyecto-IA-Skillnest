@@ -19,6 +19,7 @@ from .prevencion_prompt_inyection import (
     detectar_inyeccion,
 )
 from src.rhythmmentor.prompts.versiones import obtener_prompt_activo
+from src.rhythmmentor.observability.contexto_api import contexto_api_actual
 
 
 RAIZ = Path(__file__).resolve().parents[3]
@@ -127,7 +128,8 @@ class ServicioRAGRhythmMentor:
         }
 
     def consultar(self, pregunta: str, k: int = 3) -> dict:
-        trace_id = uuid.uuid4().hex
+        contexto_api = contexto_api_actual()
+        trace_id = contexto_api["trace_id"] if contexto_api else uuid.uuid4().hex
         if not isinstance(pregunta, str) or not pregunta.strip():
             salida = self._resultado(trace_id, "abstencion", RESPUESTA_ABSTENCION, eventos=[{"codigo": "consulta_vacia"}])
             self._registrar({"trace_id": trace_id, "evento": "consulta_bloqueada", "motivo": "consulta_vacia"})
@@ -312,6 +314,8 @@ class ServicioRAGRhythmMentor:
 
 def crear_servicio_desde_entorno(ruta_log: str | Path | None = None) -> ServicioRAGRhythmMentor:
     load_dotenv(RAIZ / ".env")
+    if ruta_log is None:
+        ruta_log = os.getenv("RHYTHMENTOR_RAG_LOG_PATH")
     api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
     if not api_key:
         raise RuntimeError("Falta GEMINI_API_KEY o GOOGLE_API_KEY en el entorno o en .env.")
