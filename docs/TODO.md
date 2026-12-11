@@ -1,6 +1,6 @@
 # Pendientes técnicos y decisiones de producto
 
-Actualizado el 2026-12-09. Los requisitos implementados del Gate 3 están marcados y enlazados a evidencia; este archivo conserva mejoras y decisiones que siguen abiertas. La partitura tradicional, el chat y la integración MIDI no forman parte del MVP.
+Actualizado el 2026-12-11. Los requisitos implementados del Gate 3 están marcados y enlazados a evidencia; este archivo conserva mejoras y decisiones que siguen abiertas. La partitura tradicional, el chat y la integración MIDI no forman parte del MVP.
 
 ## Estado del MVP Gate 3
 
@@ -78,4 +78,13 @@ Actualizado el 2026-12-09. Los requisitos implementados del Gate 3 están marcad
 - [ ] Evaluar impresión/exportación de sesiones a PDF mediante estilos de impresión.
 - [ ] Explorar editor de patrones, plan semanal, PWA y otros instrumentos.
 - [ ] Explorar integración MIDI con Alesis Nitro Mesh: enumerar dispositivos/eventos, definir métricas, persistencia, desconexiones y pruebas simuladas.
-- [ ] Considerar autenticación, multiusuario, streaming, observabilidad LangSmith y despliegue público en una etapa posterior.
+- [ ] **Diseñar una etapa comunitaria multiusuario antes de implementarla.** Acordar autenticación, roles y aislamiento estricto del progreso por usuario; hoy los datos y las tres autoevaluaciones recientes son globales.
+- [ ] **Definir una taxonomía inicial de objetivos musicales.** Derivar las categorías del corpus y de objetivos reales; empezar con un conjunto pequeño (estimación inicial: 5–8), cada una con definición, ejemplos y límites, y permitir que la persona confirme la categoría sugerida para su objetivo libre.
+- [ ] Definir el fallback para objetivos sin categoría: conservarlos como «sin clasificar», no agruparlos en una categoría «Otros» para adaptar entre objetivos distintos y, en la primera etapa, comparar solo objetivos textualmente equivalentes. Revisar nuevas categorías de forma explícita cuando aparezcan objetivos recurrentes con una habilidad diferenciada.
+- [ ] Hacer que la adaptación futura consulte solo autoevaluaciones de la persona autenticada y de la misma categoría confirmada; definir un fallback seguro si no hay historial coincidente.
+- [ ] **Diseñar roles y permisos:** persona estudiante/usuaria (practica y registra feedback propio), mentor (crea y administra borradores propios) y administrador (gestiona categorías, revisa y publica o retira ejercicios).
+- [ ] **Diseñar el ciclo de aportes de mentores:** borrador → validación y revisión → aprobación/publicación → actualización o retiro. Registrar autoría, licencia, atribución, nivel, categoría y versión; incorporar al RAG solo material aprobado y tratar los aportes como contenido no confiable antes de revisarlos.
+- [ ] Evaluar PostgreSQL y el despliegue antes de habilitar acceso multiusuario; mantener SQLite para el demo local hasta que esa arquitectura esté definida.
+- [ ] Considerar streaming, observabilidad LangSmith y despliegue público en una etapa posterior.
+
+El alcance y los flujos propuestos para categorías, cuentas y aportes comunitarios están en [diseño futuro de categorías, usuarios y mentores](design/categorias-usuarios-mentores.md). Es una propuesta para decidir antes de implementar, no un compromiso del MVP.
