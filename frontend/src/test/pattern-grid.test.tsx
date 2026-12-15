@@ -41,7 +41,7 @@ describe('PatternGrid', () => {
 
   it('shows empty state when pistas is empty', () => {
     render(<PatternGrid patron={PATRON_VACIO} pasoCursor={null} />)
-    expect(screen.getByText(/sin pistas/i)).toBeInTheDocument()
+    expect(screen.getByText(/no incluye patrón gráfico/i)).toBeInTheDocument()
   })
 
   it('shows unknown instrument label for unrecognized instruments', () => {

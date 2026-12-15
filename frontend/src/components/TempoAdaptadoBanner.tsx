@@ -84,12 +84,11 @@ export default function TempoAdaptadoBanner({
           </>
         )}
       </p>
-      {tempoSolicitado != null && (
+      {/* El párrafo de detalle solo se muestra si el tempo solicitado es
+          distinto del límite y el contenido no fue explicado ya arriba. */}
+      {tempoSolicitado != null && !tempoInicialReducido && (
         <p className="tempo-banner__detalle">
-          Solicitaste {tempoSolicitado} BPM; el límite es {tempoLimite} BPM.
-          {tempoInicialReducido
-            ? ` La sesión se limitó a ${tempoLimite} BPM. El límite se aplica al tempo inicial, los ejercicios y los patrones.`
-            : ' Se conservó el tempo solicitado.'}
+          Solicitaste {tempoSolicitado} BPM; el límite es {tempoLimite} BPM. Se conservó el tempo solicitado.
         </p>
       )}
     </section>

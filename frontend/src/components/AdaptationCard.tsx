@@ -7,14 +7,14 @@ interface AdaptationCardProps {
 }
 
 /**
- * Tarjeta informativa que explica la regla de adaptación implementada en
- * ServicioGeneracion.generar. Describe el comportamiento real; no promete
- * mejoras automáticas ni métricas que la API no calcula.
+ * Tarjeta «Regla de adaptación» al pie de Progreso.
+ * Describe el comportamiento real de ServicioGeneracion.generar;
+ * no promete métricas que la API no calcula.
  */
 export default function AdaptationCard({ tieneRegistros }: AdaptationCardProps) {
   return (
     <Card className="adaptation-card">
-      <h2 className="adaptation-card__titulo">Cómo se adapta tu próxima sesión</h2>
+      <h2 className="adaptation-card__titulo">Regla de adaptación</h2>
       {tieneRegistros ? (
         <div className="adaptation-card__cuerpo">
           <p>

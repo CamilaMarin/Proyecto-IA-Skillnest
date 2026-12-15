@@ -44,28 +44,18 @@ describe('HistoryPage', () => {
     })
   })
 
-  it('expands the selected session with all exercises and actions', async () => {
-    const user = userEvent.setup()
+  it('auto-selects the most recent session and shows its detail panel', async () => {
     render(<MemoryRouter><HistoryPage /></MemoryRouter>)
     await waitFor(() => {
       expect(screen.getByText('coordinar bombo y caja en compás de 4/4')).toBeInTheDocument()
     })
 
-    const verBtn = screen.getByRole('button', { name: /ver sesión/i })
-    await user.click(verBtn)
-
-    // Detalle: todos los ejercicios de la sesión guardada (instrucciones del detalle)
+    // El panel de detalle muestra el objetivo como h2
     expect(
-      screen.getByText(/toca el hi-hat en cada semicorchea/i),
-    ).toBeInTheDocument()
-    expect(
-      screen.getByText(/practica el patrón completo sin metrónomo/i),
-    ).toBeInTheDocument()
-    expect(screen.getByText(/sin patrón/i)).toBeInTheDocument()
-    // Detalle no incluye respuesta RAG ni fuentes
-    expect(screen.queryByText(/notas del mentor/i)).not.toBeInTheDocument()
+      screen.getAllByText('coordinar bombo y caja en compás de 4/4').length
+    ).toBeGreaterThanOrEqual(1)
 
-    // Acciones del detalle
+    // Acciones correctas con el ID de la sesión
     expect(screen.getByRole('link', { name: /practicar de nuevo/i })).toHaveAttribute(
       'href',
       `/sesiones/${SESION_GUARDADA.id}/practicar`,
@@ -76,21 +66,57 @@ describe('HistoryPage', () => {
     )
   })
 
-  it('collapses the detail when Ver sesión is pressed again', async () => {
+  it('shows all exercises in the detail panel', async () => {
+    render(<MemoryRouter><HistoryPage /></MemoryRouter>)
+    await waitFor(() => {
+      expect(screen.getByText('coordinar bombo y caja en compás de 4/4')).toBeInTheDocument()
+    })
+
+    // Instrucciones del detalle
+    expect(screen.getByText(/toca el hi-hat en cada semicorchea/i)).toBeInTheDocument()
+    expect(screen.getByText(/practica el patrón completo sin metrónomo/i)).toBeInTheDocument()
+    expect(screen.getByText('Repaso libre')).toBeInTheDocument()
+
+    // Sin RAG en el historial — solo la nota aclaratoria, no el panel completo
+    expect(screen.queryByRole('heading', { name: /notas del mentor/i })).not.toBeInTheDocument()
+  })
+
+  it('switches detail panel when a different session row is clicked', async () => {
+    // Dos sesiones: la más reciente se selecciona por defecto; al hacer clic en la otra cambia el detalle
+    const sesion2 = {
+      ...SESION_GUARDADA,
+      id: 'otra-sesion-id',
+      objetivo: 'objetivo diferente',
+      creado_en: '2026-11-01T10:00:00+00:00',
+      ejercicios: [
+        {
+          nombre: 'Ejercicio único',
+          instrucciones: 'Instrucción de prueba',
+          duracion_minutos: 3,
+          tempo_bpm: 80,
+          patron: null,
+        },
+      ],
+      resultados: [],
+    }
+    server.use(
+      http.get('/api/v1/sessions', () =>
+        HttpResponse.json({ sesiones: [SESION_GUARDADA, sesion2] })
+      )
+    )
+
     const user = userEvent.setup()
     render(<MemoryRouter><HistoryPage /></MemoryRouter>)
     await waitFor(() => {
       expect(screen.getByText('coordinar bombo y caja en compás de 4/4')).toBeInTheDocument()
     })
 
-    await user.click(screen.getByRole('button', { name: /ver sesión/i }))
-    expect(
-      screen.getByText(/toca el hi-hat en cada semicorchea/i),
-    ).toBeInTheDocument()
+    // Hacer clic en la segunda fila
+    const fila2 = screen.getByRole('button', { name: /sesión: objetivo diferente/i })
+    await user.click(fila2)
 
-    await user.click(screen.getByRole('button', { name: /ocultar sesión/i }))
-    expect(
-      screen.queryByText(/toca el hi-hat en cada semicorchea/i),
-    ).not.toBeInTheDocument()
+    // El panel muestra el objetivo de la segunda sesión
+    expect(screen.getByRole('heading', { name: 'objetivo diferente' })).toBeInTheDocument()
+    expect(screen.getByText('Instrucción de prueba')).toBeInTheDocument()
   })
 })

@@ -43,6 +43,30 @@ describe('PracticeForm', () => {
     })
   })
 
+  it('envía tempo_inicial_bpm null cuando el campo de tempo se borra', async () => {
+    const user = userEvent.setup()
+    const onSubmit = vi.fn()
+    render(<PracticeForm onSubmit={onSubmit} generando={false} error={null} />)
+
+    // Escribir un objetivo válido
+    await user.clear(screen.getByLabelText(/qué quieres practicar/i))
+    await user.type(screen.getByLabelText(/qué quieres practicar/i), 'Mantener el pulso')
+
+    // Borrar el campo de tempo
+    const tempoInput = screen.getByLabelText(/tempo inicial/i)
+    await user.clear(tempoInput)
+    // Verificar que el campo muestra vacío
+    expect(tempoInput).toHaveValue(null)
+
+    await user.click(screen.getByRole('button', { name: /generar sesión/i }))
+    await waitFor(() => {
+      expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({
+        objetivo: 'Mantener el pulso',
+        tempo_inicial_bpm: null,
+      }))
+    })
+  })
+
   it('disables form and shows spinner while generating', () => {
     render(<PracticeForm onSubmit={vi.fn()} generando={true} error={null} />)
     expect(screen.getByRole('status', { name: /preparando/i })).toBeInTheDocument()

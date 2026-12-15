@@ -10,13 +10,13 @@ import ErrorBanner from '../components/ErrorBanner'
 import AdaptationCard from '../components/AdaptationCard'
 import './ProgressPage.css'
 
-function formatearFecha(isoString: string): string {
+/** Fecha y hora compacta: «8 dic. · 12:00» */
+function formatearFechaCorta(isoString: string): string {
   try {
-    return new Date(isoString).toLocaleDateString('es-CL', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    })
+    const d = new Date(isoString)
+    const fecha = d.toLocaleDateString('es-CL', { day: 'numeric', month: 'short' })
+    const hora = d.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' })
+    return `${fecha} · ${hora}`
   } catch {
     return isoString
   }
@@ -55,8 +55,8 @@ export default function ProgressPage() {
   return (
     <div className="progress-page">
       <PageHeader
-        titulo="Tu progreso"
-        subtitulo="Se basa en tus autoevaluaciones recientes."
+        titulo="Progreso reciente"
+        subtitulo="Estas autoevaluaciones (máximo 3) ajustan tu próxima sesión."
       />
 
       {cargando && <Spinner label="Cargando progreso…" />}
@@ -67,92 +67,73 @@ export default function ProgressPage() {
 
       {!cargando && !error && registros.length === 0 && (
         <div className="progress-page__vacio">
-          <AdaptationCard tieneRegistros={false} />
           <p>Todavía no tienes registros de progreso.</p>
           <p>
             Después de guardar una sesión en <Link to="/practica">Mi práctica</Link>,
             registra tu resultado para que aparezca aquí.
           </p>
+          <AdaptationCard tieneRegistros={false} />
         </div>
       )}
 
       {!cargando && !error && registros.length > 0 && (
         <>
-          <AdaptationCard tieneRegistros={true} />
-          <ol className="progress-page__lista" aria-label="Registros de progreso">
-          {registros.map((reg) => (
-            <li key={reg.id} className="progress-page__item">
-              <Card className="progress-page__card">
-                <div className="progress-page__fecha">
-                  {formatearFecha(reg.creado_en)}
-                </div>
-
-                <h2 className="progress-page__objetivo">{reg.objetivo}</h2>
-
-                <div className="progress-page__meta">
-                  <span className="progress-page__meta-item">
-                    <span className="progress-page__meta-label">Nivel</span>
-                    {reg.nivel}
-                  </span>
-                  <span className="progress-page__meta-item">
-                    <span className="progress-page__meta-label">Duración</span>
-                    {reg.duracion_total_minutos} min
-                  </span>
-                  {reg.tempo_inicial_bpm != null && (
-                    <span className="progress-page__meta-item">
-                      <span className="progress-page__meta-label">Tempo</span>
-                      {reg.tempo_inicial_bpm} BPM
-                    </span>
-                  )}
-                </div>
-
-                <div className="progress-page__resultado">
-                  <div className="progress-page__completada">
-                    <span className="progress-page__completada-label">Completada</span>
-                    <span
-                      className={
-                        'progress-page__completada-valor' +
-                        (reg.completada
-                          ? ' progress-page__completada-valor--si'
-                          : ' progress-page__completada-valor--no')
-                      }
-                    >
-                      {reg.completada ? 'Sí' : 'No'}
-                    </span>
+          <ol className="progress-page__grid" aria-label="Registros de progreso">
+            {registros.map((reg) => (
+              <li key={reg.id} className="progress-page__item">
+                <Card className="progress-page__card">
+                  <div className="progress-page__fecha">
+                    {formatearFechaCorta(reg.creado_en)}
                   </div>
 
-                  <div className="progress-page__dificultad">
-                    <span className="progress-page__dificultad-label">Dificultad</span>
-                    <div
-                      className="progress-page__dificultad-escala"
-                      aria-label={`Dificultad ${reg.dificultad_percibida} de 5: ${ETIQUETAS_DIFICULTAD[reg.dificultad_percibida] ?? ''}`}
-                    >
+                  <h2 className="progress-page__objetivo">{reg.objetivo}</h2>
+
+                  {/* Completada + BPM en una línea */}
+                  <p className="progress-page__resumen">
+                    {'Completada: '}
+                    <strong>{reg.completada ? 'sí' : 'no'}</strong>
+                    {reg.tempo_inicial_bpm != null && (
+                      <> · {reg.tempo_inicial_bpm} BPM</>
+                    )}
+                  </p>
+
+                  {/* Escala de dificultad — segmentos ámbar como en la referencia */}
+                  <div
+                    className="progress-page__dificultad"
+                    aria-label={`Dificultad ${reg.dificultad_percibida} de 5: ${ETIQUETAS_DIFICULTAD[reg.dificultad_percibida] ?? ''}`}
+                  >
+                    <div className="progress-page__barras" aria-hidden="true">
                       {[1, 2, 3, 4, 5].map((n) => (
                         <span
                           key={n}
                           className={
-                            'progress-page__punto' +
-                            (n <= reg.dificultad_percibida ? ' progress-page__punto--activo' : '')
+                            'progress-page__barra' +
+                            (n <= reg.dificultad_percibida
+                              ? ' progress-page__barra--activa'
+                              : '')
                           }
-                          aria-hidden="true"
                         />
                       ))}
-                      <span className="progress-page__dificultad-texto">
-                        {reg.dificultad_percibida}/5 — {ETIQUETAS_DIFICULTAD[reg.dificultad_percibida] ?? ''}
-                      </span>
                     </div>
+                    <span className="progress-page__dificultad-texto">
+                      Dificultad {reg.dificultad_percibida} de 5
+                    </span>
                   </div>
-                </div>
 
-                {reg.comentario && (
-                  <p className="progress-page__comentario">
-                    «{reg.comentario}»
-                  </p>
-                )}
-              </Card>
-            </li>
-          ))}
+                  {reg.comentario && (
+                    <p className="progress-page__comentario">
+                      «{reg.comentario}»
+                    </p>
+                  )}
+                </Card>
+              </li>
+            ))}
           </ol>
+
+          {/* Regla de adaptación — ancho completo debajo de las tarjetas */}
+          <div className="progress-page__adaptacion">
+            <AdaptationCard tieneRegistros={true} />
+          </div>
         </>
       )}
     </div>

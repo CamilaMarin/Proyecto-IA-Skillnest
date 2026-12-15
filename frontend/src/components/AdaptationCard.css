@@ -1,16 +1,15 @@
-.adaptation-card {
-  border-left: 3px solid var(--color-accent, #7fcdb9);
-}
-
 .adaptation-card__titulo {
-  font-size: var(--font-size-lg, 1.15rem);
-  margin: 0 0 var(--space-3, 0.75rem);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  margin: 0 0 var(--space-3);
+  color: var(--color-text);
 }
 
 .adaptation-card__cuerpo p {
-  margin: 0 0 var(--space-3, 0.75rem);
+  margin: 0 0 var(--space-3);
   line-height: 1.65;
-  color: var(--color-text-muted, #b6c2cc);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
 }
 
 .adaptation-card__cuerpo p:last-child {
@@ -18,5 +17,5 @@
 }
 
 .adaptation-card__cuerpo strong {
-  color: var(--color-text, #e8eef2);
+  color: var(--color-text);
 }

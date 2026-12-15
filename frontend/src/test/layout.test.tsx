@@ -21,6 +21,17 @@ describe('Layout navigation', () => {
         <Layout />
       </MemoryRouter>
     )
-    expect(screen.getByText('RhythmMentor')).toBeInTheDocument()
+    expect(screen.getByText('Rhythm')).toBeInTheDocument()
+    expect(screen.getByText('Mentor')).toBeInTheDocument()
+  })
+
+  it('brand logo is a link to /practica', () => {
+    render(
+      <MemoryRouter initialEntries={['/sesiones']}>
+        <Layout />
+      </MemoryRouter>
+    )
+    const brandLink = screen.getByRole('link', { name: /rhythmmentor/i })
+    expect(brandLink).toHaveAttribute('href', '/practica')
   })
 })

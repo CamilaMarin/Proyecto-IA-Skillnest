@@ -3,17 +3,23 @@
   flex-direction: column;
   gap: var(--space-8);
   max-width: 64rem;
+  width: 100%;       /* fill available width without exceeding max-width */
+  min-width: 0;      /* allow shrinking as a flex/grid child */
 }
 
+/* ── Meta bar: objetivo / nivel / duración / tempo ── */
 .review-page__meta {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-wrap: wrap;   /* items wrap to next line when narrow */
+  align-items: flex-start;
   gap: var(--space-4);
   padding: var(--space-4) var(--space-5);
   background-color: var(--color-surface);
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
+  /* don't let this element push beyond its container */
+  min-width: 0;
+  overflow: hidden;
 }
 
 .review-page__meta-item {
@@ -21,6 +27,7 @@
   flex-direction: column;
   font-size: var(--font-size-sm);
   color: var(--color-text);
+  min-width: 0;      /* allow text inside to wrap */
 }
 
 .review-page__meta-label {
@@ -28,7 +35,7 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--color-text-muted);
-  opacity: 0.7;
+  white-space: nowrap; /* keep the label itself on one line */
 }
 
 .review-page__editar-link {
@@ -41,6 +48,8 @@
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
   transition: background-color var(--transition-fast, 150ms ease);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .review-page__editar-link:hover {
@@ -58,24 +67,38 @@
   margin: 0;
   font-style: italic;
 }
+
 .review-page__meta-item--secundario .review-page__meta-label {
-  opacity: 0.55;
+  opacity: 1;
 }
+
 .review-page__meta-item--secundario {
   color: var(--color-text-muted);
 }
 
+/* ── Two-column layout: main + aside ── */
 .review-page__layout {
   display: grid;
-  grid-template-columns: 1fr 320px;
+  grid-template-columns: minmax(0, 1fr) 320px;
   gap: var(--space-8);
   align-items: start;
+  /* min-width: 0 inherited from .review-page; explicit here for safety */
+  min-width: 0;
 }
 
+/* On narrow screens collapse to single column.
+   900px covers both 553px and 390px. */
 @media (max-width: 900px) {
   .review-page__layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* The main column must be able to shrink; without min-width:0 a grid
+   item falls back to min-width:auto (content size) and overflows. */
+.review-page__main {
+  min-width: 0;
+  width: 100%;
 }
 
 .review-page__section-titulo {
@@ -90,4 +113,12 @@
   padding-top: var(--space-4);
   border-top: 1px solid var(--color-border);
   flex-wrap: wrap;
+}
+
+/* On very small screens reduce horizontal gaps inside the meta bar */
+@media (max-width: 480px) {
+  .review-page__meta {
+    padding: var(--space-3) var(--space-4);
+    gap: var(--space-3);
+  }
 }

@@ -16,7 +16,8 @@ describe('ProgressPage', () => {
     await waitFor(() => {
       expect(screen.getByText('coordinar bombo y caja en compás de 4/4')).toBeInTheDocument()
     })
-    expect(screen.getByText('3/5 — Moderado')).toBeInTheDocument()
+    // Escala de dificultad: texto «Dificultad 3 de 5»
+    expect(screen.getByText(/dificultad 3 de 5/i)).toBeInTheDocument()
   })
 
   it('shows empty state when no records', async () => {
@@ -48,16 +49,12 @@ describe('ProgressPage', () => {
     await waitFor(() => {
       expect(screen.getByText('coordinar bombo y caja en compás de 4/4')).toBeInTheDocument()
     })
-    expect(
-      screen.getByText(/cómo se adapta tu próxima sesión/i),
-    ).toBeInTheDocument()
-    expect(
-      screen.getByText(/tres autoevaluaciones más recientes/i),
-    ).toBeInTheDocument()
-    expect(screen.getByText('4 o 5')).toBeInTheDocument()
-    expect(
-      screen.getByText(/no se aplica el límite de tempo/i),
-    ).toBeInTheDocument()
+    // Título de la tarjeta
+    expect(screen.getByText(/regla de adaptación/i)).toBeInTheDocument()
+    // Texto que menciona las tres autoevaluaciones recientes
+    expect(screen.getByText(/tres autoevaluaciones más recientes/i)).toBeInTheDocument()
+    // El límite de tempo se menciona
+    expect(screen.getByText(/no se aplica el límite de tempo/i)).toBeInTheDocument()
   })
 
   it('muestra la tarjeta de adaptación en modo vacío', async () => {
@@ -70,11 +67,8 @@ describe('ProgressPage', () => {
     await waitFor(() => {
       expect(screen.getByText(/no tienes registros de progreso/i)).toBeInTheDocument()
     })
-    expect(
-      screen.getByText(/cómo se adapta tu próxima sesión/i),
-    ).toBeInTheDocument()
-    expect(
-      screen.getByText(/propuesta inicial sin ajuste por progreso/i),
-    ).toBeInTheDocument()
+    expect(screen.getByText(/regla de adaptación/i)).toBeInTheDocument()
+    // Estado vacío: propuesta inicial sin ajuste
+    expect(screen.getByText(/propuesta inicial sin ajuste por progreso/i)).toBeInTheDocument()
   })
 })

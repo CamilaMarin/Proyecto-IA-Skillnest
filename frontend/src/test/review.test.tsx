@@ -43,7 +43,6 @@ describe('ReviewPage', () => {
     expect(banner).toHaveTextContent(
       'El límite se aplica al tempo inicial, los ejercicios y los patrones.',
     )
-    expect(banner).toHaveTextContent('Solicitaste 300 BPM')
   })
 
   it('diferencia el tempo de práctica del solicitado en el resumen', () => {

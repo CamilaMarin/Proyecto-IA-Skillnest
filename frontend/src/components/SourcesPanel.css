@@ -24,8 +24,32 @@
   margin: 0;
 }
 
-.sources-panel__abstencion p + p {
-  margin-top: var(--space-3);
+.sources-panel__respuesta-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sources-panel__ver-mas {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  color: var(--color-accent);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sources-panel__ver-mas:hover {
+  color: var(--color-text);
+}
+
+.sources-panel__ver-mas:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
 .sources-panel__respuesta {
