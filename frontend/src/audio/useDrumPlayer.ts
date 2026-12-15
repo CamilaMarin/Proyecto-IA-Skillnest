@@ -76,33 +76,46 @@ export function useDrumPlayer(
       }
     }
 
-    if (ctxRef.current.state === 'suspended') {
-      ctxRef.current.resume().catch(() => {})
-    }
+    const ctx = ctxRef.current
 
     if (estado === 'paused' && schedulerRef.current) {
-      // Reanudar el reloj pausado sin crear uno nuevo
-      schedulerRef.current.reanudar()
-      setEstado('playing')
+      // Reanudar el reloj pausado — primero desbloquear el contexto si es necesario
+      const doReanudar = () => {
+        schedulerRef.current!.reanudar()
+        setEstado('playing')
+      }
+      if (ctx.state === 'suspended') {
+        ctx.resume().then(doReanudar).catch(() => {})
+      } else {
+        doReanudar()
+      }
       return
     }
 
     // Create new scheduler for this patron
-    schedulerRef.current?.cleanup()
-    schedulerRef.current = crearScheduler(
-      patron,
-      bpm,
-      (paso) => {
-        if (paso === -1) {
-          setPasoCursor(null)
-        } else {
-          setPasoCursor(paso)
-        }
-      },
-      () => ctxRef.current,
-    )
-    schedulerRef.current.iniciar()
-    setEstado('playing')
+    const doIniciar = () => {
+      schedulerRef.current?.cleanup()
+      schedulerRef.current = crearScheduler(
+        patron,
+        bpm,
+        (paso) => {
+          if (paso === -1) {
+            setPasoCursor(null)
+          } else {
+            setPasoCursor(paso)
+          }
+        },
+        () => ctxRef.current,
+      )
+      schedulerRef.current.iniciar()
+      setEstado('playing')
+    }
+
+    if (ctx.state === 'suspended') {
+      ctx.resume().then(doIniciar).catch(() => {})
+    } else {
+      doIniciar()
+    }
   }, [patron, estado, bpm])
 
   const pausar = useCallback(() => {
@@ -113,11 +126,17 @@ export function useDrumPlayer(
 
   const reanudar = useCallback(() => {
     if (estado !== 'paused') return
-    if (ctxRef.current?.state === 'suspended') {
-      ctxRef.current.resume().catch(() => {})
+    const ctx = ctxRef.current
+    if (!ctx) return
+    const doReanudar = () => {
+      schedulerRef.current?.reanudar()
+      setEstado('playing')
     }
-    schedulerRef.current?.reanudar()
-    setEstado('playing')
+    if (ctx.state === 'suspended') {
+      ctx.resume().then(doReanudar).catch(() => {})
+    } else {
+      doReanudar()
+    }
   }, [estado])
 
   const detener = useCallback(() => {

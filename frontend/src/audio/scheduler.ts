@@ -1,8 +1,23 @@
 import type { PatronRitmico } from '../api/types'
 import { tocarVoz } from './voices'
 
-const LOOKAHEAD_MS = 25.0    // how often the scheduler fires (ms)
-const SCHEDULE_AHEAD_S = 0.1 // schedule notes this far in advance (seconds)
+/** Intervalo de disparo del scheduler (ms). */
+const LOOKAHEAD_MS = 25.0
+
+/**
+ * Cuántos segundos hacia adelante se programan notas por adelantado.
+ * Debe ser mayor que LOOKAHEAD_MS para garantizar notas continuas.
+ */
+const SCHEDULE_AHEAD_S = 0.1
+
+/**
+ * Desplazamiento de inicio: la primera nota se programa este tiempo
+ * en el futuro para que la envolvente de ganancia empiece en un
+ * instante válido cuando el primer tick() se ejecuta.
+ * ~40 ms es suficiente para evitar programar en el pasado y lo
+ * suficientemente corto para no ser perceptible como retraso.
+ */
+const START_OFFSET_S = 0.04
 
 export interface Scheduler {
   iniciar: () => void
@@ -25,7 +40,7 @@ export function crearScheduler(
   let timerId: ReturnType<typeof setInterval> | null = null
 
   function segundosPorPaso(): number {
-    // 16 steps per bar at current BPM (semiquavers)
+    // 16 pasos por compás en 4/4 (semicorcheas)
     return (60.0 / bpm) / 4
   }
 
@@ -45,7 +60,13 @@ export function crearScheduler(
 
     while (tiempoProxPaso < ctx.currentTime + SCHEDULE_AHEAD_S) {
       programarNota(pasoActual, tiempoProxPaso)
-      onPaso(pasoActual)
+
+      // Mover el cursor con un setTimeout calibrado al instante real del audio.
+      // adelantoMs ≥ 0: si el tiempo ya pasó (nunca debería ocurrir), disparar ya.
+      const adelantoMs = Math.max(0, (tiempoProxPaso - ctx.currentTime) * 1000)
+      const pasoParaClosure = pasoActual
+      setTimeout(() => onPaso(pasoParaClosure), adelantoMs)
+
       pasoActual = (pasoActual + 1) % 16
       tiempoProxPaso += segundosPorPaso()
     }
@@ -56,7 +77,13 @@ export function crearScheduler(
       const ctx = getAudioContext()
       if (!ctx || timerId !== null) return
       pasoActual = 0
-      tiempoProxPaso = ctx.currentTime
+      // Iniciar ligeramente en el futuro (START_OFFSET_S) para garantizar que
+      // la envolvente de ganancia de la primera nota se programe en un instante
+      // válido aunque el primer tick() ocurra con contexto frío.
+      // tick() se llama de inmediato para programar las primeras notas ahora;
+      // el setInterval continúa para los pasos siguientes.
+      tiempoProxPaso = ctx.currentTime + START_OFFSET_S
+      tick()  // programar primera(s) nota(s) de inmediato
       timerId = setInterval(tick, LOOKAHEAD_MS)
     },
 
@@ -71,8 +98,9 @@ export function crearScheduler(
     reanudar() {
       const ctx = getAudioContext()
       if (!ctx || timerId !== null) return
-      // Reencolar desde el paso pausado en el instante actual
-      tiempoProxPaso = ctx.currentTime
+      // Reencolar desde el paso pausado, mismo offset de seguridad
+      tiempoProxPaso = ctx.currentTime + START_OFFSET_S
+      tick()  // programar primer paso de la reanudación de inmediato
       timerId = setInterval(tick, LOOKAHEAD_MS)
     },
 
@@ -81,12 +109,12 @@ export function crearScheduler(
         clearInterval(timerId)
         timerId = null
       }
-      onPaso(-1)  // signal stopped state
+      onPaso(-1) // señal de estado detenido
     },
 
     setBpm(nuevoBpm: number) {
       bpm = nuevoBpm
-      // No need to restart — next tick will use updated value
+      // El siguiente tick usará el nuevo valor; no es necesario reiniciar.
     },
 
     cleanup() {
