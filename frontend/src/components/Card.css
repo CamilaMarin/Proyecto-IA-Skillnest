@@ -1,0 +1,14 @@
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  min-width: 0; /* allow card to shrink below its content's natural width */
+  overflow: hidden; /* prevent content from pushing the card wider than its container */
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: var(--space-4);
+  }
+}

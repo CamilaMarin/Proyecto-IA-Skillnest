@@ -1,0 +1,101 @@
+.sources-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sources-panel__titulo {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin: 0;
+}
+
+.sources-panel__abstencion {
+  padding: var(--space-4) var(--space-5);
+  background-color: rgba(212, 168, 50, 0.1);
+  border: 1px solid rgba(212, 168, 50, 0.3);
+  border-radius: var(--radius-md);
+  color: var(--color-warning, #d4a832);
+  font-size: var(--font-size-sm);
+}
+
+.sources-panel__abstencion p {
+  margin: 0;
+}
+
+.sources-panel__respuesta-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sources-panel__ver-mas {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  color: var(--color-accent);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sources-panel__ver-mas:hover {
+  color: var(--color-text);
+}
+
+.sources-panel__ver-mas:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.sources-panel__respuesta {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+.sources-panel__cite {
+  color: var(--color-accent);
+  font-size: 0.75em;
+  font-weight: var(--font-weight-bold);
+}
+
+.sources-panel__fuentes {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-4);
+}
+
+.sources-panel__fuentes-titulo {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 var(--space-3);
+}
+
+.sources-panel__fuentes-lista {
+  margin: 0;
+  padding-left: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sources-panel__fuente {
+  display: flex;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.sources-panel__fuente-num {
+  flex-shrink: 0;
+  color: var(--color-accent);
+  font-weight: var(--font-weight-bold);
+}

@@ -1,0 +1,41 @@
+.practice-page {
+  max-width: 64rem;
+}
+
+.practice-page__layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .practice-page__layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.practice-page__aside-titulo {
+  font-size: var(--font-size-base);
+  margin-bottom: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.practice-page__aside-lista {
+  margin: 0;
+  padding-left: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+.practice-page__session-placeholder {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-8);
+  color: var(--color-text-muted);
+}

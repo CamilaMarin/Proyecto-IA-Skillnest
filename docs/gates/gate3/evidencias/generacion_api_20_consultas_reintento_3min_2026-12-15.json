@@ -1,0 +1,532 @@
+{
+  "fecha_utc": "2026-12-15T20:08:05.994361+00:00",
+  "endpoint": "POST /api/v1/sessions/generate",
+  "modelo": "gemini-3.5-flash-lite",
+  "solicitudes_secuenciales": true,
+  "intervalo_segundos_entre_solicitudes": 15.0,
+  "timeout_por_intento_segundos": 180.0,
+  "reintentos_externos_por_consulta": 1,
+  "espera_antes_de_reintentar_segundos": 180.0,
+  "detener_si_reintento_falla": true,
+  "suite_completada": true,
+  "nota_reintentos": "Se registra cada intento cliente. Los reintentos internos del SDK Gemini no se exponen en la respuesta API.",
+  "resumen": {
+    "consultas_completadas_cliente": 20,
+    "http_200_iniciales": 20,
+    "http_200_finales": 20,
+    "iniciales_dentro_30s": 20,
+    "media_inicial_s": 15.451,
+    "mediana_inicial_s": 14.604,
+    "max_inicial_s": 27.657,
+    "reintentos_cliente_totales": 0,
+    "latencia_servidor_media_s": 15.444,
+    "tokens_entrada_disponibles": 34247,
+    "tokens_salida_disponibles": 16531,
+    "costo_generacion_estimado_total_usd": 0.0516016,
+    "costo_generacion_estimado_promedio_usd": 0.0025801,
+    "costos_disponibles_consultas": 20
+  },
+  "resultados": [
+    {
+      "consulta": 1,
+      "http_inicial": 200,
+      "latencia_inicial_s": 16.971,
+      "latencia_total_s": 16.971,
+      "reintentos_cliente": 0,
+      "resultado_final_http": 200,
+      "intentos": [
+        {
+          "numero": 1,
+          "inicio_utc": "2026-12-15T19:58:11.872537+00:00",
+          "http": 200,
+          "trace_id": "c118eeced1544e4a90c81464b9d30522",
+          "ejercicios": 3,
+          "minutos_devuelto": 10,
+          "fuentes": 1,
+          "latencia_s": 16.971,
+          "latencia_servidor_ms": 16960.46,
+          "tipo_error_servidor": null,
+          "tokens_entrada": 1641,
+          "tokens_salida": 614,
+          "costo_generacion_estimado_usd": 0.0020273
+        }
+      ]
+    },
+    {
+      "consulta": 2,
+      "http_inicial": 200,
+      "latencia_inicial_s": 16.754,
+      "latencia_total_s": 16.754,
+      "reintentos_cliente": 0,
+      "resultado_final_http": 200,
+      "intentos": [
+        {
+          "numero": 1,
+          "inicio_utc": "2026-12-15T19:58:43.847139+00:00",
+          "http": 200,
+          "trace_id": "b42109b2cc484d57a279e8b2c0186942",
+          "ejercicios": 2,
+          "minutos_devuelto": 10,
+          "fuentes": 1,
+          "latencia_s": 16.754,
+          "latencia_servidor_ms": 16747.01,
+          "tipo_error_servidor": null,
+          "tokens_entrada": 1757,
+          "tokens_salida": 968,
+          "costo_generacion_estimado_usd": 0.0029471
+        }
+      ]
+    },
+    {
+      "consulta": 3,
+      "http_inicial": 200,
+      "latencia_inicial_s": 12.385,
+      "latencia_total_s": 12.385,
+      "reintentos_cliente": 0,
+      "resultado_final_http": 200,
+      "intentos": [
+        {
+          "numero": 1,
+          "inicio_utc": "2026-12-15T19:59:15.605024+00:00",
+          "http": 200,
+          "trace_id": "449e5ce8e7474bf894fd17826a073667",
+          "ejercicios": 3,
+          "minutos_devuelto": 10,
+          "fuentes": 1,
+          "latencia_s": 12.385,
+          "latencia_servidor_ms": 12376.37,
+          "tipo_error_servidor": null,
+          "tokens_entrada": 1668,
+          "tokens_salida": 713,
+          "costo_generacion_estimado_usd": 0.0022829
+        }
+      ]
+    },
+    {
+      "consulta": 4,
+      "http_inicial": 200,
+      "latencia_inicial_s": 12.287,
+      "latencia_total_s": 12.287,
+      "reintentos_cliente": 0,
+      "resultado_final_http": 200,
+      "intentos": [
+        {
+          "numero": 1,
+          "inicio_utc": "2026-12-15T19:59:42.992038+00:00",
+          "http": 200,
+          "trace_id": "fc4eff0db32f4cf4b14e4288f000e7cf",
+          "ejercicios": 3,
+          "minutos_devuelto": 10,
+          "fuentes": 1,
+          "latencia_s": 12.287,
+          "latencia_servidor_ms": 12280.65,
+          "tipo_error_servidor": null,
+          "tokens_entrada": 1740,
+          "tokens_salida": 744,
+          "costo_generacion_estimado_usd": 0.002382
+        }
+      ]
+    },
+    {
+      "consulta": 5,
+      "http_inicial": 200,
+      "latencia_inicial_s": 13.433,
+      "latencia_total_s": 13.433,
+      "reintentos_cliente": 0,
+      "resultado_final_http": 200,
+      "intentos": [
+        {
+          "numero": 1,
+          "inicio_utc": "2026-12-15T20:00:10.281169+00:00",
+          "http": 200,
+          "trace_id": "79ea90f4584b4ef987e7cc1eeba2a796",
+          "ejercicios": 3,
+          "minutos_devuelto": 10,
+          "fuentes": 2,
+          "latencia_s": 13.433,
+          "latencia_servidor_ms": 13426.2,
+          "tipo_error_servidor": null,
+          "tokens_entrada": 1726,
+          "tokens_salida": 1016,
+          "costo_generacion_estimado_usd": 0.0030578
+        }
+      ]
+    },
+    {
+      "consulta": 6,
+      "http_inicial": 200,
+      "latencia_inicial_s": 18.354,
+      "latencia_total_s": 18.354,
+      "reintentos_cliente": 0,
+      "resultado_final_http": 200,
+      "intentos": [
+        {
+          "numero": 1,
+          "inicio_utc": "2026-12-15T20:00:38.721091+00:00",
+          "http": 200,
+          "trace_id": "65bf6daaec1b47c084e687ac74cd1bc9",
+          "ejercicios": 3,
+          "minutos_devuelto": 10,
+          "fuentes": 1,
+          "latencia_s": 18.354,
+          "latencia_servidor_ms": 18346.33,
+          "tipo_error_servidor": null,
+          "tokens_entrada": 1759,
+          "tokens_salida": 959,
+          "costo_generacion_estimado_usd": 0.0029252
+        }
+      ]
+    },
+    {
+      "consulta": 7,
+      "http_inicial": 200,
+      "latencia_inicial_s": 27.657,
+      "latencia_total_s": 27.657,
+      "reintentos_cliente": 0,
+      "resultado_final_http": 200,
+      "intentos": [
+        {
+          "numero": 1,
+          "inicio_utc": "2026-12-15T20:01:12.079097+00:00",
+          "http": 200,
+          "trace_id": "42b8e4a323924a2296c84360760b2611",
+          "ejercicios": 3,
+          "minutos_devuelto": 10,
+          "fuentes": 1,
+          "latencia_s": 27.657,
+          "latencia_servidor_ms": 27649.85,
+          "tipo_error_servidor": null,
+          "tokens_entrada": 1753,
+          "tokens_salida": 935,
+          "costo_generacion_estimado_usd": 0.0028634
+        }
+      ]
+    },
+    {
+      "consulta": 8,
+      "http_inicial": 200,
+      "latencia_inicial_s": 12.289,
+      "latencia_total_s": 12.289,
+      "reintentos_cliente": 0,
+      "resultado_final_http": 200,
+      "intentos": [
+        {
+          "numero": 1,
+          "inicio_utc": "2026-12-15T20:01:54.742817+00:00",
+          "http": 200,
+          "trace_id": "c9b8a1d3432d4d4484462c1b828a9b7b",
+          "ejercicios": 3,
+          "minutos_devuelto": 10,
+          "fuentes": 1,
+          "latencia_s": 12.289,
+          "latencia_servidor_ms": 12283.75,
+          "tipo_error_servidor": null,
+          "tokens_entrada": 1714,
+          "tokens_salida": 917,
+          "costo_generacion_estimado_usd": 0.0028067
+        }
+      ]
+    },
+    {
+      "consulta": 9,
+      "http_inicial": 200,
+      "latencia_inicial_s": 14.375,
+      "latencia_total_s": 14.375,
+      "reintentos_cliente": 0,
+      "resultado_final_http": 200,
+      "intentos": [
+        {
+          "numero": 1,
+          "inicio_utc": "2026-12-15T20:02:22.037931+00:00",
+          "http": 200,
+          "trace_id": "eae724900882430eb2340d73045c1102",
+          "ejercicios": 3,
+          "minutos_devuelto": 10,
+          "fuentes": 1,
+          "latencia_s": 14.375,
+          "latencia_servidor_ms": 14367.46,
+          "tipo_error_servidor": null,
+          "tokens_entrada": 1718,
+          "tokens_salida": 746,
+          "costo_generacion_estimado_usd": 0.0023804
+        }
+      ]
+    },
+    {
+      "consulta": 10,
+      "http_inicial": 200,
+      "latencia_inicial_s": 20.123,
+      "latencia_total_s": 20.123,
+      "reintentos_cliente": 0,
+      "resultado_final_http": 200,
+      "intentos": [
+        {
+          "numero": 1,
+          "inicio_utc": "2026-12-15T20:02:51.419636+00:00",
+          "http": 200,
+          "trace_id": "ca6d8b7e68b6460991ba819a383e9286",
+          "ejercicios": 3,
+          "minutos_devuelto": 10,
+          "fuentes": 1,
+          "latencia_s": 20.123,
+          "latencia_servidor_ms": 20115.73,
+          "tipo_error_servidor": null,
+          "tokens_entrada": 1655,
+          "tokens_salida": 742,
+          "costo_generacion_estimado_usd": 0.0023515
+        }
+      ]
+    },
+    {
+      "consulta": 11,
+      "http_inicial": 200,
+      "latencia_inicial_s": 19.473,
+      "latencia_total_s": 19.473,
+      "reintentos_cliente": 0,
+      "resultado_final_http": 200,
+      "intentos": [
+        {
+          "numero": 1,
+          "inicio_utc": "2026-12-15T20:03:26.546057+00:00",
+          "http": 200,
+          "trace_id": "b2609583c6b3406cad6e8c5a61f60236",
+          "ejercicios": 2,
+          "minutos_devuelto": 10,
+          "fuentes": 2,
+          "latencia_s": 19.473,
+          "latencia_servidor_ms": 19467.72,
+          "tipo_error_servidor": null,
+          "tokens_entrada": 1828,
+          "tokens_salida": 969,
+          "costo_generacion_estimado_usd": 0.0029709
+        }
+      ]
+    },
+    {
+      "consulta": 12,
+      "http_inicial": 200,
+      "latencia_inicial_s": 12.913,
+      "latencia_total_s": 12.913,
+      "reintentos_cliente": 0,
+      "resultado_final_http": 200,
+      "intentos": [
+        {
+          "numero": 1,
+          "inicio_utc": "2026-12-15T20:04:01.024539+00:00",
+          "http": 200,
+          "trace_id": "a4db9fc4b989462da4be6ba644272167",
+          "ejercicios": 2,
+          "minutos_devuelto": 10,
+          "fuentes": 2,
+          "latencia_s": 12.913,
+          "latencia_servidor_ms": 12903.02,
+          "tipo_error_servidor": null,
+          "tokens_entrada": 1748,
+          "tokens_salida": 891,
+          "costo_generacion_estimado_usd": 0.0027519
+        }
+      ]
+    },
+    {
+      "consulta": 13,
+      "http_inicial": 200,
+      "latencia_inicial_s": 11.504,
+      "latencia_total_s": 11.504,
+      "reintentos_cliente": 0,
+      "resultado_final_http": 200,
+      "intentos": [
+        {
+          "numero": 1,
+          "inicio_utc": "2026-12-15T20:04:28.944708+00:00",
+          "http": 200,
+          "trace_id": "11cb1293e353465582cf49276341fd81",
+          "ejercicios": 2,
+          "minutos_devuelto": 10,
+          "fuentes": 2,
+          "latencia_s": 11.504,
+          "latencia_servidor_ms": 11498.36,
+          "tipo_error_servidor": null,
+          "tokens_entrada": 1768,
+          "tokens_salida": 692,
+          "costo_generacion_estimado_usd": 0.0022604
+        }
+      ]
+    },
+    {
+      "consulta": 14,
+      "http_inicial": 200,
+      "latencia_inicial_s": 14.833,
+      "latencia_total_s": 14.833,
+      "reintentos_cliente": 0,
+      "resultado_final_http": 200,
+      "intentos": [
+        {
+          "numero": 1,
+          "inicio_utc": "2026-12-15T20:04:55.454888+00:00",
+          "http": 200,
+          "trace_id": "0148802f84a54aed9f5dc4b64806083b",
+          "ejercicios": 2,
+          "minutos_devuelto": 10,
+          "fuentes": 1,
+          "latencia_s": 14.833,
+          "latencia_servidor_ms": 14826.86,
+          "tipo_error_servidor": null,
+          "tokens_entrada": 1760,
+          "tokens_salida": 941,
+          "costo_generacion_estimado_usd": 0.0028805
+        }
+      ]
+    },
+    {
+      "consulta": 15,
+      "http_inicial": 200,
+      "latencia_inicial_s": 12.704,
+      "latencia_total_s": 12.704,
+      "reintentos_cliente": 0,
+      "resultado_final_http": 200,
+      "intentos": [
+        {
+          "numero": 1,
+          "inicio_utc": "2026-12-15T20:05:25.295052+00:00",
+          "http": 200,
+          "trace_id": "a7d293d245e64930877dfc916844db6d",
+          "ejercicios": 3,
+          "minutos_devuelto": 10,
+          "fuentes": 2,
+          "latencia_s": 12.704,
+          "latencia_servidor_ms": 12697.51,
+          "tipo_error_servidor": null,
+          "tokens_entrada": 1644,
+          "tokens_salida": 920,
+          "costo_generacion_estimado_usd": 0.0027932
+        }
+      ]
+    },
+    {
+      "consulta": 16,
+      "http_inicial": 200,
+      "latencia_inicial_s": 14.891,
+      "latencia_total_s": 14.891,
+      "reintentos_cliente": 0,
+      "resultado_final_http": 200,
+      "intentos": [
+        {
+          "numero": 1,
+          "inicio_utc": "2026-12-15T20:05:53.005669+00:00",
+          "http": 200,
+          "trace_id": "e13c18766b63456ab5aabbbf8961d93f",
+          "ejercicios": 2,
+          "minutos_devuelto": 10,
+          "fuentes": 1,
+          "latencia_s": 14.891,
+          "latencia_servidor_ms": 14883.37,
+          "tipo_error_servidor": null,
+          "tokens_entrada": 1646,
+          "tokens_salida": 591,
+          "costo_generacion_estimado_usd": 0.0019713
+        }
+      ]
+    },
+    {
+      "consulta": 17,
+      "http_inicial": 200,
+      "latencia_inicial_s": 15.932,
+      "latencia_total_s": 15.932,
+      "reintentos_cliente": 0,
+      "resultado_final_http": 200,
+      "intentos": [
+        {
+          "numero": 1,
+          "inicio_utc": "2026-12-15T20:06:22.902204+00:00",
+          "http": 200,
+          "trace_id": "1176d126fbc74817a70b1505504bdfca",
+          "ejercicios": 3,
+          "minutos_devuelto": 10,
+          "fuentes": 1,
+          "latencia_s": 15.932,
+          "latencia_servidor_ms": 15927.46,
+          "tipo_error_servidor": null,
+          "tokens_entrada": 1716,
+          "tokens_salida": 819,
+          "costo_generacion_estimado_usd": 0.0025623
+        }
+      ]
+    },
+    {
+      "consulta": 18,
+      "http_inicial": 200,
+      "latencia_inicial_s": 10.384,
+      "latencia_total_s": 10.384,
+      "reintentos_cliente": 0,
+      "resultado_final_http": 200,
+      "intentos": [
+        {
+          "numero": 1,
+          "inicio_utc": "2026-12-15T20:06:53.838902+00:00",
+          "http": 200,
+          "trace_id": "4e0d4861a0284d3995d46b09f73f7329",
+          "ejercicios": 3,
+          "minutos_devuelto": 10,
+          "fuentes": 1,
+          "latencia_s": 10.384,
+          "latencia_servidor_ms": 10375.76,
+          "tipo_error_servidor": null,
+          "tokens_entrada": 1626,
+          "tokens_salida": 776,
+          "costo_generacion_estimado_usd": 0.0024278
+        }
+      ]
+    },
+    {
+      "consulta": 19,
+      "http_inicial": 200,
+      "latencia_inicial_s": 21.328,
+      "latencia_total_s": 21.328,
+      "reintentos_cliente": 0,
+      "resultado_final_http": 200,
+      "intentos": [
+        {
+          "numero": 1,
+          "inicio_utc": "2026-12-15T20:07:19.229240+00:00",
+          "http": 200,
+          "trace_id": "25d2dc34988741629fe0ae9946093da3",
+          "ejercicios": 3,
+          "minutos_devuelto": 10,
+          "fuentes": 1,
+          "latencia_s": 21.328,
+          "latencia_servidor_ms": 21318.9,
+          "tipo_error_servidor": null,
+          "tokens_entrada": 1671,
+          "tokens_salida": 831,
+          "costo_generacion_estimado_usd": 0.0025788
+        }
+      ]
+    },
+    {
+      "consulta": 20,
+      "http_inicial": 200,
+      "latencia_inicial_s": 10.43,
+      "latencia_total_s": 10.43,
+      "reintentos_cliente": 0,
+      "resultado_final_http": 200,
+      "intentos": [
+        {
+          "numero": 1,
+          "inicio_utc": "2026-12-15T20:07:55.563243+00:00",
+          "http": 200,
+          "trace_id": "7feda57147bf480bbe13bb802d5205b8",
+          "ejercicios": 3,
+          "minutos_devuelto": 10,
+          "fuentes": 2,
+          "latencia_s": 10.43,
+          "latencia_servidor_ms": 10424.3,
+          "tipo_error_servidor": null,
+          "tokens_entrada": 1709,
+          "tokens_salida": 747,
+          "costo_generacion_estimado_usd": 0.0023802
+        }
+      ]
+    }
+  ],
+  "fuente_metricas_costo": "Registro API JSONL correlacionado por X-Trace-ID; tarifas de estimación del proyecto, no facturación real"
+}

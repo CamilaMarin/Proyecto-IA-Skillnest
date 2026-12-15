@@ -29,9 +29,10 @@ def cargar_casos():
     return datos
 
 
-def _guardar(datos):
-    RUTA_RESULTADOS.parent.mkdir(parents=True, exist_ok=True)
-    RUTA_RESULTADOS.write_text(
+def _guardar(datos, ruta_resultados=RUTA_RESULTADOS):
+    ruta_resultados = Path(ruta_resultados)
+    ruta_resultados.parent.mkdir(parents=True, exist_ok=True)
+    ruta_resultados.write_text(
         json.dumps(datos, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
@@ -55,13 +56,21 @@ def _resumen_revision(casos):
     }
 
 
-def ejecutar(*, k=3, solo_pendientes=False):
+def ejecutar(*, k=3, solo_pendientes=False, ruta_resultados=RUTA_RESULTADOS):
     from src.rhythmmentor.rag.servicio_rag import crear_servicio_desde_entorno
+    from src.rhythmmentor.observability.registro_rag import (
+        FECHA_TARIFAS,
+        FUENTE_TARIFAS,
+        TARIFA_ENTRADA_USD_X_1M,
+        TARIFA_SALIDA_USD_X_1M,
+        costo_desde_uso,
+    )
 
     especificacion = cargar_casos()
     existentes = {}
-    if RUTA_RESULTADOS.exists():
-        previos = json.loads(RUTA_RESULTADOS.read_text(encoding="utf-8"))
+    ruta_resultados = Path(ruta_resultados)
+    if ruta_resultados.exists():
+        previos = json.loads(ruta_resultados.read_text(encoding="utf-8"))
         existentes = {fila["id"]: fila for fila in previos.get("casos", [])}
 
     servicio = crear_servicio_desde_entorno()
@@ -87,7 +96,11 @@ def ejecutar(*, k=3, solo_pendientes=False):
             "version_prompt": salida.get("version_prompt"),
             "eventos": salida.get("eventos", []),
             "tiempos_ms": salida.get("tiempos_ms", {}),
+            "tiempo_total_ms": round(sum((salida.get("tiempos_ms") or {}).values()), 2),
             "tokens": salida.get("tokens"),
+            "costo_generacion_estimado_usd": costo_desde_uso(salida.get("tokens")),
+            "costo_embeddings_estimado_usd": None,
+            "costo_estimado_total_usd": None,
             "revision_manual": revision,
         }
         casos_guardados = [
@@ -99,18 +112,25 @@ def ejecutar(*, k=3, solo_pendientes=False):
             "fecha_utc": datetime.now(timezone.utc).isoformat(),
             "indice": "rhythmmentor_rag",
             "modelo": os.getenv("RHYTHMENTOR_CHAT_MODEL", "gemini-3.5-flash-lite"),
+            "tarifas_generacion": {
+                "nivel": "standard_paid_tier",
+                "fecha": FECHA_TARIFAS,
+                "fuente": FUENTE_TARIFAS,
+                "entrada_usd_x_1m": TARIFA_ENTRADA_USD_X_1M,
+                "salida_usd_x_1m": TARIFA_SALIDA_USD_X_1M,
+            },
             "cantidad_casos": len(especificacion["casos"]),
             "rubrica": especificacion["rubrica"],
             "resumen_revision": _resumen_revision(casos_guardados),
             "casos": casos_guardados,
         }
-        _guardar(reporte)
+        _guardar(reporte, ruta_resultados)
         completados = sum(
             definicion["id"] in resultados
             for definicion in especificacion["casos"]
         )
         print(f"[{completados}/20] {caso['id']}: {salida.get('estado')}")
-    return RUTA_RESULTADOS
+    return ruta_resultados
 
 
 def main():
@@ -120,6 +140,7 @@ def main():
     parser.add_argument("--aplicar", action="store_true", help="Llama al servicio Gemini para ejecutar los casos.")
     parser.add_argument("--k", type=int, default=3, help="Cantidad de fragmentos a recuperar (por defecto: 3).")
     parser.add_argument("--solo-pendientes", action="store_true", help="Conserva respuestas existentes y ejecuta solo casos pendientes.")
+    parser.add_argument("--salida", type=Path, default=RUTA_RESULTADOS, help="Ruta del reporte JSON; permite conservar reportes anteriores.")
     args = parser.parse_args()
     if args.k <= 0:
         raise SystemExit("--k debe ser mayor que cero.")
@@ -134,7 +155,7 @@ def main():
     load_dotenv(RAIZ / ".env")
     if not (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")):
         raise SystemExit("Falta GEMINI_API_KEY o GOOGLE_API_KEY en el entorno o en .env.")
-    ruta = ejecutar(k=args.k, solo_pendientes=args.solo_pendientes)
+    ruta = ejecutar(k=args.k, solo_pendientes=args.solo_pendientes, ruta_resultados=args.salida)
     print(f"Respuestas guardadas en: {ruta}")
     print("Completa revision_manual.formato_ok, tono_ok y observacion en cada caso.")
     return 0

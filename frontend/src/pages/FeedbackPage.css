@@ -1,0 +1,13 @@
+.feedback-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6, 1.5rem);
+}
+
+.feedback-page__contenido {
+  max-width: 40rem;
+}
+
+.feedback-page__volver a {
+  color: var(--color-accent, #7fcdb9);
+}

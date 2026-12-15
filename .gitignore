@@ -24,6 +24,7 @@ Thumbs.db
 rag_logs.jsonl
 rag_logs_rhythmmentor.jsonl
 trazas_agente.jsonl
+logs/
 
 # Configuración local de Postman/colección compartida de workspace
 .postman/

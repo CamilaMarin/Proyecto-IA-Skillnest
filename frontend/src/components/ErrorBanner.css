@@ -1,0 +1,33 @@
+.error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background-color: rgba(224, 112, 112, 0.1);
+  border: 1px solid rgba(224, 112, 112, 0.3);
+  border-radius: var(--radius-md);
+  color: var(--color-error);
+}
+
+.error-banner__mensaje {
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+.error-banner__btn {
+  flex-shrink: 0;
+  padding: var(--space-2) var(--space-4);
+  background-color: transparent;
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-sm);
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.error-banner__btn:hover {
+  background-color: rgba(224, 112, 112, 0.1);
+}

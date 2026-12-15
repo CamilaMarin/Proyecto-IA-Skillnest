@@ -45,13 +45,13 @@ Las personas principiantes que practican batería electrónica de forma autodida
 
 ## 3. Arquitectura de la solución
 
-**Diagrama alineado:** [docs/diagrama_arquitectura_mvp_v2.svg](diagrama_arquitectura_mvp_v2.svg). Esta segunda versión muestra la arquitectura objetivo final del MVP. La [primera versión](diagrama_ficha_funcional.svg) se conserva como registro de la propuesta inicial.
+**Diagrama de arquitectura implementada:** [diagrama_arquitectura_mvp_v2.svg](diagrama_arquitectura_mvp_v2.svg). El [diagrama de flujo del frontend](flujo-frontend.md) detalla generación, confirmación, práctica, historial y feedback. La [primera propuesta](diagrama_ficha_funcional.svg) se conserva como registro histórico, no como descripción del estado actual.
 
 1. **Modelo:** Google Gemini mediante `langchain-google-genai`; `gemini-3.5-flash-lite` es la elección provisional. Hay una revisión manual de 20 respuestas RAG de este modelo: 0 fallos de formato/tono. Esa rúbrica no evaluó factualidad, seguridad del consejo ni calidad musical. Una revisión separada de 10 respuestas calificó 6 como correctas y 4 parcialmente correctas, pero el reporte no identifica el modelo; por ello no se atribuye ese resultado a Gemini 3.5 Flash-Lite. La comparación entre candidatos sigue pendiente de una rúbrica común que evalúe calidad de sesión, cumplimiento de duración, seguridad y pertinencia musical. Evidencia: [revisión RAG de 20 respuestas](../../evaluations/rag/evaluacion_respuestas_rag_rhythmmentor_resultados.json), [revisión textual manual de 10 respuestas](../../evaluations/text_metrics/revision_manual.json) y [decisión comparativa de modelo](../../architecture/decision-arquitectura.md).
-2. **Vector store:** Chroma local con embeddings de Gemini; el indexador y la recuperación semántica existen, pero falta completar y verificar su integración con el flujo funcional de RhythmMentor.
-3. **Orquestación:** agente y cadenas de LangChain; conectar RAG y el resumen de las tres autoevaluaciones más recientes a la generación, sin confundir memoria de conversación con progreso persistido.
-4. **Exposición:** módulos Python y scripts hoy; incorporar FastAPI en la siguiente etapa del curso para exponer endpoints y validar entradas.
-5. **Empaquetado:** SQLite y Chroma locales hoy; contenerizar la aplicación con Docker, inyectar secretos mediante variables de entorno y documentar la ejecución reproducible como requisito del Gate 3.
+2. **Vector store:** Chroma local con embeddings de Gemini; el índice del corpus se monta desde `./vectorstore_rhythmmentor` en el contenedor API y se consulta durante la generación. No es un servicio gestionado.
+3. **Orquestación:** el servicio API combina recuperación RAG, contexto de hasta tres autoevaluaciones globales recientes y generación estructurada con Gemini. No hay memoria de conversación.
+4. **Exposición:** FastAPI expone generación, guardado confirmado, historial, feedback, progreso y health bajo `/api/v1`; Nginx sirve el build estático del frontend y hace proxy de `/api` hacia la API.
+5. **Empaquetado y datos:** Docker Compose ejecuta los servicios de frontend/Nginx y API. SQLite persiste sesiones y feedback en el volumen nombrado `sesiones`; Chroma se monta desde el repositorio. La clave del proveedor se inyecta al entorno de la API, y los eventos JSONL actuales no tienen persistencia ni centralización configuradas.
 
 ## 4. Criterios de aceptación
 

@@ -44,11 +44,28 @@ class SolicitudGenerar(ModeloAPI):
     tempo_inicial_bpm: int | None = Field(default=None, gt=0, le=300)
 
 
+class AutoevaluacionLimite(ModeloAPI):
+    """Datos de la autoevaluación que activó el límite de tempo."""
+
+    dificultad_percibida: int = Field(ge=1, le=5)
+    tempo_bpm: int = Field(gt=0, le=300)
+
+
 class SesionGenerada(SolicitudGenerar):
     ejercicios: list[Ejercicio] = Field(min_length=1)
     respuesta: str = ""
     fuentes: dict[str, str] = Field(default_factory=dict)
     progreso_considerado: int = Field(default=0, ge=0, le=3)
+    # Indica si la regla de adaptación por progreso limitó el tempo de esta
+    # propuesta; tempo_limite_bpm es el BPM máximo usado para limitarla,
+    # tempo_solicitado_bpm es el BPM pedido en la solicitud y
+    # autoevaluacion_limite describe la autoevaluación que activó la regla.
+    limite_tempo_aplicado: bool = Field(default=False)
+    # True solo si la regla bajó el BPM inicial, de un ejercicio o de un patrón.
+    tempo_reducido_por_limite: bool = Field(default=False)
+    tempo_limite_bpm: int | None = Field(default=None, gt=0, le=300)
+    tempo_solicitado_bpm: int | None = Field(default=None, gt=0, le=300)
+    autoevaluacion_limite: AutoevaluacionLimite | None = None
 
     model_config = ConfigDict(
         str_strip_whitespace=True,
@@ -87,6 +104,11 @@ class SesionGenerada(SolicitudGenerar):
             "respuesta": "La evidencia disponible en las fuentes de RhythmMentor es insuficiente para responder sobre rutinas de calentamiento [1].",
             "fuentes": {"1": "Catálogo propio de RhythmMentor: Escucha y autorrevisión de un fragmento"},
             "progreso_considerado": 2,
+            "limite_tempo_aplicado": False,
+            "tempo_reducido_por_limite": False,
+            "tempo_limite_bpm": None,
+            "tempo_solicitado_bpm": 60,
+            "autoevaluacion_limite": None,
         }]},
     )
 
@@ -107,6 +129,15 @@ class HealthResponse(ModeloAPI):
     model_config = ConfigDict(extra="forbid", json_schema_extra={"examples": [{"estado": "disponible"}]})
 
 
+class ResultadoSesion(ModeloAPI):
+    id: str
+    session_id: str
+    creado_en: datetime
+    completada: bool
+    dificultad_percibida: int = Field(ge=1, le=5)
+    comentario: str | None = None
+
+
 class SesionGuardada(ModeloAPI):
     id: str
     creado_en: datetime
@@ -116,6 +147,7 @@ class SesionGuardada(ModeloAPI):
     duracion_total_minutos: int
     tempo_inicial_bpm: int | None
     ejercicios: list[Ejercicio]
+    resultados: list[ResultadoSesion] = Field(default_factory=list)
 
     model_config = ConfigDict(extra="forbid", json_schema_extra={"examples": [{
         "id": "c1a4a9b0-7d6f-4ef1-9f40-2cc6a70f2e12",

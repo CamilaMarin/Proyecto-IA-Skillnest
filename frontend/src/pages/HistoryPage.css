@@ -1,0 +1,313 @@
+/* ───────────────────────────────────────────
+   Mis sesiones — composición master/detail 2 col
+   ─────────────────────────────────────────── */
+
+.history-page {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ── Encabezado con botón ─────────────────── */
+.history-page__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.history-page__nueva-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  padding: var(--space-3) var(--space-6);
+  background-color: var(--color-accent);
+  color: #0a1a18;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  transition: background-color var(--transition-fast);
+  min-height: 2.75rem;
+  white-space: nowrap;
+}
+
+.history-page__nueva-link:hover {
+  background-color: var(--color-accent-dim);
+  text-decoration: none;
+}
+
+/* ── Estado vacío / error ─────────────────── */
+.history-page__vacio {
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ── Layout dos columnas ──────────────────── */
+.history-page__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .history-page__layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Columna izquierda: lista ─────────────── */
+.history-page__lista-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.history-page__lista-titulo {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  margin: 0;
+  color: var(--color-text);
+}
+
+.history-page__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Fila de sesión — botón de ancho completo */
+.history-page__fila {
+  width: 100%;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-3);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  transition: background-color var(--transition-fast);
+}
+
+.history-page__fila:hover {
+  background-color: var(--color-surface-2);
+}
+
+.history-page__fila--activa {
+  background-color: var(--color-surface-2);
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+.history-page__fila:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+.history-page__fila-fecha {
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+  /* recortar objetivo largo */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-page__fila-meta {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-page__nota {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ── Columna derecha: panel de detalle ────── */
+.history-page__detalle-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5);
+}
+
+.history-page__detalle-card--vacio {
+  align-items: center;
+  justify-content: center;
+  min-height: 12rem;
+}
+
+.history-page__detalle-placeholder {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+.history-page__detalle-objetivo {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin: 0;
+}
+
+/* Meta dl */
+.history-page__detalle-meta-dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.history-page__detalle-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.history-page__detalle-meta-item dt {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.history-page__detalle-meta-item dd {
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  margin: 0;
+}
+
+/* Resultados */
+.history-page__detalle-seccion-titulo {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 var(--space-2);
+}
+
+.history-page__detalle-resultados-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.history-page__detalle-resultado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  align-items: baseline;
+}
+
+.history-page__detalle-resultado-fecha {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.history-page__detalle-resultado-comentario {
+  color: var(--color-text-muted);
+  font-style: italic;
+  width: 100%;
+}
+
+/* Ejercicios */
+.history-page__detalle-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.history-page__detalle-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.history-page__detalle-cabecera {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.history-page__detalle-num {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  flex-shrink: 0;
+}
+
+.history-page__detalle-nombre {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+}
+
+.history-page__detalle-duracion {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-left: auto;
+}
+
+.history-page__detalle-instrucciones {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  padding-left: calc(var(--space-2) + 1.2rem); /* sangría bajo el nombre */
+}
+
+.history-page__tiene-patron {
+  display: inline-block;
+  font-size: 0.7rem;
+  color: var(--color-accent);
+  font-weight: var(--font-weight-medium);
+  margin-left: calc(var(--space-2) + 1.2rem);
+}
+
+/* Acciones */
+.history-page__detalle-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.history-page__detalle-acciones .btn {
+  text-decoration: none;
+}
+
+.history-page__nota-fuentes {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ── Preserva compatibilidad con tests que buscan «Ver sesión» ── */
+/* El botón ya no existe; los tests se actualizarán abajo. */

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="t d">
-  <title id="t">Arquitectura objetivo del MVP de RhythmMentor</title>
-  <desc id="d">Flujo desde la persona usuaria a FastAPI, orquestación, RAG en Chroma y Gemini. SQLite conserva sesiones y autoevaluaciones para adaptar planes; guardado con aprobación. El objetivo final corre en Docker.</desc>
+  <title id="t">Propuesta inicial histórica de arquitectura para RhythmMentor</title>
+  <desc id="d">Diagrama de propuesta inicial, conservado como antecedente. No describe la arquitectura actualmente implementada.</desc>
   <defs>
     <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#476b9b"/></marker>
     <style>
@@ -8,8 +8,8 @@
     </style>
   </defs>
   <rect width="1200" height="720" fill="#fbfcfe"/>
-  <text x="600" y="48" text-anchor="middle" class="title">RhythmMentor · arquitectura objetivo del MVP</text>
-  <text x="600" y="76" text-anchor="middle" class="sub">Flujo de generación con RAG, control humano y persistencia local</text>
+  <text x="600" y="48" text-anchor="middle" class="title">RhythmMentor · propuesta inicial (histórica)</text>
+  <text x="600" y="76" text-anchor="middle" class="sub">Referencia de diseño; ver el diagrama actual para el estado implementado</text>
 
   <rect x="40" y="250" width="160" height="110" rx="14" class="box"/>
   <text x="120" y="285" text-anchor="middle" class="head">Persona</text>

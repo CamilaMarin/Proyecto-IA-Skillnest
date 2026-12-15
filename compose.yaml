@@ -10,9 +10,15 @@ services:
       RHYTHMENTOR_CHAT_MODEL: ${RHYTHMENTOR_CHAT_MODEL:-gemini-3.5-flash-lite}
       RHYTHMENTOR_RAG_MAX_DISTANCE: ${RHYTHMENTOR_RAG_MAX_DISTANCE:-0.55}
       RHYTHMENTOR_DB_PATH: /app/data/sesiones.db
+      RHYTHMENTOR_API_LOG_PATH: /app/logs/solicitudes_api.jsonl
+      RHYTHMENTOR_RAG_LOG_PATH: /app/logs/rag_runtime.jsonl
     volumes:
       - sesiones:/app/data
-      - vectorstore:/app/vectorstore_rhythmmentor
+      - logs:/app/logs
+      # Demo de una sola instancia: el índice Chroma se monta desde el
+      # repositorio para que la generación RAG tenga respaldo sin copiar
+      # 8 MB de índice dentro de la imagen.
+      - ./vectorstore_rhythmmentor:/app/vectorstore_rhythmmentor
     expose:
       - "8000"
     healthcheck:
@@ -20,11 +26,13 @@ services:
         - CMD
         - python
         - -c
-        - "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"
-      interval: 15s
-      timeout: 5s
-      retries: 5
-      start_period: 20s
+        - "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/v1/health', timeout=8)"
+      # El arranque importa langchain/chroma y puede ser lento en frío:
+      # margen amplio antes de declarar el servicio no sano.
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
     restart: unless-stopped
 
   frontend:
@@ -45,4 +53,4 @@ services:
 
 volumes:
   sesiones:
-  vectorstore:
+  logs:

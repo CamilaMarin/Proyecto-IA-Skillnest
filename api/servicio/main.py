@@ -1,6 +1,11 @@
 """Aplicación HTTP de RhythmMentor."""
 
-from fastapi import Body, FastAPI, HTTPException, Path, Query, status
+import logging
+import time
+import uuid
+from datetime import datetime, timezone
+
+from fastapi import Body, FastAPI, HTTPException, Path, Query, Request, status
 
 from .errores import registrar
 from .esquemas import (
@@ -15,7 +20,13 @@ from .esquemas import (
     SolicitudGenerar,
     SolicitudGuardar,
 )
-from .servicios import servicios
+from .servicios import ObjetivoBloqueadoError, servicios
+from src.rhythmmentor.observability.contexto_api import (
+    actualizar_metricas_api,
+    finalizar_contexto_api,
+    iniciar_contexto_api,
+)
+from src.rhythmmentor.observability.registro_api import guardar_evento_api
 
 
 app = FastAPI(
@@ -27,6 +38,59 @@ app = FastAPI(
     openapi_url="/api/openapi.json",
 )
 registrar(app)
+
+
+@app.middleware("http")
+async def registrar_solicitud_api(request: Request, call_next):
+    """Registra una fila por request sin guardar cuerpos ni respuestas."""
+    inicio = time.perf_counter()
+    trace_id = uuid.uuid4().hex
+    contexto, token = iniciar_contexto_api(trace_id)
+    request.state.trace_id = trace_id
+    estado_http = 500
+    tipo_error = None
+    try:
+        respuesta = await call_next(request)
+        estado_http = respuesta.status_code
+        respuesta.headers["X-Trace-ID"] = trace_id
+        return respuesta
+    except Exception as error:
+        tipo_error = type(error).__name__
+        raise
+    finally:
+        ruta = getattr(request.scope.get("route"), "path", None) or "/__unmatched__"
+        generacion = contexto["metricas"].pop("generacion", None)
+        evento = {
+            "tipo": "solicitud_api",
+            "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+            "trace_id": trace_id,
+            "metodo": request.method,
+            "ruta": ruta,
+            "estado_http": estado_http,
+            "resultado": "ok" if estado_http < 400 else "error",
+            "latencia_total_ms": round((time.perf_counter() - inicio) * 1000, 2),
+            "metricas": contexto["metricas"],
+        }
+        if estado_http >= 400:
+            evento["codigo_error"] = (generacion or {}).get("motivo") or f"http_{estado_http}"
+        if tipo_error:
+            evento["tipo_error"] = tipo_error
+        if generacion:
+            evento["generacion"] = generacion
+            for campo in (
+                "pregunta", "motivo", "tiempos_ms", "tiempo_total_ms",
+                "tokens_por_etapa", "tokens_entrada", "tokens_salida",
+                "tokens_total", "tokens_completos", "tarifas",
+                "costo_generacion_estimado_usd", "tipo_error", "etapa_bloqueo",
+            ):
+                if campo in generacion:
+                    evento[campo] = generacion[campo]
+        try:
+            guardar_evento_api(evento)
+        except OSError:
+            logging.getLogger(__name__).exception("No se pudo persistir el registro JSONL de la API.")
+        finally:
+            finalizar_contexto_api(token)
 
 RESPUESTAS_HTTP = {
     404: {"model": ErrorResponse, "description": "El recurso solicitado no existe."},
@@ -53,6 +117,11 @@ EJEMPLO_SOLICITUD_GUARDAR = {
     "respuesta": "Sesión de práctica propuesta.",
     "fuentes": {},
     "progreso_considerado": 0,
+    "limite_tempo_aplicado": False,
+    "tempo_reducido_por_limite": False,
+    "tempo_limite_bpm": None,
+    "tempo_solicitado_bpm": 60,
+    "autoevaluacion_limite": None,
     "confirmacion_usuario": True,
 }
 EJEMPLO_FEEDBACK = {
@@ -71,6 +140,7 @@ EJEMPLO_FEEDBACK = {
     description="Comprueba que el servicio HTTP está respondiendo. No requiere Gemini ni Chroma.",
 )
 def health():
+    actualizar_metricas_api(estado_servicio="disponible")
     return {"estado": "disponible"}
 
 
@@ -92,6 +162,8 @@ def generar_sesion(datos: SolicitudGenerar = Body(
 )):
     try:
         return servicios.generacion().generar(datos.model_dump())
+    except ObjetivoBloqueadoError as error:
+        raise HTTPException(status_code=422, detail="El objetivo contiene instrucciones que no se pueden procesar.") from error
     except RuntimeError as error:
         raise HTTPException(status_code=503, detail="El servicio de generación no está configurado.") from error
     except Exception as error:
@@ -114,6 +186,10 @@ def guardar_sesion(datos: SolicitudGuardar = Body(
         "value": EJEMPLO_SOLICITUD_GUARDAR,
     }}
 )):
+    actualizar_metricas_api(
+        confirmacion_usuario=datos.confirmacion_usuario,
+        cantidad_ejercicios=len(datos.ejercicios),
+    )
     if not datos.confirmacion_usuario:
         raise HTTPException(status_code=400, detail="Se requiere confirmación explícita para guardar.")
     try:
@@ -139,7 +215,12 @@ def guardar_sesion(datos: SolicitudGuardar = Body(
 )
 def listar_sesiones(limit: int = Query(default=20, ge=1, le=100, description="Máximo de sesiones devueltas (1–100).")):
     servicios.preparar_db()
-    return {"sesiones": servicios.sesiones.listar_sesiones()[:limit]}
+    sesiones = servicios.sesiones.listar_sesiones()[:limit]
+    resultados = servicios.progreso.por_sesiones([sesion["id"] for sesion in sesiones])
+    for sesion in sesiones:
+        sesion["resultados"] = resultados.get(sesion["id"], [])
+    actualizar_metricas_api(cantidad_resultados=len(sesiones))
+    return {"sesiones": sesiones}
 
 
 @app.post(
@@ -160,7 +241,12 @@ def registrar_feedback(
 ):
     try:
         servicios.preparar_db()
-        return servicios.progreso.registrar(session_id, **datos.model_dump())
+        resultado = servicios.progreso.registrar(session_id, **datos.model_dump())
+        actualizar_metricas_api(
+            completada=datos.completada,
+            dificultad_percibida=datos.dificultad_percibida,
+        )
+        return resultado
     except KeyError as error:
         raise HTTPException(status_code=404, detail="No existe la sesión indicada.") from error
 
@@ -175,5 +261,7 @@ def registrar_feedback(
 )
 def progreso_reciente(limit: int = Query(default=3, ge=1, le=3, description="Cantidad de registros (1–3).")):
     servicios.preparar_db()
-    return {"registros": servicios.progreso.recientes(limit)}
+    registros = servicios.progreso.recientes(limit)
+    actualizar_metricas_api(cantidad_resultados=len(registros))
+    return {"registros": registros}
 

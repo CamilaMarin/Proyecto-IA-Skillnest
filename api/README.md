@@ -12,7 +12,7 @@ Se reutilizan los módulos de `src/rhythmmentor/` en vez de duplicar su lógica.
 | `GET /api/v1/health` | Healthcheck del servicio. | Sin parámetros ni cuerpo. | `200`, `{ "estado": "disponible" }`. |
 | `POST /api/v1/sessions/generate` | Genera una vista previa con RAG y hasta tres autoevaluaciones recientes. No la guarda. | JSON `SolicitudGenerar`: `nivel` (1–80 caracteres), `objetivo` (3–500), `duracion_total_minutos` (1–240), `tempo_inicial_bpm` opcional (1–300). | `200`, `SesionGenerada` con ejercicios, respuesta, fuentes y progreso considerado. |
 | `POST /api/v1/sessions` | Persiste una sesión aprobada explícitamente. | JSON `SolicitudGuardar`: campos de `SesionGenerada` y `confirmacion_usuario: true`. | `201`, `SesionGuardada` con ID y marcas de tiempo. |
-| `GET /api/v1/sessions?limit=20` | Lista sesiones, de más reciente a más antigua. | `limit` opcional; predeterminado 20, entre 1 y 100. | `200`, `{ "sesiones": [...] }`. |
+| `GET /api/v1/sessions?limit=20` | Lista sesiones, de más reciente a más antigua, con sus resultados de práctica asociados. | `limit` opcional; predeterminado 20, entre 1 y 100. | `200`, `{ "sesiones": [...] }`; cada resultado incluye su fecha de registro (`creado_en`). |
 | `POST /api/v1/sessions/{session_id}/feedback` | Asocia una autoevaluación con una sesión. | `session_id` en la ruta; JSON `Feedback`: `completada`, `dificultad_percibida` (1–5), `comentario` opcional (hasta 2000 caracteres). | `201`, `FeedbackRegistrado`. |
 | `GET /api/v1/progress?limit=3` | Devuelve autoevaluaciones recientes con datos de sesión. | `limit` opcional; predeterminado 3, entre 1 y 3. | `200`, `{ "registros": [...] }`. |
 
@@ -98,6 +98,17 @@ la generación y `503` si falta configurar la clave. Ejemplo `503`:
 {"codigo":"http_503","mensaje":"El servicio de generación no está configurado."}
 ```
 
+La generación también responde `422` si el filtro de seguridad bloquea el
+objetivo; en ese caso no devuelve errores por campo:
+
+```json
+{"codigo":"entrada_invalida","mensaje":"El objetivo contiene instrucciones que no se pueden procesar."}
+```
+El frontend muestra este mensaje de la API en el banner general. La cobertura de
+fuentes se informa por separado: una rutina genérica puede seguir generándose
+cuando el objetivo de práctica no encuentra respaldo en el corpus; la política
+de ese caso está pendiente de decisión en [`docs/TODO.md`](../docs/TODO.md).
+
 #### `POST /api/v1/sessions` — `201`
 
 Solicitud (la sesión suele ser el resultado revisado de `sessions/generate`):
@@ -157,6 +168,14 @@ duraciones no son válidos. La API no guarda una vista previa sin confirmación.
   "objetivo":"calentamiento",
   "duracion_total_minutos":8,
   "tempo_inicial_bpm":60,
+  "resultados":[{
+    "id":"baf3d247-f218-4530-905f-3d0c54a8fca5",
+    "session_id":"c1a4a9b0-7d6f-4ef1-9f40-2cc6a70f2e12",
+    "creado_en":"2026-12-02T12:10:00+00:00",
+    "completada":true,
+    "dificultad_percibida":3,
+    "comentario":"Pude mantener el pulso."
+  }],
   "ejercicios":[{
     "nombre":"Pulso básico",
     "instrucciones":"Tocar negras en el hi-hat siguiendo el metrónomo.",
@@ -256,8 +275,9 @@ ejecutar `python -m api.registrar_pruebas` con la API levantada en
 
 ## Ejecución con Docker Compose
 
-Compose monta Chroma en un volumen nombrado, separado del índice local. Para
-preparar ese volumen, con `.env` configurado con una clave válida de Gemini,
+Compose monta el índice Chroma de `./vectorstore_rhythmmentor` directamente en
+el contenedor, para el demo local de una sola instancia. Para preparar o
+actualizar el índice, con `.env` configurado con una clave válida de Gemini,
 ejecuta desde la raíz:
 
 ```bash

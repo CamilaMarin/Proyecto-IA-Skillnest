@@ -1,0 +1,64 @@
+{
+  "fecha": "2026-12-15",
+  "endpoint": "POST /api/v1/sessions/generate",
+  "modelo": "gemini-3.5-flash-lite",
+  "suite_planeada": 20,
+  "suite_completada": false,
+  "motivo_interrupcion": "El cliente se detuvo después de que la tercera consulta fallara también en su reintento, para evitar seguir consumiendo cuota.",
+  "configuracion": {
+    "API_key": "cargada desde .env; nunca incluida en esta evidencia",
+    "archivo_env_modificado_local": "2026-12-15 13:41",
+    "solicitudes_secuenciales": true,
+    "pausa_entre_consultas_s": 15,
+    "timeout_por_intento_s": 180,
+    "reintentos_externos_por_consulta": 1,
+    "espera_antes_del_reintento_s": 30,
+    "reintentos_internos_sdk": "ChatGoogleGenerativeAI max_retries=6 por defecto; el número realmente ejecutado no aparece en el registro"
+  },
+  "resumen": {
+    "consultas_completadas_por_cliente": 3,
+    "primer_intento_http_200": 0,
+    "consultas_recuperadas_por_reintento_externo": 2,
+    "consultas_que_fallaron_tras_reintento": 1,
+    "consultas_adicionales_iniciadas_cliente_interrumpido": 1,
+    "solicitudes_api_registradas_en_servidor": 7,
+    "primeros_intentos_dentro_de_30s": 0,
+    "costo_estimado_de_respuestas_200_usd": 0.0051851,
+    "nota_costo": "Suma de las dos respuestas HTTP 200, solo tokens de generación; no representa la cuota facturada ni el costo de embeddings."
+  },
+  "consultas": [
+    {
+      "numero": 1,
+      "latencia_total_hasta_respuesta_final_s": 176.453,
+      "intentos": [
+        {"numero": 1, "http": 502, "latencia_s": 72.107, "tipo_error": "GoogleAPIError", "trace_id": "0e7db386843c4bbfb46c451ef882b06b"},
+        {"numero": 2, "http": 200, "latencia_s": 74.346, "tipo_error": null, "tokens_entrada": 1804, "tokens_salida": 996, "costo_estimado_usd": 0.0030312, "trace_id": "992e295d4e2343cdb32f04cd59ac2605"}
+      ]
+    },
+    {
+      "numero": 2,
+      "latencia_total_hasta_respuesta_final_s": 140.061,
+      "intentos": [
+        {"numero": 1, "http": 502, "latencia_s": 56.762, "tipo_error": "GoogleAPIError", "trace_id": "012d50f31ac542d29ceca477ce4982bc"},
+        {"numero": 2, "http": 200, "latencia_s": 53.299, "tipo_error": null, "tokens_entrada": 1688, "tokens_salida": 659, "costo_estimado_usd": 0.0021539, "trace_id": "f832be53625c458b91df8ccca3f7f442"}
+      ]
+    },
+    {
+      "numero": 3,
+      "latencia_total_hasta_respuesta_final_s": 198.478,
+      "intentos": [
+        {"numero": 1, "http": 502, "latencia_s": 88.379, "tipo_error": "GoogleAPIError", "trace_id": "c28aca041dfa48af99bb7436f1b1faa2"},
+        {"numero": 2, "http": 502, "latencia_s": 80.099, "tipo_error": "GoogleAPIError", "trace_id": "17470aae77ab41cbb32f04cd59ac2605"}
+      ]
+    },
+    {
+      "numero": 4,
+      "cliente_recibio_respuesta": false,
+      "nota": "El cliente fue interrumpido; el registro del servidor conserva el HTTP 502 final.",
+      "intentos": [
+        {"numero": 1, "http": 502, "latencia_servidor_s": 65.185, "tipo_error": "GoogleAPIError", "trace_id": "59e176a9c9b744d69451743063d4c77d"}
+      ]
+    }
+  ],
+  "interpretacion": "Los cuatro primeros intentos observados por el servidor terminaron en HTTP 502 GoogleAPIError; dos de las tres consultas completadas se recuperaron al repetir la solicitud. Es compatible con agotamiento o limitación de cuota, especialmente tras el cambio de clave, pero el API expone un 502 genérico y el registro no contiene el código detallado de Google; no puedo confirmar que la cuota sea la causa. La corrida parcial no permite declarar CA-15 aprobado ni evaluar 19/20."
+}

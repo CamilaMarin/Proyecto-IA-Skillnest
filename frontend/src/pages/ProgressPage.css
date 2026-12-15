@@ -1,0 +1,117 @@
+/* ───────────────────────────────────────────
+   Progreso — composición centrada, grilla 3 col
+   ─────────────────────────────────────────── */
+
+.progress-page {
+  /* usa todo el ancho del contenedor principal (.layout__main max-width 72rem) */
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ── Estado vacío ─────────────────────────── */
+.progress-page__vacio {
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* ── Grilla de tarjetas ───────────────────── */
+.progress-page__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+
+@media (max-width: 860px) {
+  .progress-page__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .progress-page__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Tarjeta individual ───────────────────── */
+.progress-page__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+}
+
+.progress-page__fecha {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.progress-page__objetivo {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin: 0;
+  /* Recortar objetivos muy largos después de 2 líneas */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.progress-page__resumen {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ── Escala de dificultad — segmentos ámbar ── */
+.progress-page__dificultad {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.progress-page__barras {
+  display: flex;
+  gap: 4px;
+}
+
+.progress-page__barra {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background-color: var(--color-border);
+  transition: background-color var(--transition-fast);
+}
+
+.progress-page__barra--activa {
+  background-color: var(--color-kick); /* ámbar #d4a832 */
+}
+
+.progress-page__dificultad-texto {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.progress-page__comentario {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  font-style: italic;
+  margin: 0;
+  border-left: 2px solid var(--color-border);
+  padding-left: var(--space-3);
+  margin-top: auto; /* empuja el comentario al fondo de la tarjeta */
+}
+
+/* ── Bloque de adaptación (ancho completo) ── */
+.progress-page__adaptacion {
+  width: 100%;
+}

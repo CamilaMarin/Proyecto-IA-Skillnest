@@ -111,6 +111,12 @@ La suite cubre:
 - Guardado HITL: aprobación, rechazo, timeout y rechazo de planes con duraciones inconsistentes, usando mocks y sin llamar a Gemini.
 - Gate 2 integrado: persistencia e idempotencia de Chroma, recuperación y citas, filtro, abstención, correlación de logs, minimización de trazas, supervisión de prompts y guardado con aprobación/rechazo.
 
+El conjunto inicial para evaluar prompt injection y distinguirlo de objetivos
+musicales legítimos está en
+[`docs/evaluations/security/`](docs/evaluations/security/README.md). La decisión
+de política cuando falta respaldo RAG y la selección de un clasificador siguen
+pendientes en [`docs/TODO.md`](docs/TODO.md).
+
 ## Configurar Gemini para llamadas reales
 
 
@@ -154,7 +160,25 @@ docker compose up --build -d
 - Documentación de la API a través del frontend: <http://localhost:8080/api/docs>
 - Para cambiar el puerto del frontend, define `FRONTEND_PORT` en `.env`.
 
-Compose ejecuta la API desde `api/servicio/` y sirve el frontend estático desde Nginx en otro contenedor. Los volúmenes `sesiones` y `vectorstore` persisten SQLite y Chroma entre reinicios. La clave se inyecta al contenedor de API como variable de entorno; no se copia a la imagen. El backend ya expone los endpoints de salud, generación, guardado, historial, feedback y progreso. El frontend actual sigue siendo una pantalla mínima de estado; la interfaz completa de práctica aún está pendiente.
+Compose ejecuta la API y sirve desde Nginx la aplicación React de práctica, revisión, secuenciador, guardado, historial y progreso. SQLite persiste en el volumen `sesiones`; Chroma se monta desde `./vectorstore_rhythmmentor` para esta demo de una sola instancia. La clave se inyecta al contenedor de API como variable de entorno y no se copia a la imagen. El recorrido end-to-end está documentado en [la evidencia del demo](docs/operations/evidencia_e2e_demo.md). La revisión de accesibilidad, responsive, contraste y recorrido del frontend está completada; el [checklist](docs/gates/gate3/checklist-hitos-entregables.md) registra el cierre de la entrega y [docs/TODO.md](docs/TODO.md) conserva el seguimiento posterior, incluida la ampliación futura de CA-14.
+
+## Demo del flujo actual
+
+Gate 3 se presentó en vivo y se probó el flujo completo. Las corridas del 9 y del 15 de diciembre se conservan en [evidencia E2E](docs/operations/evidencia_e2e_demo.md). El [resumen de cierre S2](docs/gates/gate3/cierre_s2_no_compensables_2026-12-15.md) reúne los no compensables y materiales de defensa. El [informe CA-01 a CA-23](docs/gates/gate3/resultados_ca_2026-12-15.md) recoge los resultados: la entrega se cierra con CA-14 como línea base del corpus indexado (P@3 0,294; R@3 0,659; F1 0,377), bajo el objetivo de 0,70; CA-15 cumplió 20/20 dentro de 30 s. Se ampliará la evaluación cuando se carguen los 500 ejercicios pendientes. Esta vista resume el recorrido de la aplicación; no es una grabación de pantalla:
+
+```mermaid
+flowchart LR
+    A[Docker Compose] --> B[Frontend React servido por Nginx]
+    B --> C[API FastAPI]
+    C --> D[Generación con Gemini y recuperación Chroma]
+    D --> E[Propuesta con fuentes]
+    E --> F[Revisión y confirmación de guardado]
+    F --> G[Feedback de práctica]
+    G --> H[Historial y progreso]
+    D --> I[Abstención si falta respaldo]
+```
+
+No se requiere entregar video y este repositorio no contiene una grabación reciente. Para mostrar interacción real en GitHub, se puede añadir un GIF breve capturado de la versión actual (generación, fuentes, práctica y progreso) en `docs/gates/gate3/evidencias/` y enlazarlo aquí con `![Demo de RhythmMentor](docs/gates/gate3/evidencias/demo-rhythmmentor.gif)`. Una captura de pantalla también sirve para una vista fija; los mockups de diseño no deben presentarse como evidencia del comportamiento implementado.
 
 Para ejecutar el registro de pruebas contra la API servida a través del frontend:
 
@@ -163,6 +187,21 @@ python -m api.registrar_pruebas http://localhost:8080
 ```
 
 El reporte se guarda en `api/docs/registro_pruebas.md`. Los casos de generación llaman a Gemini y pueden consumir cuota. Si configuraste otro `FRONTEND_PORT`, usa ese puerto en la URL.
+
+## Qué puedes hacer en el frontend
+
+- Generar una propuesta de práctica indicando nivel, objetivo, duración y tempo inicial.
+- Revisar los ejercicios, las notas del mentor y las fuentes disponibles; si el corpus no respalda la respuesta, la interfaz muestra la abstención.
+- Practicar patrones en la cuadrícula rítmica, reproducirlos y ajustar el tempo localmente.
+- Confirmar explícitamente el guardado de una sesión.
+- Consultar y repetir sesiones guardadas, y registrar después cómo fue la práctica.
+- Revisar el historial de autoevaluaciones y la regla que puede adaptar el tempo de una sesión nueva.
+
+## Desarrollo del frontend con Kiro
+
+Kiro se utilizó como apoyo para convertir el alcance del frontend —varias pantallas, estados y flujos conectados con la API— en trabajo incremental y revisable. Las decisiones y límites del producto están en `.kiro/steering/`; los requisitos, las pantallas y el plan de tareas están en `.kiro/specs/frontend/`. Mantener estos archivos en el repositorio permitió darle a Kiro contexto persistente y acotado, en vez de depender de un único prompt extenso, y revisar el avance contra criterios concretos.
+
+Kiro apoya la implementación, pero no reemplaza los contratos de FastAPI/OpenAPI, las pruebas ni la revisión del código. Esos artefactos del repositorio siguen siendo la referencia para confirmar el comportamiento real.
 
 ## Ejecutar los programas
 
@@ -181,7 +220,7 @@ python -m src.rhythmmentor.rag.servicio_rag "¿Cuál es el estado actual de la i
 
 El servicio genera embeddings con Gemini, busca en `rhythmmentor_rag`, filtra documentos sospechosos o fuera de alcance, y solo genera respuesta si la distancia de los resultados queda dentro del máximo configurado. Chroma ordena por distancia L2: un valor menor indica mayor similitud. El umbral inicial (`0.55`) se calibró con las consultas respaldadas de la evaluación y una consulta real sobre MIDI; sigue siendo provisional. Las distancias de consultas personales sin respaldo se solapan con algunas consultas respaldadas, por lo que el umbral se combina con una regla que abstiene cuando se solicitan historial o desempeño personal. Esa regla de intención también es inicial y debe ampliarse con más casos. Las solicitudes personales se abstienen porque el servicio no consulta datos de práctica de una persona.
 
-El servicio exige citas numéricas vinculadas a fuentes recuperadas. Si no obtiene contexto suficiente, una consulta pide datos personales que no están conectados, o la respuesta omite o inventa una cita, devuelve una abstención segura. El log `rag_logs_rhythmmentor.jsonl` guarda fecha, ID de traza, conteos, códigos de resultado e ID/huella de la versión de prompt; no incluye la consulta, los documentos, el texto del prompt ni la respuesta. Ajustes opcionales: `RHYTHMENTOR_CHAT_MODEL` y `RHYTHMENTOR_RAG_MAX_DISTANCE` en `.env`.
+El servicio exige citas numéricas vinculadas a fuentes recuperadas. Si no obtiene contexto suficiente, una consulta pide datos personales que no están conectados, o la respuesta omite o inventa una cita, devuelve una abstención segura. En Compose, cada solicitud HTTP se registra en `solicitudes_api.jsonl` dentro del volumen persistente `logs`; las solicitudes de generación incluyen nivel/objetivo, latencias, tokens/costo disponibles y el motivo explícito si se bloquean por prompt injection. Los eventos RAG quedan en otro JSONL del mismo volumen y comparten el `trace_id`; no guardan la pregunta, documentos ni respuesta. El costo no incluye embeddings, según el alcance indicado para esta entrega. Consulta [Observabilidad de Gate 3](docs/operations/observabilidad_gate3.md) para ver campos, acceso y exportación. Ajustes opcionales: `RHYTHMENTOR_CHAT_MODEL` y `RHYTHMENTOR_RAG_MAX_DISTANCE` en `.env`.
 
 ### Diseñar una sesión de práctica con LangChain
 

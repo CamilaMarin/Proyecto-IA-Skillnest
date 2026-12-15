@@ -1,0 +1,236 @@
+.pattern-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+
+  /*
+   * container-type se declara aquí, en el padre, para que las reglas
+   * @container puedan apuntar a .pattern-grid__scroll-wrapper como
+   * descendiente. Un elemento no puede consultarse a sí mismo: si
+   * container-type estuviera en scroll-wrapper, las reglas @container
+   * que intentan cambiar variables en ese mismo elemento no tendrían
+   * efecto (el navegador las ignora silenciosamente).
+   */
+  container-type: inline-size;
+  container-name: patron-grid;
+}
+
+.pattern-grid__vacio {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-style: italic;
+  padding: var(--space-3) 0;
+}
+
+/* Leyenda */
+.pattern-grid__leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.pattern-grid__leyenda-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.pattern-grid__leyenda-simbolo {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Scroll wrapper: descendiente directo de .pattern-grid.
+   Las variables CSS se definen aquí; las reglas @container
+   (declaradas debajo) las sobreescriben según el ancho de
+   .pattern-grid, que actúa como contenedor padre.
+
+   Geometría del grid inner con 1 rem = 16 px:
+     fijos = pg-label-width + pg-label-gap + 3×pg-group-gap
+           = 56 + 8 + 18 = 82 px   (a 2 rem)
+     column-gap entre las 21 columnas = 20 × pg-cell-gap
+     celdas = 16 × pg-cell-size
+
+   Mínimo de wrapper para evitar scroll:
+     2.00 rem → 82 + 60 + 16×32 = 654 px
+     1.75 rem → 78 + 60 + 16×28 = 586 px  (≈590 con gaps ajustados)
+     1.50 rem → 74 + 56 + 16×24 = 514 px  (≈526 con gaps ajustados)
+     1.25 rem → 70 + 48 + 16×20 = 438 px  (≈462 con gaps ajustados)
+     1.10 rem → 66 + 44 + 16×17.6 ≈ 392 px
+   ──────────────────────────────────────────────────────────── */
+.pattern-grid__scroll-wrapper {
+  --pg-cell-size:   2rem;
+  --pg-label-width: 3.5rem;
+  --pg-label-gap:   var(--space-2); /* 0.5rem = 8px */
+  --pg-cell-gap:    3px;
+  --pg-group-gap:   6px;
+
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px; /* espacio para el outline del paso activo */
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* ── Escalones por ancho del contenedor padre (.pattern-grid) ──
+   Las reglas @container apuntan a .pattern-grid__scroll-wrapper
+   como descendiente del contenedor «patron-grid».
+
+   El breakpoint de cada escalón es el ancho mínimo necesario para
+   los 16 pasos al tamaño MAYOR: cuando el contenedor cae por debajo
+   de ese umbral, se reduce al tamaño siguiente.
+   ──────────────────────────────────────────────────────────── */
+
+/* < 654px: 2rem ya no cabe → bajar a 1.75rem */
+@container patron-grid (max-width: 653px) {
+  .pattern-grid__scroll-wrapper {
+    --pg-cell-size:   1.75rem;
+    --pg-label-width: 3.25rem;
+    --pg-group-gap:   5px;
+  }
+}
+
+/* < 590px: 1.75rem ya no cabe → bajar a 1.5rem */
+@container patron-grid (max-width: 589px) {
+  .pattern-grid__scroll-wrapper {
+    --pg-cell-size:   1.5rem;
+    --pg-label-width: 3rem;
+    --pg-group-gap:   5px;
+  }
+}
+
+/* < 526px: 1.5rem ya no cabe → bajar a 1.25rem */
+@container patron-grid (max-width: 525px) {
+  .pattern-grid__scroll-wrapper {
+    --pg-cell-size:   1.25rem;
+    --pg-label-width: 2.75rem;
+    --pg-cell-gap:    2px;
+    --pg-group-gap:   4px;
+  }
+}
+
+/* < 462px: 1.25rem ya no cabe → bajar a 1.1rem (mínimo legible) */
+@container patron-grid (max-width: 461px) {
+  .pattern-grid__scroll-wrapper {
+    --pg-cell-size:   1.1rem;
+    --pg-label-width: 2.5rem;
+    --pg-cell-gap:    2px;
+    --pg-group-gap:   3px;
+  }
+}
+
+/* Por debajo de ~392px el scroll interno es el comportamiento correcto;
+   no reducir más para mantener legibilidad de símbolos y etiquetas. */
+
+
+/* ─────────────────────────────────────────────────────────────
+   Grid unificado: cuenta rítmica y pistas en el mismo CSS grid
+   para garantizar alineación exacta celda-por-celda.
+   ──────────────────────────────────────────────────────────── */
+.pattern-grid__inner {
+  display: grid;
+  grid-template-columns:
+    var(--pg-label-width)
+    var(--pg-label-gap)
+    repeat(4, var(--pg-cell-size))
+    var(--pg-group-gap)
+    repeat(4, var(--pg-cell-size))
+    var(--pg-group-gap)
+    repeat(4, var(--pg-cell-size))
+    var(--pg-group-gap)
+    repeat(4, var(--pg-cell-size));
+  column-gap: var(--pg-cell-gap);
+  row-gap: var(--space-2);
+  align-items: center;
+}
+
+/* ── Fila de cuenta ── */
+.pattern-grid__count-row    { display: contents; }
+.pattern-grid__count-spacer { grid-column: 1 / 3; }
+.pattern-grid__count-sep    { /* separador de grupo, columna vacía */ }
+
+.pattern-grid__count-label {
+  text-align: center;
+  font-size: 0.65rem;
+  color: var(--color-text-muted);
+  line-height: 1;
+  opacity: 0.6;
+  user-select: none;
+}
+
+.pattern-grid__count-label--beat {
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold);
+  opacity: 1;
+}
+
+/* ── Filas de pistas ── */
+.pattern-grid__track       { display: contents; }
+.pattern-grid__track-sep   { /* separador de grupo, columna vacía */ }
+
+.pattern-grid__track-label {
+  grid-column: 1 / 3;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  align-self: center;
+}
+
+/* ── Celdas ── */
+.pattern-grid__cell {
+  width: var(--pg-cell-size);
+  height: var(--pg-cell-size);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  transition: background-color var(--transition-fast);
+}
+
+.pattern-grid__cell--inactivo {
+  background-color: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+}
+
+.pattern-grid__cell--hihat {
+  background-color: rgba(94, 200, 200, 0.2);
+  border: 1px solid var(--color-hihat);
+  color: var(--color-hihat);
+}
+
+.pattern-grid__cell--snare {
+  background-color: rgba(224, 112, 112, 0.2);
+  border: 1px solid var(--color-snare);
+  color: var(--color-snare);
+}
+
+.pattern-grid__cell--kick {
+  background-color: rgba(212, 168, 50, 0.2);
+  border: 1px solid var(--color-kick);
+  color: var(--color-kick);
+}
+
+.pattern-grid__cell--desconocido {
+  background-color: rgba(138, 154, 176, 0.2);
+  border: 1px solid var(--color-text-muted);
+  color: var(--color-text-muted);
+}
+
+.pattern-grid__cell--cursor {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+  z-index: 1;
+}
+
+.pattern-grid__simbolo {
+  line-height: 1;
+  pointer-events: none;
+}

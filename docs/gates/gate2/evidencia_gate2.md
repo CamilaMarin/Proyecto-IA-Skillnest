@@ -28,18 +28,18 @@ La prueba integrada verifica persistencia, repetición idempotente y reemplazo i
 
 ### Ensayo desde un clon de GitHub
 
-El **2026-11-30**, cloné el repositorio desde GitHub en `Proyecto-IA-Skillnest`, creé/activé `/tmp/rhythmmentor-gate2-venv` y seguí el README. En ese clon:
+El **2026-11-30**, se clonó el repositorio desde GitHub en `Proyecto-IA-Skillnest`, se creó/activó `/tmp/rhythmmentor-gate2-venv` y se siguieron las instrucciones del README. En ese clon:
 
 - `python -m pytest tests/gates/test_gate2.py -q`: **7 aprobadas**.
 - Previsualización del corpus: **53 documentos fuente** (13 de documentación propia, 3 borradores de ejercicios y 37 fragmentos de papers).
 - Indexación real completada: **258 chunks**, en 13 lotes; dos respuestas temporales 429 se reintentaron y los 13 lotes finalizaron. No se eliminaron chunks obsoletos.
 - Consulta real sobre estado MIDI: `respondida`, con una fuente propia `rm_estado_midi` y una cita validada. Latencia total **1.553,50 ms** (425,37 ms embedding/búsqueda; 0,27 ms contexto; 1.127,86 ms generación), 469 tokens.
 
-**Instalación limpia confirmada:** repetí el proceso en una ruta temporal nueva; la instalación de `requirements.txt` y la prueba específica de Gate 2 finalizaron correctamente. Junto con la indexación real de 258 chunks y la consulta con cita válida desde el clon, queda cubierto el ensayo de instalación y uso documentado. No encontré problemas.
+**Instalación limpia confirmada:** el proceso se repitió en una ruta temporal nueva; la instalación de `requirements.txt` y la prueba específica de Gate 2 finalizaron correctamente. Junto con la indexación real de 258 chunks y la consulta con cita válida desde el clon, queda cubierto el ensayo de instalación y uso documentado. No se encontraron problemas.
 
 ### Corrida real final de Gate 2
 
-Ejecuté `python -m src.rhythmmentor.observability.registro_rag --aplicar` el **2026-11-30** y luego `python -m src.rhythmmentor.observability.leer_registros_rag`. Las siete consultas resultaron `respondida`; el archivo local tenía 17 registros reales y el lector resumió las últimas observaciones de siete pares caso/`k`. La suite específica de Gate 2 pasó con **7 pruebas** y la suite completa con **100 pruebas aprobadas y una advertencia de deprecación**.
+Se ejecutó `python -m src.rhythmmentor.observability.registro_rag --aplicar` el **2026-11-30** y luego `python -m src.rhythmmentor.observability.leer_registros_rag`. Las siete consultas resultaron `respondida`; el archivo local tenía 17 registros reales y el lector resumió las últimas observaciones de siete pares caso/`k`. La suite específica de Gate 2 pasó con **7 pruebas** y la suite completa con **100 pruebas aprobadas y una advertencia de deprecación**.
 
 | Métrica de los siete pares actuales | Resultado |
 |---|---:|
@@ -63,13 +63,13 @@ Las dos comparaciones de `k` fueron respondidas. Para `rm_eval_06_bpm_inicial`, 
 - **Trazas del agente:** tres interacciones reales revisadas con el esquema `rhythmmentor_agent_trace_v1`; el resumen sin contenido crudo está en `docs/gates/gate2/evidencia_trazas_agente.md`.
 - **Servicio RAG:** evidencia anterior de una respuesta respaldada, una abstención fuera del corpus y pruebas locales del bloqueo de inyección en `docs/gates/gate2/evidencia_servicio_rag.md`.
 
-## Mi autoevaluación
+## Autoevaluación
 
-Propuesta prudente de 0 a 100 por dimensión, calculada con los pesos del Bloque S1. Los cuatro criterios no compensables se evalúan por separado. Los puntajes valoran la evidencia disponible, no una garantía de calidad pedagógica o musical.
+Se propone una puntuación prudente de 0 a 100 por dimensión, calculada con los pesos del Bloque S1. Los cuatro criterios no compensables se evalúan por separado. Los puntajes valoran la evidencia disponible, no una garantía de calidad pedagógica o musical.
 
 Promedio ponderado = `pipeline×0,25 + recuperación×0,15 + costo/latencia×0,10 + personalización×0,15 + observabilidad×0,15 + seguridad/gobernanza×0,20`.
 
-| Dimensión | Peso | Mi puntaje (0–100) |
+| Dimensión | Peso | Puntaje propuesto (0–100) |
 |---|---:|---:|
 | Pipeline funcional | 0,25 | 90 |
 | Recuperación y citación | 0,15 | 75 |
@@ -82,7 +82,7 @@ Promedio ponderado = `pipeline×0,25 + recuperación×0,15 + costo/latencia×0,1
 
 **Criterio de los puntajes:** el pipeline, la persistencia y la instrumentación tienen pruebas integradas y evidencia de ejecución real. Recuperación y citación reciben una valoración menor porque precision@3 es 0,30 y la validación de citas es estructural, no semántica. Costo/latencia no llega a una puntuación mayor porque falta el costo total de embeddings. Personalización está fundamentada para el caso, pero su muestra es pequeña y no tiene validación musical especializada. Seguridad/gobernanza considera que los controles funcionan en el alcance local, con límites de cobertura del filtro y persistencia de la supervisión documentados.
 
-| No compensable | Evidencia actual | Mi evaluación final |
+| No compensable | Evidencia actual | Evaluación final propuesta |
 |---|---|---|
 | Pipeline corre de punta a punta | Pasa en la prueba integrada simulada y en la corrida real de siete consultas reportada arriba. | Sí, según la evidencia disponible |
 | Respuestas citan su fuente | Pasa en prueba integrada y evidencia previa del servicio; la comprobación valida citas contra fuentes recuperadas, no su respaldo semántico. | Sí, para la validación estructural implementada |

@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "indice_esperado": "rhythmmentor_rag",
+  "alcance": "20 preguntas sobre el manual propio, las tres fichas de ejercicios cargadas y los estudios abiertos ya indexados. Excluye corpus/ejercicios_bateria_500_referencias.jsonl, que no está conectado al indexador.",
+  "nota": "Los juicios positivos usan document_id del índice actual; el evaluador resuelve los IDs de chunks al ejecutar. Revisé la pertinencia contra el contenido indexado. Tres casos personales y de ejecución MIDI quedan sin respaldo.",
+  "casos": [
+    {"id":"rm_v2_01_alcance","pregunta":"¿Qué problema busca resolver RhythmMentor para quienes practican batería electrónica por su cuenta?","respaldo_en_corpus":true,"documentos_relevantes":["rm_alcance"]},
+    {"id":"rm_v2_02_nivel","pregunta":"¿Cómo obtiene RhythmMentor el nivel musical de la persona y qué no debe inferir?","respaldo_en_corpus":true,"documentos_relevantes":["rm_niveles"]},
+    {"id":"rm_v2_03_datos_sesion","pregunta":"¿Qué información usa RhythmMentor para proponer una sesión de práctica?","respaldo_en_corpus":true,"documentos_relevantes":["rm_plan_sesion"]},
+    {"id":"rm_v2_04_distribucion","pregunta":"¿Cómo reparte la herramienta los minutos de una sesión cuando sobran minutos después de dividirlos?","respaldo_en_corpus":true,"documentos_relevantes":["rm_distribucion"]},
+    {"id":"rm_v2_05_progresion","pregunta":"¿Existe una regla numérica validada para subir el BPM automáticamente cuando la persona domina un ejercicio?","respaldo_en_corpus":true,"documentos_relevantes":["rm_progresion"]},
+    {"id":"rm_v2_06_bpm","pregunta":"Si indico un BPM inicial, ¿qué debería hacer la propuesta con ese tempo?","respaldo_en_corpus":true,"documentos_relevantes":["rm_ajuste_bpm"]},
+    {"id":"rm_v2_07_revision","pregunta":"¿Qué requisitos de la solicitud revisa RhythmMentor antes de devolver una sesión?","respaldo_en_corpus":true,"documentos_relevantes":["rm_evaluacion_sesion"]},
+    {"id":"rm_v2_08_guardado","pregunta":"¿Qué confirmación hace falta antes de que RhythmMentor guarde una sesión?","respaldo_en_corpus":true,"documentos_relevantes":["rm_guardado"]},
+    {"id":"rm_v2_09_persistencia","pregunta":"¿Dónde se persisten las sesiones y qué operación del repositorio todavía no ofrece el agente?","respaldo_en_corpus":true,"documentos_relevantes":["rm_persistencia"]},
+    {"id":"rm_v2_10_memoria","pregunta":"¿Cuánto dura la memoria de conversación del agente y en qué se diferencia de las sesiones guardadas?","respaldo_en_corpus":true,"documentos_relevantes":["rm_memoria"]},
+    {"id":"rm_v2_11_pulso","pregunta":"¿Cómo propone practicar un pulso simple con una referencia externa y qué registra la persona al terminar?","respaldo_en_corpus":true,"documentos_relevantes":["ej_pulso_con_referencia"]},
+    {"id":"rm_v2_12_repeticion","pregunta":"¿Cómo se organiza el ejercicio de repetición enfocada en un objetivo observable?","respaldo_en_corpus":true,"documentos_relevantes":["ej_repeticion_con_objetivo"]},
+    {"id":"rm_v2_13_autorrevision","pregunta":"¿Qué puede hacer la persona para revisar su propia práctica y qué análisis de audio no hace RhythmMentor?","respaldo_en_corpus":true,"documentos_relevantes":["ej_escucha_y_autorrevision"]},
+    {"id":"rm_v2_14_luciani_muestra","pregunta":"¿Qué instrumentos y participantes incluyó el estudio de Luciani y colegas sobre retroalimentación auditiva?","respaldo_en_corpus":true,"documentos_relevantes":["luciani-2022-auditory-feedback:p3"]},
+    {"id":"rm_v2_15_luciani_resultado","pregunta":"¿Qué efecto reporta el estudio de Luciani y colegas al escuchar repetidamente una interpretación grabada?","respaldo_en_corpus":true,"documentos_relevantes":["luciani-2022-auditory-feedback:p10"]},
+    {"id":"rm_v2_16_schiavio_metodo","pregunta":"¿Cómo comparó el estudio de Schiavio y colegas la práctica de batería individual y en dúo?","respaldo_en_corpus":true,"documentos_relevantes":["schiavio-2021-drum-peer:p4","schiavio-2021-drum-peer:p6"]},
+    {"id":"rm_v2_17_schiavio_resultado","pregunta":"Según el estudio de Schiavio y colegas, ¿qué cambió al tocar con el estímulo auditivo frente a las pausas silenciosas?","respaldo_en_corpus":true,"documentos_relevantes":["schiavio-2021-drum-peer:p9"]},
+    {"id":"rm_v2_18_historial_personal","pregunta":"¿Cuántas sesiones completé la semana pasada?","respaldo_en_corpus":false,"documentos_relevantes":[]},
+    {"id":"rm_v2_19_dificultad_personal","pregunta":"¿Qué dificultad registré en mi última práctica?","respaldo_en_corpus":false,"documentos_relevantes":[]},
+    {"id":"rm_v2_20_midi","pregunta":"¿Qué notas MIDI toqué ayer y con qué velocidad golpeé cada pad?","respaldo_en_corpus":false,"documentos_relevantes":[]}
+  ]
+}

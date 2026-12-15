@@ -1,0 +1,12 @@
+/* ExerciseCard wraps PatternGrid; needs min-width: 0 to allow shrinking */
+.exercise-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  transition: border-color var(--transition-fast);
+  min-width: 0; /* allow card to shrink below content min-width */
+}
+
+.exercise-card--activo {
+  border-color: var(--color-accent);
+}

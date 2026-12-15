@@ -1,0 +1,53 @@
+.transport {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background-color: var(--color-surface-2);
+  border-radius: var(--radius-md);
+  min-width: 0;
+}
+
+.transport--unavailable {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-style: italic;
+}
+
+.transport__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.transport__play-btn {
+  min-width: 8rem;
+}
+
+.transport__bpm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1;
+  min-width: 8rem;
+  max-width: 100%;
+}
+
+.transport__bpm-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.transport__slider {
+  width: 100%;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+  height: 4px;
+}
+
+.transport__status {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
