@@ -36,8 +36,8 @@ def f1_score(precision: float, recall: float | None) -> float | None:
     return 2 * precision * recall / (precision + recall)
 
 
-def cargar_casos() -> list[dict]:
-    casos = json.loads(RUTA_CASOS.read_text(encoding="utf-8"))["casos"]
+def cargar_casos(ruta: Path = RUTA_CASOS) -> list[dict]:
+    casos = json.loads(ruta.read_text(encoding="utf-8"))["casos"]
     if len(casos) < 13:
         raise ValueError("El conjunto debe incluir al menos 10 casos con respaldo y 3 sin respaldo.")
     ids = set()
@@ -45,7 +45,7 @@ def cargar_casos() -> list[dict]:
         if caso["id"] in ids:
             raise ValueError(f"ID de caso duplicado: {caso['id']}")
         ids.add(caso["id"])
-        tiene_respaldo = bool(caso["ids_relevantes"])
+        tiene_respaldo = bool(caso.get("documentos_relevantes", caso.get("ids_relevantes", [])))
         if tiene_respaldo != caso["respaldo_en_corpus"]:
             raise ValueError(f"Los IDs relevantes no concuerdan con el respaldo de {caso['id']}.")
     if sum(caso["respaldo_en_corpus"] for caso in casos) < 10:
@@ -53,6 +53,30 @@ def cargar_casos() -> list[dict]:
     if sum(not caso["respaldo_en_corpus"] for caso in casos) < 3:
         raise ValueError("Se requieren al menos 3 casos sin respaldo.")
     return casos
+
+
+def resolver_ids_relevantes(vectorstore, casos: list[dict]) -> list[dict]:
+    """Resuelve IDs estables de chunks desde document_id anotados en la suite."""
+    ids_indice = vectorstore.get(include=["metadatas"])
+    por_documento: dict[str, list[str]] = {}
+    for identificador, metadata in zip(ids_indice["ids"], ids_indice["metadatas"]):
+        por_documento.setdefault(metadata.get("document_id", ""), []).append(identificador)
+
+    resueltos = []
+    for caso in casos:
+        documentos = caso.get("documentos_relevantes")
+        if documentos is None:
+            resueltos.append(caso)
+            continue
+        faltantes = set(documentos) - set(por_documento)
+        if faltantes:
+            raise ValueError(f"Documentos relevantes ausentes del índice para {caso['id']}: {sorted(faltantes)}")
+        resueltos.append({**caso, "ids_relevantes": [
+            identificador
+            for documento in documentos
+            for identificador in por_documento[documento]
+        ]})
+    return resueltos
 
 
 def evaluar(vectorstore, embeddings, casos: list[dict], valores_k: list[int]) -> dict:
@@ -115,11 +139,13 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Evalúa recuperación de RhythmMentor por IDs de chunks.")
     parser.add_argument("--aplicar", action="store_true", help="Llama a Gemini para incrustar las consultas.")
     parser.add_argument("--k", nargs="+", type=int, default=[3, 5, 10])
+    parser.add_argument("--casos", type=Path, default=RUTA_CASOS, help="Suite JSON de consultas; permite conservar la suite anterior.")
+    parser.add_argument("--salida", type=Path, default=RUTA_REPORTE, help="Ruta del reporte JSON; permite conservar reportes anteriores.")
     args = parser.parse_args()
     if not args.k or any(k <= 0 for k in args.k):
         raise SystemExit("Todos los valores de --k deben ser mayores que cero.")
     valores_k = sorted(set(args.k))
-    casos = cargar_casos()
+    casos = cargar_casos(args.casos)
     print(f"Casos: {len(casos)} ({sum(c['respaldo_en_corpus'] for c in casos)} con respaldo; {sum(not c['respaldo_en_corpus'] for c in casos)} sin respaldo).")
     print(f"k: {valores_k}")
     if not args.aplicar:
@@ -137,15 +163,16 @@ def main() -> int:
         persist_directory=str(DIRECTORIO_VECTORSTORE),
     )
     ids_indice = set(vectorstore.get(include=["metadatas"])["ids"])
-    faltantes = {ident for caso in casos for ident in caso["ids_relevantes"]} - ids_indice
+    casos = resolver_ids_relevantes(vectorstore, casos)
+    faltantes = {ident for caso in casos for ident in caso.get("ids_relevantes", [])} - ids_indice
     if faltantes:
         raise SystemExit(f"Hay {len(faltantes)} IDs relevantes ausentes del índice; actualiza casos o reindexa.")
     reporte = evaluar(vectorstore, embeddings, casos, valores_k)
-    RUTA_REPORTE.parent.mkdir(parents=True, exist_ok=True)
-    RUTA_REPORTE.write_text(json.dumps(reporte, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    args.salida.parent.mkdir(parents=True, exist_ok=True)
+    args.salida.write_text(json.dumps(reporte, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for k, metricas in reporte["resumen"].items():
         print(f"k={k}: P={metricas['precision_at_k_promedio']:.3f} R={metricas['recall_at_k_promedio']:.3f} F1={metricas['f1_promedio']:.3f}; sin respaldo=n/a ({metricas['casos_sin_respaldo_n_a']}).")
-    print(f"Reporte: {RUTA_REPORTE}")
+    print(f"Reporte: {args.salida}")
     return 0
 
 

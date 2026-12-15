@@ -1,0 +1,2060 @@
+{
+  "fecha_utc": "2026-12-15T16:53:53.300870+00:00",
+  "indice": "rhythmmentor_rag",
+  "modelo_embeddings": "models/gemini-embedding-001",
+  "metrica": "precision@k, recall@k y F1 por IDs estables; casos sin respaldo se reportan como n/a",
+  "valores_k": [
+    3,
+    5,
+    10
+  ],
+  "resumen": {
+    "3": {
+      "casos_con_respaldo": 17,
+      "precision_at_k_promedio": 0.29411764705882354,
+      "recall_at_k_promedio": 0.6593137254901961,
+      "f1_promedio": 0.3773618538324421,
+      "casos_sin_respaldo_n_a": 3
+    },
+    "5": {
+      "casos_con_respaldo": 17,
+      "precision_at_k_promedio": 0.21176470588235294,
+      "recall_at_k_promedio": 0.7034313725490197,
+      "f1_promedio": 0.2945739381725541,
+      "casos_sin_respaldo_n_a": 3
+    },
+    "10": {
+      "casos_con_respaldo": 17,
+      "precision_at_k_promedio": 0.1411764705882353,
+      "recall_at_k_promedio": 0.767156862745098,
+      "f1_promedio": 0.21152703505644682,
+      "casos_sin_respaldo_n_a": 3
+    }
+  },
+  "casos": [
+    {
+      "id": "rm_v2_01_alcance",
+      "pregunta": "¿Qué problema busca resolver RhythmMentor para quienes practican batería electrónica por su cuenta?",
+      "respaldo_en_corpus": true,
+      "documentos_relevantes": [
+        "rm_alcance"
+      ],
+      "ids_relevantes": [
+        "d48f3138a3a9a9fe78f257cbfed91c65845b3855235453971976a6af8e3c4f21"
+      ],
+      "resultados_por_k": {
+        "3": {
+          "ids_recuperados": [
+            "d48f3138a3a9a9fe78f257cbfed91c65845b3855235453971976a6af8e3c4f21",
+            "3cb13a52f6b6937db4a0583dd3680f748babdb43e3cdfc281a3dfceee2fe2765",
+            "9e99d663b7473b059713a9a37db14c02dff7d60430658188f91b822fd2a83718"
+          ],
+          "documentos_recuperados": [
+            "rm_alcance",
+            "ej_escucha_y_autorrevision",
+            "ej_pulso_con_referencia"
+          ],
+          "distancias_l2": [
+            0.22969622910022736,
+            0.30475208163261414,
+            0.31356605887413025
+          ],
+          "precision_at_k": 0.3333333333333333,
+          "recall_at_k": 1.0,
+          "f1": 0.5
+        },
+        "5": {
+          "ids_recuperados": [
+            "d48f3138a3a9a9fe78f257cbfed91c65845b3855235453971976a6af8e3c4f21",
+            "3cb13a52f6b6937db4a0583dd3680f748babdb43e3cdfc281a3dfceee2fe2765",
+            "9e99d663b7473b059713a9a37db14c02dff7d60430658188f91b822fd2a83718",
+            "c98cc2503c92bf616e6324ef126179a91172d5fefb36010f38759fcfe87837fe",
+            "1f3a5d3af5ef44c51c433b42f0bb83bb7df55337e81f23fb405b784027b69b08"
+          ],
+          "documentos_recuperados": [
+            "rm_alcance",
+            "ej_escucha_y_autorrevision",
+            "ej_pulso_con_referencia",
+            "rm_limites_prototipo",
+            "rm_niveles"
+          ],
+          "distancias_l2": [
+            0.22969622910022736,
+            0.30475208163261414,
+            0.31356605887413025,
+            0.3575882017612457,
+            0.369086354970932
+          ],
+          "precision_at_k": 0.2,
+          "recall_at_k": 1.0,
+          "f1": 0.33333333333333337
+        },
+        "10": {
+          "ids_recuperados": [
+            "d48f3138a3a9a9fe78f257cbfed91c65845b3855235453971976a6af8e3c4f21",
+            "3cb13a52f6b6937db4a0583dd3680f748babdb43e3cdfc281a3dfceee2fe2765",
+            "9e99d663b7473b059713a9a37db14c02dff7d60430658188f91b822fd2a83718",
+            "c98cc2503c92bf616e6324ef126179a91172d5fefb36010f38759fcfe87837fe",
+            "1f3a5d3af5ef44c51c433b42f0bb83bb7df55337e81f23fb405b784027b69b08",
+            "26a58d6416a35e4e69beede60044867b36b3ee6a7967cb1ba661d2438d1362b4",
+            "e61cb572cdd68451343bdf1f10b1ab76de3f00cc97c4b8b1930acf74e604f048",
+            "37ee6a2c1031c63d5e4e1448ff4723223e29c8750bf5b35d2734e73337aed673",
+            "5661d0b1e07d6fa1d2ddc9da98167c01c12317107093b9726655ad9e95ac8cc0",
+            "9356cd08679f34d59c85a3e8357e5561bce4f7cadd27dd1d9525f58462a590fa"
+          ],
+          "documentos_recuperados": [
+            "rm_alcance",
+            "ej_escucha_y_autorrevision",
+            "ej_pulso_con_referencia",
+            "rm_limites_prototipo",
+            "rm_niveles",
+            "ej_pulso_con_referencia",
+            "ej_repeticion_con_objetivo",
+            "rm_estado_midi",
+            "rm_progresion",
+            "rm_plan_sesion"
+          ],
+          "distancias_l2": [
+            0.22969622910022736,
+            0.30475208163261414,
+            0.31356605887413025,
+            0.3575882017612457,
+            0.369086354970932,
+            0.37280434370040894,
+            0.38789886236190796,
+            0.40863656997680664,
+            0.41209474205970764,
+            0.4303159713745117
+          ],
+          "precision_at_k": 0.1,
+          "recall_at_k": 1.0,
+          "f1": 0.18181818181818182
+        }
+      }
+    },
+    {
+      "id": "rm_v2_02_nivel",
+      "pregunta": "¿Cómo obtiene RhythmMentor el nivel musical de la persona y qué no debe inferir?",
+      "respaldo_en_corpus": true,
+      "documentos_relevantes": [
+        "rm_niveles"
+      ],
+      "ids_relevantes": [
+        "1f3a5d3af5ef44c51c433b42f0bb83bb7df55337e81f23fb405b784027b69b08"
+      ],
+      "resultados_por_k": {
+        "3": {
+          "ids_recuperados": [
+            "1f3a5d3af5ef44c51c433b42f0bb83bb7df55337e81f23fb405b784027b69b08",
+            "c98cc2503c92bf616e6324ef126179a91172d5fefb36010f38759fcfe87837fe",
+            "d48f3138a3a9a9fe78f257cbfed91c65845b3855235453971976a6af8e3c4f21"
+          ],
+          "documentos_recuperados": [
+            "rm_niveles",
+            "rm_limites_prototipo",
+            "rm_alcance"
+          ],
+          "distancias_l2": [
+            0.275790274143219,
+            0.2914360761642456,
+            0.3454817235469818
+          ],
+          "precision_at_k": 0.3333333333333333,
+          "recall_at_k": 1.0,
+          "f1": 0.5
+        },
+        "5": {
+          "ids_recuperados": [
+            "1f3a5d3af5ef44c51c433b42f0bb83bb7df55337e81f23fb405b784027b69b08",
+            "c98cc2503c92bf616e6324ef126179a91172d5fefb36010f38759fcfe87837fe",
+            "d48f3138a3a9a9fe78f257cbfed91c65845b3855235453971976a6af8e3c4f21",
+            "5661d0b1e07d6fa1d2ddc9da98167c01c12317107093b9726655ad9e95ac8cc0",
+            "3cb13a52f6b6937db4a0583dd3680f748babdb43e3cdfc281a3dfceee2fe2765"
+          ],
+          "documentos_recuperados": [
+            "rm_niveles",
+            "rm_limites_prototipo",
+            "rm_alcance",
+            "rm_progresion",
+            "ej_escucha_y_autorrevision"
+          ],
+          "distancias_l2": [
+            0.275790274143219,
+            0.2914360761642456,
+            0.3454817235469818,
+            0.35228216648101807,
+            0.3769403100013733
+          ],
+          "precision_at_k": 0.2,
+          "recall_at_k": 1.0,
+          "f1": 0.33333333333333337
+        },
+        "10": {
+          "ids_recuperados": [
+            "1f3a5d3af5ef44c51c433b42f0bb83bb7df55337e81f23fb405b784027b69b08",
+            "c98cc2503c92bf616e6324ef126179a91172d5fefb36010f38759fcfe87837fe",
+            "d48f3138a3a9a9fe78f257cbfed91c65845b3855235453971976a6af8e3c4f21",
+            "5661d0b1e07d6fa1d2ddc9da98167c01c12317107093b9726655ad9e95ac8cc0",
+            "3cb13a52f6b6937db4a0583dd3680f748babdb43e3cdfc281a3dfceee2fe2765",
+            "9356cd08679f34d59c85a3e8357e5561bce4f7cadd27dd1d9525f58462a590fa",
+            "26a58d6416a35e4e69beede60044867b36b3ee6a7967cb1ba661d2438d1362b4",
+            "9e99d663b7473b059713a9a37db14c02dff7d60430658188f91b822fd2a83718",
+            "811ca140b2f10c7d9ca8e850104536b7f82e195e185b37f07592e3d8e0497888",
+            "37ee6a2c1031c63d5e4e1448ff4723223e29c8750bf5b35d2734e73337aed673"
+          ],
+          "documentos_recuperados": [
+            "rm_niveles",
+            "rm_limites_prototipo",
+            "rm_alcance",
+            "rm_progresion",
+            "ej_escucha_y_autorrevision",
+            "rm_plan_sesion",
+            "ej_pulso_con_referencia",
+            "ej_pulso_con_referencia",
+            "rm_ajuste_bpm",
+            "rm_estado_midi"
+          ],
+          "distancias_l2": [
+            0.275790274143219,
+            0.2914360761642456,
+            0.3454817235469818,
+            0.35228216648101807,
+            0.3769403100013733,
+            0.3880167007446289,
+            0.39353063702583313,
+            0.41203251481056213,
+            0.421795517206192,
+            0.44690224528312683
+          ],
+          "precision_at_k": 0.1,
+          "recall_at_k": 1.0,
+          "f1": 0.18181818181818182
+        }
+      }
+    },
+    {
+      "id": "rm_v2_03_datos_sesion",
+      "pregunta": "¿Qué información usa RhythmMentor para proponer una sesión de práctica?",
+      "respaldo_en_corpus": true,
+      "documentos_relevantes": [
+        "rm_plan_sesion"
+      ],
+      "ids_relevantes": [
+        "9356cd08679f34d59c85a3e8357e5561bce4f7cadd27dd1d9525f58462a590fa"
+      ],
+      "resultados_por_k": {
+        "3": {
+          "ids_recuperados": [
+            "9356cd08679f34d59c85a3e8357e5561bce4f7cadd27dd1d9525f58462a590fa",
+            "d48f3138a3a9a9fe78f257cbfed91c65845b3855235453971976a6af8e3c4f21",
+            "c98cc2503c92bf616e6324ef126179a91172d5fefb36010f38759fcfe87837fe"
+          ],
+          "documentos_recuperados": [
+            "rm_plan_sesion",
+            "rm_alcance",
+            "rm_limites_prototipo"
+          ],
+          "distancias_l2": [
+            0.2678413391113281,
+            0.281077116727829,
+            0.33952420949935913
+          ],
+          "precision_at_k": 0.3333333333333333,
+          "recall_at_k": 1.0,
+          "f1": 0.5
+        },
+        "5": {
+          "ids_recuperados": [
+            "9356cd08679f34d59c85a3e8357e5561bce4f7cadd27dd1d9525f58462a590fa",
+            "d48f3138a3a9a9fe78f257cbfed91c65845b3855235453971976a6af8e3c4f21",
+            "c98cc2503c92bf616e6324ef126179a91172d5fefb36010f38759fcfe87837fe",
+            "1f3a5d3af5ef44c51c433b42f0bb83bb7df55337e81f23fb405b784027b69b08",
+            "5661d0b1e07d6fa1d2ddc9da98167c01c12317107093b9726655ad9e95ac8cc0"
+          ],
+          "documentos_recuperados": [
+            "rm_plan_sesion",
+            "rm_alcance",
+            "rm_limites_prototipo",
+            "rm_niveles",
+            "rm_progresion"
+          ],
+          "distancias_l2": [
+            0.2678413391113281,
+            0.281077116727829,
+            0.33952420949935913,
+            0.3441990315914154,
+            0.352353036403656
+          ],
+          "precision_at_k": 0.2,
+          "recall_at_k": 1.0,
+          "f1": 0.33333333333333337
+        },
+        "10": {
+          "ids_recuperados": [
+            "9356cd08679f34d59c85a3e8357e5561bce4f7cadd27dd1d9525f58462a590fa",
+            "d48f3138a3a9a9fe78f257cbfed91c65845b3855235453971976a6af8e3c4f21",
+            "c98cc2503c92bf616e6324ef126179a91172d5fefb36010f38759fcfe87837fe",
+            "1f3a5d3af5ef44c51c433b42f0bb83bb7df55337e81f23fb405b784027b69b08",
+            "5661d0b1e07d6fa1d2ddc9da98167c01c12317107093b9726655ad9e95ac8cc0",
+            "3cb13a52f6b6937db4a0583dd3680f748babdb43e3cdfc281a3dfceee2fe2765",
+            "9e99d663b7473b059713a9a37db14c02dff7d60430658188f91b822fd2a83718",
+            "26a58d6416a35e4e69beede60044867b36b3ee6a7967cb1ba661d2438d1362b4",
+            "811ca140b2f10c7d9ca8e850104536b7f82e195e185b37f07592e3d8e0497888",
+            "65f4c103de62bb274eefe36e0393e693054b5a5b81717581ed12bd8263692c2c"
+          ],
+          "documentos_recuperados": [
+            "rm_plan_sesion",
+            "rm_alcance",
+            "rm_limites_prototipo",
+            "rm_niveles",
+            "rm_progresion",
+            "ej_escucha_y_autorrevision",
+            "ej_pulso_con_referencia",
+            "ej_pulso_con_referencia",
+            "rm_ajuste_bpm",
+            "rm_persistencia"
+          ],
+          "distancias_l2": [
+            0.2678413391113281,
+            0.281077116727829,
+            0.33952420949935913,
+            0.3441990315914154,
+            0.352353036403656,
+            0.3547409772872925,
+            0.37301015853881836,
+            0.4070320129394531,
+            0.416456937789917,
+            0.43468815088272095
+          ],
+          "precision_at_k": 0.1,
+          "recall_at_k": 1.0,
+          "f1": 0.18181818181818182
+        }
+      }
+    },
+    {
+      "id": "rm_v2_04_distribucion",
+      "pregunta": "¿Cómo reparte la herramienta los minutos de una sesión cuando sobran minutos después de dividirlos?",
+      "respaldo_en_corpus": true,
+      "documentos_relevantes": [
+        "rm_distribucion"
+      ],
+      "ids_relevantes": [
+        "6be1c0ea3f150008c4a9668fab2a98b06c989e6ffd980a6d864c38414c362d5a"
+      ],
+      "resultados_por_k": {
+        "3": {
+          "ids_recuperados": [
+            "6be1c0ea3f150008c4a9668fab2a98b06c989e6ffd980a6d864c38414c362d5a",
+            "7da56f8e20320812b345e7b85cafb7bb91bba3f319261a9742bd96b9ea50ba5a",
+            "bd78d5b1230baebba6ee17eaa61b500363a986ab4e0e4c59187a8a4faf37d0b3"
+          ],
+          "documentos_recuperados": [
+            "rm_distribucion",
+            "rm_evaluacion_sesion",
+            "rm_guardado"
+          ],
+          "distancias_l2": [
+            0.3257547616958618,
+            0.5590149164199829,
+            0.5756180286407471
+          ],
+          "precision_at_k": 0.3333333333333333,
+          "recall_at_k": 1.0,
+          "f1": 0.5
+        },
+        "5": {
+          "ids_recuperados": [
+            "6be1c0ea3f150008c4a9668fab2a98b06c989e6ffd980a6d864c38414c362d5a",
+            "7da56f8e20320812b345e7b85cafb7bb91bba3f319261a9742bd96b9ea50ba5a",
+            "bd78d5b1230baebba6ee17eaa61b500363a986ab4e0e4c59187a8a4faf37d0b3",
+            "9356cd08679f34d59c85a3e8357e5561bce4f7cadd27dd1d9525f58462a590fa",
+            "65f4c103de62bb274eefe36e0393e693054b5a5b81717581ed12bd8263692c2c"
+          ],
+          "documentos_recuperados": [
+            "rm_distribucion",
+            "rm_evaluacion_sesion",
+            "rm_guardado",
+            "rm_plan_sesion",
+            "rm_persistencia"
+          ],
+          "distancias_l2": [
+            0.3257547616958618,
+            0.5590149164199829,
+            0.5756180286407471,
+            0.5820650458335876,
+            0.5936093330383301
+          ],
+          "precision_at_k": 0.2,
+          "recall_at_k": 1.0,
+          "f1": 0.33333333333333337
+        },
+        "10": {
+          "ids_recuperados": [
+            "6be1c0ea3f150008c4a9668fab2a98b06c989e6ffd980a6d864c38414c362d5a",
+            "7da56f8e20320812b345e7b85cafb7bb91bba3f319261a9742bd96b9ea50ba5a",
+            "bd78d5b1230baebba6ee17eaa61b500363a986ab4e0e4c59187a8a4faf37d0b3",
+            "9356cd08679f34d59c85a3e8357e5561bce4f7cadd27dd1d9525f58462a590fa",
+            "65f4c103de62bb274eefe36e0393e693054b5a5b81717581ed12bd8263692c2c",
+            "b7cf6742935ad1fe9a09bf0a5e991bf9994dad3f5ad96616d6d634b3bab7c885",
+            "7cf89903a17b826e1a7ba1803f173680162e214639360af516bab2d7bdb147cf",
+            "811ca140b2f10c7d9ca8e850104536b7f82e195e185b37f07592e3d8e0497888",
+            "d48f3138a3a9a9fe78f257cbfed91c65845b3855235453971976a6af8e3c4f21",
+            "b012297fa5790fbd8ba929bbc2a883e5c5676b94accf8910f1abbf300805ef2e"
+          ],
+          "documentos_recuperados": [
+            "rm_distribucion",
+            "rm_evaluacion_sesion",
+            "rm_guardado",
+            "rm_plan_sesion",
+            "rm_persistencia",
+            "rm_autoevaluacion_progreso",
+            "rm_memoria",
+            "rm_ajuste_bpm",
+            "rm_alcance",
+            "ej_repeticion_con_objetivo"
+          ],
+          "distancias_l2": [
+            0.3257547616958618,
+            0.5590149164199829,
+            0.5756180286407471,
+            0.5820650458335876,
+            0.5936093330383301,
+            0.6177533864974976,
+            0.621171772480011,
+            0.622000515460968,
+            0.6254855394363403,
+            0.6410430073738098
+          ],
+          "precision_at_k": 0.1,
+          "recall_at_k": 1.0,
+          "f1": 0.18181818181818182
+        }
+      }
+    },
+    {
+      "id": "rm_v2_05_progresion",
+      "pregunta": "¿Existe una regla numérica validada para subir el BPM automáticamente cuando la persona domina un ejercicio?",
+      "respaldo_en_corpus": true,
+      "documentos_relevantes": [
+        "rm_progresion"
+      ],
+      "ids_relevantes": [
+        "5661d0b1e07d6fa1d2ddc9da98167c01c12317107093b9726655ad9e95ac8cc0"
+      ],
+      "resultados_por_k": {
+        "3": {
+          "ids_recuperados": [
+            "5661d0b1e07d6fa1d2ddc9da98167c01c12317107093b9726655ad9e95ac8cc0",
+            "811ca140b2f10c7d9ca8e850104536b7f82e195e185b37f07592e3d8e0497888",
+            "26a58d6416a35e4e69beede60044867b36b3ee6a7967cb1ba661d2438d1362b4"
+          ],
+          "documentos_recuperados": [
+            "rm_progresion",
+            "rm_ajuste_bpm",
+            "ej_pulso_con_referencia"
+          ],
+          "distancias_l2": [
+            0.3309544324874878,
+            0.3964237570762634,
+            0.47017598152160645
+          ],
+          "precision_at_k": 0.3333333333333333,
+          "recall_at_k": 1.0,
+          "f1": 0.5
+        },
+        "5": {
+          "ids_recuperados": [
+            "5661d0b1e07d6fa1d2ddc9da98167c01c12317107093b9726655ad9e95ac8cc0",
+            "811ca140b2f10c7d9ca8e850104536b7f82e195e185b37f07592e3d8e0497888",
+            "26a58d6416a35e4e69beede60044867b36b3ee6a7967cb1ba661d2438d1362b4",
+            "7da56f8e20320812b345e7b85cafb7bb91bba3f319261a9742bd96b9ea50ba5a",
+            "e61cb572cdd68451343bdf1f10b1ab76de3f00cc97c4b8b1930acf74e604f048"
+          ],
+          "documentos_recuperados": [
+            "rm_progresion",
+            "rm_ajuste_bpm",
+            "ej_pulso_con_referencia",
+            "rm_evaluacion_sesion",
+            "ej_repeticion_con_objetivo"
+          ],
+          "distancias_l2": [
+            0.3309544324874878,
+            0.3964237570762634,
+            0.47017598152160645,
+            0.48758095502853394,
+            0.4947819709777832
+          ],
+          "precision_at_k": 0.2,
+          "recall_at_k": 1.0,
+          "f1": 0.33333333333333337
+        },
+        "10": {
+          "ids_recuperados": [
+            "5661d0b1e07d6fa1d2ddc9da98167c01c12317107093b9726655ad9e95ac8cc0",
+            "811ca140b2f10c7d9ca8e850104536b7f82e195e185b37f07592e3d8e0497888",
+            "26a58d6416a35e4e69beede60044867b36b3ee6a7967cb1ba661d2438d1362b4",
+            "7da56f8e20320812b345e7b85cafb7bb91bba3f319261a9742bd96b9ea50ba5a",
+            "e61cb572cdd68451343bdf1f10b1ab76de3f00cc97c4b8b1930acf74e604f048",
+            "b012297fa5790fbd8ba929bbc2a883e5c5676b94accf8910f1abbf300805ef2e",
+            "b7cf6742935ad1fe9a09bf0a5e991bf9994dad3f5ad96616d6d634b3bab7c885",
+            "3cb13a52f6b6937db4a0583dd3680f748babdb43e3cdfc281a3dfceee2fe2765",
+            "9e99d663b7473b059713a9a37db14c02dff7d60430658188f91b822fd2a83718",
+            "9356cd08679f34d59c85a3e8357e5561bce4f7cadd27dd1d9525f58462a590fa"
+          ],
+          "documentos_recuperados": [
+            "rm_progresion",
+            "rm_ajuste_bpm",
+            "ej_pulso_con_referencia",
+            "rm_evaluacion_sesion",
+            "ej_repeticion_con_objetivo",
+            "ej_repeticion_con_objetivo",
+            "rm_autoevaluacion_progreso",
+            "ej_escucha_y_autorrevision",
+            "ej_pulso_con_referencia",
+            "rm_plan_sesion"
+          ],
+          "distancias_l2": [
+            0.3309544324874878,
+            0.3964237570762634,
+            0.47017598152160645,
+            0.48758095502853394,
+            0.4947819709777832,
+            0.4971940517425537,
+            0.498277485370636,
+            0.5012615919113159,
+            0.5087562203407288,
+            0.5212705135345459
+          ],
+          "precision_at_k": 0.1,
+          "recall_at_k": 1.0,
+          "f1": 0.18181818181818182
+        }
+      }
+    },
+    {
+      "id": "rm_v2_06_bpm",
+      "pregunta": "Si indico un BPM inicial, ¿qué debería hacer la propuesta con ese tempo?",
+      "respaldo_en_corpus": true,
+      "documentos_relevantes": [
+        "rm_ajuste_bpm"
+      ],
+      "ids_relevantes": [
+        "811ca140b2f10c7d9ca8e850104536b7f82e195e185b37f07592e3d8e0497888"
+      ],
+      "resultados_por_k": {
+        "3": {
+          "ids_recuperados": [
+            "811ca140b2f10c7d9ca8e850104536b7f82e195e185b37f07592e3d8e0497888",
+            "5661d0b1e07d6fa1d2ddc9da98167c01c12317107093b9726655ad9e95ac8cc0",
+            "9e99d663b7473b059713a9a37db14c02dff7d60430658188f91b822fd2a83718"
+          ],
+          "documentos_recuperados": [
+            "rm_ajuste_bpm",
+            "rm_progresion",
+            "ej_pulso_con_referencia"
+          ],
+          "distancias_l2": [
+            0.28424185514450073,
+            0.4034537672996521,
+            0.44949275255203247
+          ],
+          "precision_at_k": 0.3333333333333333,
+          "recall_at_k": 1.0,
+          "f1": 0.5
+        },
+        "5": {
+          "ids_recuperados": [
+            "811ca140b2f10c7d9ca8e850104536b7f82e195e185b37f07592e3d8e0497888",
+            "5661d0b1e07d6fa1d2ddc9da98167c01c12317107093b9726655ad9e95ac8cc0",
+            "9e99d663b7473b059713a9a37db14c02dff7d60430658188f91b822fd2a83718",
+            "9356cd08679f34d59c85a3e8357e5561bce4f7cadd27dd1d9525f58462a590fa",
+            "3cb13a52f6b6937db4a0583dd3680f748babdb43e3cdfc281a3dfceee2fe2765"
+          ],
+          "documentos_recuperados": [
+            "rm_ajuste_bpm",
+            "rm_progresion",
+            "ej_pulso_con_referencia",
+            "rm_plan_sesion",
+            "ej_escucha_y_autorrevision"
+          ],
+          "distancias_l2": [
+            0.28424185514450073,
+            0.4034537672996521,
+            0.44949275255203247,
+            0.4497331380844116,
+            0.4602029323577881
+          ],
+          "precision_at_k": 0.2,
+          "recall_at_k": 1.0,
+          "f1": 0.33333333333333337
+        },
+        "10": {
+          "ids_recuperados": [
+            "811ca140b2f10c7d9ca8e850104536b7f82e195e185b37f07592e3d8e0497888",
+            "5661d0b1e07d6fa1d2ddc9da98167c01c12317107093b9726655ad9e95ac8cc0",
+            "9e99d663b7473b059713a9a37db14c02dff7d60430658188f91b822fd2a83718",
+            "9356cd08679f34d59c85a3e8357e5561bce4f7cadd27dd1d9525f58462a590fa",
+            "3cb13a52f6b6937db4a0583dd3680f748babdb43e3cdfc281a3dfceee2fe2765",
+            "d48f3138a3a9a9fe78f257cbfed91c65845b3855235453971976a6af8e3c4f21",
+            "1f3a5d3af5ef44c51c433b42f0bb83bb7df55337e81f23fb405b784027b69b08",
+            "c98cc2503c92bf616e6324ef126179a91172d5fefb36010f38759fcfe87837fe",
+            "e61cb572cdd68451343bdf1f10b1ab76de3f00cc97c4b8b1930acf74e604f048",
+            "26a58d6416a35e4e69beede60044867b36b3ee6a7967cb1ba661d2438d1362b4"
+          ],
+          "documentos_recuperados": [
+            "rm_ajuste_bpm",
+            "rm_progresion",
+            "ej_pulso_con_referencia",
+            "rm_plan_sesion",
+            "ej_escucha_y_autorrevision",
+            "rm_alcance",
+            "rm_niveles",
+            "rm_limites_prototipo",
+            "ej_repeticion_con_objetivo",
+            "ej_pulso_con_referencia"
+          ],
+          "distancias_l2": [
+            0.28424185514450073,
+            0.4034537672996521,
+            0.44949275255203247,
+            0.4497331380844116,
+            0.4602029323577881,
+            0.46974021196365356,
+            0.4742414951324463,
+            0.4758949279785156,
+            0.48027312755584717,
+            0.4912276268005371
+          ],
+          "precision_at_k": 0.1,
+          "recall_at_k": 1.0,
+          "f1": 0.18181818181818182
+        }
+      }
+    },
+    {
+      "id": "rm_v2_07_revision",
+      "pregunta": "¿Qué requisitos de la solicitud revisa RhythmMentor antes de devolver una sesión?",
+      "respaldo_en_corpus": true,
+      "documentos_relevantes": [
+        "rm_evaluacion_sesion"
+      ],
+      "ids_relevantes": [
+        "7da56f8e20320812b345e7b85cafb7bb91bba3f319261a9742bd96b9ea50ba5a"
+      ],
+      "resultados_por_k": {
+        "3": {
+          "ids_recuperados": [
+            "9356cd08679f34d59c85a3e8357e5561bce4f7cadd27dd1d9525f58462a590fa",
+            "c98cc2503c92bf616e6324ef126179a91172d5fefb36010f38759fcfe87837fe",
+            "d48f3138a3a9a9fe78f257cbfed91c65845b3855235453971976a6af8e3c4f21"
+          ],
+          "documentos_recuperados": [
+            "rm_plan_sesion",
+            "rm_limites_prototipo",
+            "rm_alcance"
+          ],
+          "distancias_l2": [
+            0.35870543122291565,
+            0.3997991681098938,
+            0.40636807680130005
+          ],
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "f1": 0.0
+        },
+        "5": {
+          "ids_recuperados": [
+            "9356cd08679f34d59c85a3e8357e5561bce4f7cadd27dd1d9525f58462a590fa",
+            "c98cc2503c92bf616e6324ef126179a91172d5fefb36010f38759fcfe87837fe",
+            "d48f3138a3a9a9fe78f257cbfed91c65845b3855235453971976a6af8e3c4f21",
+            "1f3a5d3af5ef44c51c433b42f0bb83bb7df55337e81f23fb405b784027b69b08",
+            "5661d0b1e07d6fa1d2ddc9da98167c01c12317107093b9726655ad9e95ac8cc0"
+          ],
+          "documentos_recuperados": [
+            "rm_plan_sesion",
+            "rm_limites_prototipo",
+            "rm_alcance",
+            "rm_niveles",
+            "rm_progresion"
+          ],
+          "distancias_l2": [
+            0.35870543122291565,
+            0.3997991681098938,
+            0.40636807680130005,
+            0.432620108127594,
+            0.449925035238266
+          ],
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "f1": 0.0
+        },
+        "10": {
+          "ids_recuperados": [
+            "9356cd08679f34d59c85a3e8357e5561bce4f7cadd27dd1d9525f58462a590fa",
+            "c98cc2503c92bf616e6324ef126179a91172d5fefb36010f38759fcfe87837fe",
+            "d48f3138a3a9a9fe78f257cbfed91c65845b3855235453971976a6af8e3c4f21",
+            "1f3a5d3af5ef44c51c433b42f0bb83bb7df55337e81f23fb405b784027b69b08",
+            "5661d0b1e07d6fa1d2ddc9da98167c01c12317107093b9726655ad9e95ac8cc0",
+            "3cb13a52f6b6937db4a0583dd3680f748babdb43e3cdfc281a3dfceee2fe2765",
+            "9e99d663b7473b059713a9a37db14c02dff7d60430658188f91b822fd2a83718",
+            "65f4c103de62bb274eefe36e0393e693054b5a5b81717581ed12bd8263692c2c",
+            "26a58d6416a35e4e69beede60044867b36b3ee6a7967cb1ba661d2438d1362b4",
+            "bd78d5b1230baebba6ee17eaa61b500363a986ab4e0e4c59187a8a4faf37d0b3"
+          ],
+          "documentos_recuperados": [
+            "rm_plan_sesion",
+            "rm_limites_prototipo",
+            "rm_alcance",
+            "rm_niveles",
+            "rm_progresion",
+            "ej_escucha_y_autorrevision",
+            "ej_pulso_con_referencia",
+            "rm_persistencia",
+            "ej_pulso_con_referencia",
+            "rm_guardado"
+          ],
+          "distancias_l2": [
+            0.35870543122291565,
+            0.3997991681098938,
+            0.40636807680130005,
+            0.432620108127594,
+            0.449925035238266,
+            0.46037036180496216,
+            0.4731214642524719,
+            0.4778260588645935,
+            0.4835745096206665,
+            0.485578328371048
+          ],
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    {
+      "id": "rm_v2_08_guardado",
+      "pregunta": "¿Qué confirmación hace falta antes de que RhythmMentor guarde una sesión?",
+      "respaldo_en_corpus": true,
+      "documentos_relevantes": [
+        "rm_guardado"
+      ],
+      "ids_relevantes": [
+        "bd78d5b1230baebba6ee17eaa61b500363a986ab4e0e4c59187a8a4faf37d0b3"
+      ],
+      "resultados_por_k": {
+        "3": {
+          "ids_recuperados": [
+            "bd78d5b1230baebba6ee17eaa61b500363a986ab4e0e4c59187a8a4faf37d0b3",
+            "65f4c103de62bb274eefe36e0393e693054b5a5b81717581ed12bd8263692c2c",
+            "d48f3138a3a9a9fe78f257cbfed91c65845b3855235453971976a6af8e3c4f21"
+          ],
+          "documentos_recuperados": [
+            "rm_guardado",
+            "rm_persistencia",
+            "rm_alcance"
+          ],
+          "distancias_l2": [
+            0.31869813799858093,
+            0.36733919382095337,
+            0.4059174358844757
+          ],
+          "precision_at_k": 0.3333333333333333,
+          "recall_at_k": 1.0,
+          "f1": 0.5
+        },
+        "5": {
+          "ids_recuperados": [
+            "bd78d5b1230baebba6ee17eaa61b500363a986ab4e0e4c59187a8a4faf37d0b3",
+            "65f4c103de62bb274eefe36e0393e693054b5a5b81717581ed12bd8263692c2c",
+            "d48f3138a3a9a9fe78f257cbfed91c65845b3855235453971976a6af8e3c4f21",
+            "1f3a5d3af5ef44c51c433b42f0bb83bb7df55337e81f23fb405b784027b69b08",
+            "9356cd08679f34d59c85a3e8357e5561bce4f7cadd27dd1d9525f58462a590fa"
+          ],
+          "documentos_recuperados": [
+            "rm_guardado",
+            "rm_persistencia",
+            "rm_alcance",
+            "rm_niveles",
+            "rm_plan_sesion"
+          ],
+          "distancias_l2": [
+            0.31869813799858093,
+            0.36733919382095337,
+            0.4059174358844757,
+            0.41590338945388794,
+            0.4172055125236511
+          ],
+          "precision_at_k": 0.2,
+          "recall_at_k": 1.0,
+          "f1": 0.33333333333333337
+        },
+        "10": {
+          "ids_recuperados": [
+            "bd78d5b1230baebba6ee17eaa61b500363a986ab4e0e4c59187a8a4faf37d0b3",
+            "65f4c103de62bb274eefe36e0393e693054b5a5b81717581ed12bd8263692c2c",
+            "d48f3138a3a9a9fe78f257cbfed91c65845b3855235453971976a6af8e3c4f21",
+            "1f3a5d3af5ef44c51c433b42f0bb83bb7df55337e81f23fb405b784027b69b08",
+            "9356cd08679f34d59c85a3e8357e5561bce4f7cadd27dd1d9525f58462a590fa",
+            "c98cc2503c92bf616e6324ef126179a91172d5fefb36010f38759fcfe87837fe",
+            "5661d0b1e07d6fa1d2ddc9da98167c01c12317107093b9726655ad9e95ac8cc0",
+            "37ee6a2c1031c63d5e4e1448ff4723223e29c8750bf5b35d2734e73337aed673",
+            "3cb13a52f6b6937db4a0583dd3680f748babdb43e3cdfc281a3dfceee2fe2765",
+            "26a58d6416a35e4e69beede60044867b36b3ee6a7967cb1ba661d2438d1362b4"
+          ],
+          "documentos_recuperados": [
+            "rm_guardado",
+            "rm_persistencia",
+            "rm_alcance",
+            "rm_niveles",
+            "rm_plan_sesion",
+            "rm_limites_prototipo",
+            "rm_progresion",
+            "rm_estado_midi",
+            "ej_escucha_y_autorrevision",
+            "ej_pulso_con_referencia"
+          ],
+          "distancias_l2": [
+            0.31869813799858093,
+            0.36733919382095337,
+            0.4059174358844757,
+            0.41590338945388794,
+            0.4172055125236511,
+            0.42462971806526184,
+            0.4349987506866455,
+            0.4533827602863312,
+            0.45826566219329834,
+            0.46368810534477234
+          ],
+          "precision_at_k": 0.1,
+          "recall_at_k": 1.0,
+          "f1": 0.18181818181818182
+        }
+      }
+    },
+    {
+      "id": "rm_v2_09_persistencia",
+      "pregunta": "¿Dónde se persisten las sesiones y qué operación del repositorio todavía no ofrece el agente?",
+      "respaldo_en_corpus": true,
+      "documentos_relevantes": [
+        "rm_persistencia"
+      ],
+      "ids_relevantes": [
+        "65f4c103de62bb274eefe36e0393e693054b5a5b81717581ed12bd8263692c2c"
+      ],
+      "resultados_por_k": {
+        "3": {
+          "ids_recuperados": [
+            "65f4c103de62bb274eefe36e0393e693054b5a5b81717581ed12bd8263692c2c",
+            "7cf89903a17b826e1a7ba1803f173680162e214639360af516bab2d7bdb147cf",
+            "b7cf6742935ad1fe9a09bf0a5e991bf9994dad3f5ad96616d6d634b3bab7c885"
+          ],
+          "documentos_recuperados": [
+            "rm_persistencia",
+            "rm_memoria",
+            "rm_autoevaluacion_progreso"
+          ],
+          "distancias_l2": [
+            0.3389837443828583,
+            0.43435513973236084,
+            0.5472265481948853
+          ],
+          "precision_at_k": 0.3333333333333333,
+          "recall_at_k": 1.0,
+          "f1": 0.5
+        },
+        "5": {
+          "ids_recuperados": [
+            "65f4c103de62bb274eefe36e0393e693054b5a5b81717581ed12bd8263692c2c",
+            "7cf89903a17b826e1a7ba1803f173680162e214639360af516bab2d7bdb147cf",
+            "b7cf6742935ad1fe9a09bf0a5e991bf9994dad3f5ad96616d6d634b3bab7c885",
+            "bd78d5b1230baebba6ee17eaa61b500363a986ab4e0e4c59187a8a4faf37d0b3",
+            "e871c849b6996d019f411ee670f6e232dcc069a3db8473da8a894cf09742f40e"
+          ],
+          "documentos_recuperados": [
+            "rm_persistencia",
+            "rm_memoria",
+            "rm_autoevaluacion_progreso",
+            "rm_guardado",
+            "schiavio-2021-drum-peer:p12"
+          ],
+          "distancias_l2": [
+            0.3389837443828583,
+            0.43435513973236084,
+            0.5472265481948853,
+            0.5760334730148315,
+            0.5900244116783142
+          ],
+          "precision_at_k": 0.2,
+          "recall_at_k": 1.0,
+          "f1": 0.33333333333333337
+        },
+        "10": {
+          "ids_recuperados": [
+            "65f4c103de62bb274eefe36e0393e693054b5a5b81717581ed12bd8263692c2c",
+            "7cf89903a17b826e1a7ba1803f173680162e214639360af516bab2d7bdb147cf",
+            "b7cf6742935ad1fe9a09bf0a5e991bf9994dad3f5ad96616d6d634b3bab7c885",
+            "bd78d5b1230baebba6ee17eaa61b500363a986ab4e0e4c59187a8a4faf37d0b3",
+            "e871c849b6996d019f411ee670f6e232dcc069a3db8473da8a894cf09742f40e",
+            "7da56f8e20320812b345e7b85cafb7bb91bba3f319261a9742bd96b9ea50ba5a",
+            "22206f3498623af2b76231dd8eb420adb309adb4507c7741b59698946664a54f",
+            "cee383978c3ea312a47261b126d2b71f0ad658079f4faa9a8ecdd79691a0131b",
+            "9356cd08679f34d59c85a3e8357e5561bce4f7cadd27dd1d9525f58462a590fa",
+            "a4b2103e8c94ebf80675ac2c5dd68a9dc2cdcc7e1fbf9e80d947d6d8b1fde4c7"
+          ],
+          "documentos_recuperados": [
+            "rm_persistencia",
+            "rm_memoria",
+            "rm_autoevaluacion_progreso",
+            "rm_guardado",
+            "schiavio-2021-drum-peer:p12",
+            "rm_evaluacion_sesion",
+            "luciani-2022-auditory-feedback:p12",
+            "schiavio-2021-drum-peer:p5",
+            "rm_plan_sesion",
+            "schiavio-2021-drum-peer:p11"
+          ],
+          "distancias_l2": [
+            0.3389837443828583,
+            0.43435513973236084,
+            0.5472265481948853,
+            0.5760334730148315,
+            0.5900244116783142,
+            0.5910614728927612,
+            0.6026210784912109,
+            0.621504545211792,
+            0.6216235756874084,
+            0.6249893307685852
+          ],
+          "precision_at_k": 0.1,
+          "recall_at_k": 1.0,
+          "f1": 0.18181818181818182
+        }
+      }
+    },
+    {
+      "id": "rm_v2_10_memoria",
+      "pregunta": "¿Cuánto dura la memoria de conversación del agente y en qué se diferencia de las sesiones guardadas?",
+      "respaldo_en_corpus": true,
+      "documentos_relevantes": [
+        "rm_memoria"
+      ],
+      "ids_relevantes": [
+        "7cf89903a17b826e1a7ba1803f173680162e214639360af516bab2d7bdb147cf"
+      ],
+      "resultados_por_k": {
+        "3": {
+          "ids_recuperados": [
+            "7cf89903a17b826e1a7ba1803f173680162e214639360af516bab2d7bdb147cf",
+            "65f4c103de62bb274eefe36e0393e693054b5a5b81717581ed12bd8263692c2c",
+            "bd78d5b1230baebba6ee17eaa61b500363a986ab4e0e4c59187a8a4faf37d0b3"
+          ],
+          "documentos_recuperados": [
+            "rm_memoria",
+            "rm_persistencia",
+            "rm_guardado"
+          ],
+          "distancias_l2": [
+            0.3000088334083557,
+            0.502251148223877,
+            0.6135963201522827
+          ],
+          "precision_at_k": 0.3333333333333333,
+          "recall_at_k": 1.0,
+          "f1": 0.5
+        },
+        "5": {
+          "ids_recuperados": [
+            "7cf89903a17b826e1a7ba1803f173680162e214639360af516bab2d7bdb147cf",
+            "65f4c103de62bb274eefe36e0393e693054b5a5b81717581ed12bd8263692c2c",
+            "bd78d5b1230baebba6ee17eaa61b500363a986ab4e0e4c59187a8a4faf37d0b3",
+            "374cc2cb06efed2416ebf689dea3bfe1e726ca01f597aed5fa0b7c73a9817228",
+            "b7cf6742935ad1fe9a09bf0a5e991bf9994dad3f5ad96616d6d634b3bab7c885"
+          ],
+          "documentos_recuperados": [
+            "rm_memoria",
+            "rm_persistencia",
+            "rm_guardado",
+            "platz-2014-deliberate-practice-meta:p1",
+            "rm_autoevaluacion_progreso"
+          ],
+          "distancias_l2": [
+            0.3000088334083557,
+            0.502251148223877,
+            0.6135963201522827,
+            0.6306958198547363,
+            0.6406811475753784
+          ],
+          "precision_at_k": 0.2,
+          "recall_at_k": 1.0,
+          "f1": 0.33333333333333337
+        },
+        "10": {
+          "ids_recuperados": [
+            "7cf89903a17b826e1a7ba1803f173680162e214639360af516bab2d7bdb147cf",
+            "65f4c103de62bb274eefe36e0393e693054b5a5b81717581ed12bd8263692c2c",
+            "bd78d5b1230baebba6ee17eaa61b500363a986ab4e0e4c59187a8a4faf37d0b3",
+            "374cc2cb06efed2416ebf689dea3bfe1e726ca01f597aed5fa0b7c73a9817228",
+            "b7cf6742935ad1fe9a09bf0a5e991bf9994dad3f5ad96616d6d634b3bab7c885",
+            "9e6b7446f979ae4a87d97af9bb85e086ba40ef74773eaf3f3930c57bdf91fc48",
+            "e871c849b6996d019f411ee670f6e232dcc069a3db8473da8a894cf09742f40e",
+            "22206f3498623af2b76231dd8eb420adb309adb4507c7741b59698946664a54f",
+            "9356cd08679f34d59c85a3e8357e5561bce4f7cadd27dd1d9525f58462a590fa",
+            "a4b2103e8c94ebf80675ac2c5dd68a9dc2cdcc7e1fbf9e80d947d6d8b1fde4c7"
+          ],
+          "documentos_recuperados": [
+            "rm_memoria",
+            "rm_persistencia",
+            "rm_guardado",
+            "platz-2014-deliberate-practice-meta:p1",
+            "rm_autoevaluacion_progreso",
+            "platz-2014-deliberate-practice-meta:p1",
+            "schiavio-2021-drum-peer:p12",
+            "luciani-2022-auditory-feedback:p12",
+            "rm_plan_sesion",
+            "schiavio-2021-drum-peer:p11"
+          ],
+          "distancias_l2": [
+            0.3000088334083557,
+            0.502251148223877,
+            0.6135963201522827,
+            0.6306958198547363,
+            0.6406811475753784,
+            0.6482306122779846,
+            0.6493127346038818,
+            0.6539024114608765,
+            0.6613249778747559,
+            0.6656429767608643
+          ],
+          "precision_at_k": 0.1,
+          "recall_at_k": 1.0,
+          "f1": 0.18181818181818182
+        }
+      }
+    },
+    {
+      "id": "rm_v2_11_pulso",
+      "pregunta": "¿Cómo propone practicar un pulso simple con una referencia externa y qué registra la persona al terminar?",
+      "respaldo_en_corpus": true,
+      "documentos_relevantes": [
+        "ej_pulso_con_referencia"
+      ],
+      "ids_relevantes": [
+        "26a58d6416a35e4e69beede60044867b36b3ee6a7967cb1ba661d2438d1362b4",
+        "9e99d663b7473b059713a9a37db14c02dff7d60430658188f91b822fd2a83718"
+      ],
+      "resultados_por_k": {
+        "3": {
+          "ids_recuperados": [
+            "9e99d663b7473b059713a9a37db14c02dff7d60430658188f91b822fd2a83718",
+            "e61cb572cdd68451343bdf1f10b1ab76de3f00cc97c4b8b1930acf74e604f048",
+            "3cb13a52f6b6937db4a0583dd3680f748babdb43e3cdfc281a3dfceee2fe2765"
+          ],
+          "documentos_recuperados": [
+            "ej_pulso_con_referencia",
+            "ej_repeticion_con_objetivo",
+            "ej_escucha_y_autorrevision"
+          ],
+          "distancias_l2": [
+            0.3685217797756195,
+            0.42925024032592773,
+            0.4412291944026947
+          ],
+          "precision_at_k": 0.3333333333333333,
+          "recall_at_k": 0.5,
+          "f1": 0.4
+        },
+        "5": {
+          "ids_recuperados": [
+            "9e99d663b7473b059713a9a37db14c02dff7d60430658188f91b822fd2a83718",
+            "e61cb572cdd68451343bdf1f10b1ab76de3f00cc97c4b8b1930acf74e604f048",
+            "3cb13a52f6b6937db4a0583dd3680f748babdb43e3cdfc281a3dfceee2fe2765",
+            "b012297fa5790fbd8ba929bbc2a883e5c5676b94accf8910f1abbf300805ef2e",
+            "26a58d6416a35e4e69beede60044867b36b3ee6a7967cb1ba661d2438d1362b4"
+          ],
+          "documentos_recuperados": [
+            "ej_pulso_con_referencia",
+            "ej_repeticion_con_objetivo",
+            "ej_escucha_y_autorrevision",
+            "ej_repeticion_con_objetivo",
+            "ej_pulso_con_referencia"
+          ],
+          "distancias_l2": [
+            0.3685217797756195,
+            0.42925024032592773,
+            0.4412291944026947,
+            0.4452231526374817,
+            0.462730348110199
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "f1": 0.5714285714285715
+        },
+        "10": {
+          "ids_recuperados": [
+            "9e99d663b7473b059713a9a37db14c02dff7d60430658188f91b822fd2a83718",
+            "e61cb572cdd68451343bdf1f10b1ab76de3f00cc97c4b8b1930acf74e604f048",
+            "3cb13a52f6b6937db4a0583dd3680f748babdb43e3cdfc281a3dfceee2fe2765",
+            "b012297fa5790fbd8ba929bbc2a883e5c5676b94accf8910f1abbf300805ef2e",
+            "26a58d6416a35e4e69beede60044867b36b3ee6a7967cb1ba661d2438d1362b4",
+            "76bfa267eb3813cb68ce266728f8a85215411718aa8555d0e03fe3281a565307",
+            "b7cf6742935ad1fe9a09bf0a5e991bf9994dad3f5ad96616d6d634b3bab7c885",
+            "c8fc496358d9ae0791838b99c4a353cedbf28ab78b3c3a09ca0b8d54be50c799",
+            "9356cd08679f34d59c85a3e8357e5561bce4f7cadd27dd1d9525f58462a590fa",
+            "6a228fc8cae15012fba44e766b1a60b812da5d8d27c08180f8d5cd991eb371c2"
+          ],
+          "documentos_recuperados": [
+            "ej_pulso_con_referencia",
+            "ej_repeticion_con_objetivo",
+            "ej_escucha_y_autorrevision",
+            "ej_repeticion_con_objetivo",
+            "ej_pulso_con_referencia",
+            "ej_escucha_y_autorrevision",
+            "rm_autoevaluacion_progreso",
+            "schiavio-2021-drum-peer:p2",
+            "rm_plan_sesion",
+            "schiavio-2021-drum-peer:p9"
+          ],
+          "distancias_l2": [
+            0.3685217797756195,
+            0.42925024032592773,
+            0.4412291944026947,
+            0.4452231526374817,
+            0.462730348110199,
+            0.4999382793903351,
+            0.5216880440711975,
+            0.5368169546127319,
+            0.5455507040023804,
+            0.5464717745780945
+          ],
+          "precision_at_k": 0.2,
+          "recall_at_k": 1.0,
+          "f1": 0.33333333333333337
+        }
+      }
+    },
+    {
+      "id": "rm_v2_12_repeticion",
+      "pregunta": "¿Cómo se organiza el ejercicio de repetición enfocada en un objetivo observable?",
+      "respaldo_en_corpus": true,
+      "documentos_relevantes": [
+        "ej_repeticion_con_objetivo"
+      ],
+      "ids_relevantes": [
+        "b012297fa5790fbd8ba929bbc2a883e5c5676b94accf8910f1abbf300805ef2e",
+        "e61cb572cdd68451343bdf1f10b1ab76de3f00cc97c4b8b1930acf74e604f048"
+      ],
+      "resultados_por_k": {
+        "3": {
+          "ids_recuperados": [
+            "e61cb572cdd68451343bdf1f10b1ab76de3f00cc97c4b8b1930acf74e604f048",
+            "b012297fa5790fbd8ba929bbc2a883e5c5676b94accf8910f1abbf300805ef2e",
+            "9e99d663b7473b059713a9a37db14c02dff7d60430658188f91b822fd2a83718"
+          ],
+          "documentos_recuperados": [
+            "ej_repeticion_con_objetivo",
+            "ej_repeticion_con_objetivo",
+            "ej_pulso_con_referencia"
+          ],
+          "distancias_l2": [
+            0.35623976588249207,
+            0.4349597990512848,
+            0.5035402774810791
+          ],
+          "precision_at_k": 0.6666666666666666,
+          "recall_at_k": 1.0,
+          "f1": 0.8
+        },
+        "5": {
+          "ids_recuperados": [
+            "e61cb572cdd68451343bdf1f10b1ab76de3f00cc97c4b8b1930acf74e604f048",
+            "b012297fa5790fbd8ba929bbc2a883e5c5676b94accf8910f1abbf300805ef2e",
+            "9e99d663b7473b059713a9a37db14c02dff7d60430658188f91b822fd2a83718",
+            "3cb13a52f6b6937db4a0583dd3680f748babdb43e3cdfc281a3dfceee2fe2765",
+            "b7cf6742935ad1fe9a09bf0a5e991bf9994dad3f5ad96616d6d634b3bab7c885"
+          ],
+          "documentos_recuperados": [
+            "ej_repeticion_con_objetivo",
+            "ej_repeticion_con_objetivo",
+            "ej_pulso_con_referencia",
+            "ej_escucha_y_autorrevision",
+            "rm_autoevaluacion_progreso"
+          ],
+          "distancias_l2": [
+            0.35623976588249207,
+            0.4349597990512848,
+            0.5035402774810791,
+            0.5193566679954529,
+            0.5271271467208862
+          ],
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "f1": 0.5714285714285715
+        },
+        "10": {
+          "ids_recuperados": [
+            "e61cb572cdd68451343bdf1f10b1ab76de3f00cc97c4b8b1930acf74e604f048",
+            "b012297fa5790fbd8ba929bbc2a883e5c5676b94accf8910f1abbf300805ef2e",
+            "9e99d663b7473b059713a9a37db14c02dff7d60430658188f91b822fd2a83718",
+            "3cb13a52f6b6937db4a0583dd3680f748babdb43e3cdfc281a3dfceee2fe2765",
+            "b7cf6742935ad1fe9a09bf0a5e991bf9994dad3f5ad96616d6d634b3bab7c885",
+            "26a58d6416a35e4e69beede60044867b36b3ee6a7967cb1ba661d2438d1362b4",
+            "9e6b7446f979ae4a87d97af9bb85e086ba40ef74773eaf3f3930c57bdf91fc48",
+            "d48f3138a3a9a9fe78f257cbfed91c65845b3855235453971976a6af8e3c4f21",
+            "76bfa267eb3813cb68ce266728f8a85215411718aa8555d0e03fe3281a565307",
+            "2d3fb865cf2a2e01f077d3a89d9ff927bffae29239176688dadbe0f67fa3bd4b"
+          ],
+          "documentos_recuperados": [
+            "ej_repeticion_con_objetivo",
+            "ej_repeticion_con_objetivo",
+            "ej_pulso_con_referencia",
+            "ej_escucha_y_autorrevision",
+            "rm_autoevaluacion_progreso",
+            "ej_pulso_con_referencia",
+            "platz-2014-deliberate-practice-meta:p1",
+            "rm_alcance",
+            "ej_escucha_y_autorrevision",
+            "platz-2014-deliberate-practice-meta:p1"
+          ],
+          "distancias_l2": [
+            0.35623976588249207,
+            0.4349597990512848,
+            0.5035402774810791,
+            0.5193566679954529,
+            0.5271271467208862,
+            0.529179036617279,
+            0.5377678871154785,
+            0.552882730960846,
+            0.5649995803833008,
+            0.5736515522003174
+          ],
+          "precision_at_k": 0.2,
+          "recall_at_k": 1.0,
+          "f1": 0.33333333333333337
+        }
+      }
+    },
+    {
+      "id": "rm_v2_13_autorrevision",
+      "pregunta": "¿Qué puede hacer la persona para revisar su propia práctica y qué análisis de audio no hace RhythmMentor?",
+      "respaldo_en_corpus": true,
+      "documentos_relevantes": [
+        "ej_escucha_y_autorrevision"
+      ],
+      "ids_relevantes": [
+        "3cb13a52f6b6937db4a0583dd3680f748babdb43e3cdfc281a3dfceee2fe2765",
+        "76bfa267eb3813cb68ce266728f8a85215411718aa8555d0e03fe3281a565307"
+      ],
+      "resultados_por_k": {
+        "3": {
+          "ids_recuperados": [
+            "3cb13a52f6b6937db4a0583dd3680f748babdb43e3cdfc281a3dfceee2fe2765",
+            "c98cc2503c92bf616e6324ef126179a91172d5fefb36010f38759fcfe87837fe",
+            "d48f3138a3a9a9fe78f257cbfed91c65845b3855235453971976a6af8e3c4f21"
+          ],
+          "documentos_recuperados": [
+            "ej_escucha_y_autorrevision",
+            "rm_limites_prototipo",
+            "rm_alcance"
+          ],
+          "distancias_l2": [
+            0.287212610244751,
+            0.30050235986709595,
+            0.33896756172180176
+          ],
+          "precision_at_k": 0.3333333333333333,
+          "recall_at_k": 0.5,
+          "f1": 0.4
+        },
+        "5": {
+          "ids_recuperados": [
+            "3cb13a52f6b6937db4a0583dd3680f748babdb43e3cdfc281a3dfceee2fe2765",
+            "c98cc2503c92bf616e6324ef126179a91172d5fefb36010f38759fcfe87837fe",
+            "d48f3138a3a9a9fe78f257cbfed91c65845b3855235453971976a6af8e3c4f21",
+            "9e99d663b7473b059713a9a37db14c02dff7d60430658188f91b822fd2a83718",
+            "26a58d6416a35e4e69beede60044867b36b3ee6a7967cb1ba661d2438d1362b4"
+          ],
+          "documentos_recuperados": [
+            "ej_escucha_y_autorrevision",
+            "rm_limites_prototipo",
+            "rm_alcance",
+            "ej_pulso_con_referencia",
+            "ej_pulso_con_referencia"
+          ],
+          "distancias_l2": [
+            0.287212610244751,
+            0.30050235986709595,
+            0.33896756172180176,
+            0.3924140930175781,
+            0.39291638135910034
+          ],
+          "precision_at_k": 0.2,
+          "recall_at_k": 0.5,
+          "f1": 0.28571428571428575
+        },
+        "10": {
+          "ids_recuperados": [
+            "3cb13a52f6b6937db4a0583dd3680f748babdb43e3cdfc281a3dfceee2fe2765",
+            "c98cc2503c92bf616e6324ef126179a91172d5fefb36010f38759fcfe87837fe",
+            "d48f3138a3a9a9fe78f257cbfed91c65845b3855235453971976a6af8e3c4f21",
+            "9e99d663b7473b059713a9a37db14c02dff7d60430658188f91b822fd2a83718",
+            "26a58d6416a35e4e69beede60044867b36b3ee6a7967cb1ba661d2438d1362b4",
+            "5661d0b1e07d6fa1d2ddc9da98167c01c12317107093b9726655ad9e95ac8cc0",
+            "1f3a5d3af5ef44c51c433b42f0bb83bb7df55337e81f23fb405b784027b69b08",
+            "9356cd08679f34d59c85a3e8357e5561bce4f7cadd27dd1d9525f58462a590fa",
+            "76bfa267eb3813cb68ce266728f8a85215411718aa8555d0e03fe3281a565307",
+            "37ee6a2c1031c63d5e4e1448ff4723223e29c8750bf5b35d2734e73337aed673"
+          ],
+          "documentos_recuperados": [
+            "ej_escucha_y_autorrevision",
+            "rm_limites_prototipo",
+            "rm_alcance",
+            "ej_pulso_con_referencia",
+            "ej_pulso_con_referencia",
+            "rm_progresion",
+            "rm_niveles",
+            "rm_plan_sesion",
+            "ej_escucha_y_autorrevision",
+            "rm_estado_midi"
+          ],
+          "distancias_l2": [
+            0.287212610244751,
+            0.30050235986709595,
+            0.33896756172180176,
+            0.3924140930175781,
+            0.39291638135910034,
+            0.39740705490112305,
+            0.40179574489593506,
+            0.40680190920829773,
+            0.41847115755081177,
+            0.42251285910606384
+          ],
+          "precision_at_k": 0.2,
+          "recall_at_k": 1.0,
+          "f1": 0.33333333333333337
+        }
+      }
+    },
+    {
+      "id": "rm_v2_14_luciani_muestra",
+      "pregunta": "¿Qué instrumentos y participantes incluyó el estudio de Luciani y colegas sobre retroalimentación auditiva?",
+      "respaldo_en_corpus": true,
+      "documentos_relevantes": [
+        "luciani-2022-auditory-feedback:p3"
+      ],
+      "ids_relevantes": [
+        "169f91e095ecf118ab84fbe0dd92b5afaef8503943271bec2fd89848296a82af",
+        "1cd6fb80110eeb357de8c9f9ba778ca8ed50cc4aaec7332326c02d02b3f76c7b",
+        "23eee7126142b201c9b460fa87bf5e307396f7f494a925511854359e645782a4",
+        "9d8875ba65532fceb0b8826561321e8381cc3acc5aa5c9a3d7517d9fdb7ce5f2",
+        "cbfa32c81ee5dadaf99e6c3426d9f3dd888a9f66d04460765a99d693f03ac517",
+        "cea9313e07bd541582a98513a512bfae9a53d79b73d023d44378e9effdc0aacd",
+        "cf4656ae453c70ef542fa817474e41ef91cef1f1f0ac7f3c527282c1bfb29919",
+        "de1563539eb35816718463a0af3528d3c40330ae907f2a3c8975575b70ed3b30"
+      ],
+      "resultados_por_k": {
+        "3": {
+          "ids_recuperados": [
+            "84784f0b46cfb10407c1ba6cc4c1bce860c603f75e2f7809ada98d14d78563f3",
+            "76bfa267eb3813cb68ce266728f8a85215411718aa8555d0e03fe3281a565307",
+            "b6031e1a4edc5ca4641655696ea2556c7041e1be43a609058cd7371408727910"
+          ],
+          "documentos_recuperados": [
+            "luciani-2022-auditory-feedback:p1",
+            "ej_escucha_y_autorrevision",
+            "luciani-2022-auditory-feedback:p1"
+          ],
+          "distancias_l2": [
+            0.4222413897514343,
+            0.4353039860725403,
+            0.45255494117736816
+          ],
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "f1": 0.0
+        },
+        "5": {
+          "ids_recuperados": [
+            "84784f0b46cfb10407c1ba6cc4c1bce860c603f75e2f7809ada98d14d78563f3",
+            "76bfa267eb3813cb68ce266728f8a85215411718aa8555d0e03fe3281a565307",
+            "b6031e1a4edc5ca4641655696ea2556c7041e1be43a609058cd7371408727910",
+            "d590d1343b2726d754cec39b3be38327ba270c35d15cb30a168b7e505b0fda67",
+            "bea0f64bd0bcb4a1fe4a86903539d97e2f471284d91f6eaa44055c9c8263d196"
+          ],
+          "documentos_recuperados": [
+            "luciani-2022-auditory-feedback:p1",
+            "ej_escucha_y_autorrevision",
+            "luciani-2022-auditory-feedback:p1",
+            "luciani-2022-auditory-feedback:p5",
+            "luciani-2022-auditory-feedback:p2"
+          ],
+          "distancias_l2": [
+            0.4222413897514343,
+            0.4353039860725403,
+            0.45255494117736816,
+            0.47322288155555725,
+            0.4752486050128937
+          ],
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "f1": 0.0
+        },
+        "10": {
+          "ids_recuperados": [
+            "84784f0b46cfb10407c1ba6cc4c1bce860c603f75e2f7809ada98d14d78563f3",
+            "76bfa267eb3813cb68ce266728f8a85215411718aa8555d0e03fe3281a565307",
+            "b6031e1a4edc5ca4641655696ea2556c7041e1be43a609058cd7371408727910",
+            "d590d1343b2726d754cec39b3be38327ba270c35d15cb30a168b7e505b0fda67",
+            "bea0f64bd0bcb4a1fe4a86903539d97e2f471284d91f6eaa44055c9c8263d196",
+            "70929f9ea728087d3e3bdd58d9cb882f9517eae8074cdb8b10184e62428d0bb2",
+            "169f91e095ecf118ab84fbe0dd92b5afaef8503943271bec2fd89848296a82af",
+            "e1cc6034cb06abc0b892dc9b3537b2d94aa9cb3f028e5deb309676b30da91002",
+            "50186405ca5cd9527c8bba7bfd548c01eb6c4d8c676cf5f4d3c3302a459fc878",
+            "98f5e815ba3d6ea3ee047727c7a992df6d1455b48a4713d18daf0941d4d09e08"
+          ],
+          "documentos_recuperados": [
+            "luciani-2022-auditory-feedback:p1",
+            "ej_escucha_y_autorrevision",
+            "luciani-2022-auditory-feedback:p1",
+            "luciani-2022-auditory-feedback:p5",
+            "luciani-2022-auditory-feedback:p2",
+            "luciani-2022-auditory-feedback:p2",
+            "luciani-2022-auditory-feedback:p3",
+            "luciani-2022-auditory-feedback:p1",
+            "luciani-2022-auditory-feedback:p11",
+            "luciani-2022-auditory-feedback:p2"
+          ],
+          "distancias_l2": [
+            0.4222413897514343,
+            0.4353039860725403,
+            0.45255494117736816,
+            0.47322288155555725,
+            0.4752486050128937,
+            0.47558626532554626,
+            0.4761381149291992,
+            0.4817846119403839,
+            0.48233070969581604,
+            0.48327288031578064
+          ],
+          "precision_at_k": 0.1,
+          "recall_at_k": 0.125,
+          "f1": 0.11111111111111112
+        }
+      }
+    },
+    {
+      "id": "rm_v2_15_luciani_resultado",
+      "pregunta": "¿Qué efecto reporta el estudio de Luciani y colegas al escuchar repetidamente una interpretación grabada?",
+      "respaldo_en_corpus": true,
+      "documentos_relevantes": [
+        "luciani-2022-auditory-feedback:p10"
+      ],
+      "ids_relevantes": [
+        "514c53368e16ff7f7d5ae31cd41e9fa0b7572b7c7e707f3cc28dc7c33074e35f",
+        "56ec83ff9b88c1872be00c80203387390f0c8520c6f011351c25f27928ee2118",
+        "7d56d094f2f04954658e2a631bb71b8519d871ca9be9a0329033a936cf532578",
+        "98c73caeb61e1f37a2b2295d37289ec2b937a8f74af3a2911e755a4df25c1f71",
+        "9b4c15bc2c3a9dbbfbc86b5f5269e9facd0e73f4dedb72a7e96eb195d64aa7e0",
+        "9cb3d8a2dbea5efbaeda36f0bbd0edca4d793e0ff22c8a816e207f6067997aa5",
+        "da19b002019d0b8ff67b3da4041ceadbb07aaf0ef3fc0682e519169794c01aed",
+        "e3cb185ae33f481c5cb9f677a0810405a858b4dbc10f64259a2cb15a679e5c29"
+      ],
+      "resultados_por_k": {
+        "3": {
+          "ids_recuperados": [
+            "84784f0b46cfb10407c1ba6cc4c1bce860c603f75e2f7809ada98d14d78563f3",
+            "98c73caeb61e1f37a2b2295d37289ec2b937a8f74af3a2911e755a4df25c1f71",
+            "da018b27ba9ceb94c34d57ce2e4ef57e8cc53ead8bc7073f801961789689274b"
+          ],
+          "documentos_recuperados": [
+            "luciani-2022-auditory-feedback:p1",
+            "luciani-2022-auditory-feedback:p10",
+            "luciani-2022-auditory-feedback:p4"
+          ],
+          "distancias_l2": [
+            0.40716707706451416,
+            0.4115554094314575,
+            0.41991278529167175
+          ],
+          "precision_at_k": 0.3333333333333333,
+          "recall_at_k": 0.125,
+          "f1": 0.18181818181818182
+        },
+        "5": {
+          "ids_recuperados": [
+            "84784f0b46cfb10407c1ba6cc4c1bce860c603f75e2f7809ada98d14d78563f3",
+            "98c73caeb61e1f37a2b2295d37289ec2b937a8f74af3a2911e755a4df25c1f71",
+            "da018b27ba9ceb94c34d57ce2e4ef57e8cc53ead8bc7073f801961789689274b",
+            "7d56d094f2f04954658e2a631bb71b8519d871ca9be9a0329033a936cf532578",
+            "9b4c15bc2c3a9dbbfbc86b5f5269e9facd0e73f4dedb72a7e96eb195d64aa7e0"
+          ],
+          "documentos_recuperados": [
+            "luciani-2022-auditory-feedback:p1",
+            "luciani-2022-auditory-feedback:p10",
+            "luciani-2022-auditory-feedback:p4",
+            "luciani-2022-auditory-feedback:p10",
+            "luciani-2022-auditory-feedback:p10"
+          ],
+          "distancias_l2": [
+            0.40716707706451416,
+            0.4115554094314575,
+            0.41991278529167175,
+            0.42964452505111694,
+            0.43491601943969727
+          ],
+          "precision_at_k": 0.6,
+          "recall_at_k": 0.375,
+          "f1": 0.4615384615384615
+        },
+        "10": {
+          "ids_recuperados": [
+            "84784f0b46cfb10407c1ba6cc4c1bce860c603f75e2f7809ada98d14d78563f3",
+            "98c73caeb61e1f37a2b2295d37289ec2b937a8f74af3a2911e755a4df25c1f71",
+            "da018b27ba9ceb94c34d57ce2e4ef57e8cc53ead8bc7073f801961789689274b",
+            "7d56d094f2f04954658e2a631bb71b8519d871ca9be9a0329033a936cf532578",
+            "9b4c15bc2c3a9dbbfbc86b5f5269e9facd0e73f4dedb72a7e96eb195d64aa7e0",
+            "56ec83ff9b88c1872be00c80203387390f0c8520c6f011351c25f27928ee2118",
+            "b6031e1a4edc5ca4641655696ea2556c7041e1be43a609058cd7371408727910",
+            "191edb45b9d4f36d60b2b7a498823c1ba4789403e881c53b90236861415554c3",
+            "76bfa267eb3813cb68ce266728f8a85215411718aa8555d0e03fe3281a565307",
+            "9cb3d8a2dbea5efbaeda36f0bbd0edca4d793e0ff22c8a816e207f6067997aa5"
+          ],
+          "documentos_recuperados": [
+            "luciani-2022-auditory-feedback:p1",
+            "luciani-2022-auditory-feedback:p10",
+            "luciani-2022-auditory-feedback:p4",
+            "luciani-2022-auditory-feedback:p10",
+            "luciani-2022-auditory-feedback:p10",
+            "luciani-2022-auditory-feedback:p10",
+            "luciani-2022-auditory-feedback:p1",
+            "luciani-2022-auditory-feedback:p8",
+            "ej_escucha_y_autorrevision",
+            "luciani-2022-auditory-feedback:p10"
+          ],
+          "distancias_l2": [
+            0.40716707706451416,
+            0.4115554094314575,
+            0.41991278529167175,
+            0.42964452505111694,
+            0.43491601943969727,
+            0.4365077018737793,
+            0.4380084276199341,
+            0.4409221410751343,
+            0.44107937812805176,
+            0.44305622577667236
+          ],
+          "precision_at_k": 0.5,
+          "recall_at_k": 0.625,
+          "f1": 0.5555555555555556
+        }
+      }
+    },
+    {
+      "id": "rm_v2_16_schiavio_metodo",
+      "pregunta": "¿Cómo comparó el estudio de Schiavio y colegas la práctica de batería individual y en dúo?",
+      "respaldo_en_corpus": true,
+      "documentos_relevantes": [
+        "schiavio-2021-drum-peer:p4",
+        "schiavio-2021-drum-peer:p6"
+      ],
+      "ids_relevantes": [
+        "1bfea91bdd42276c56d38c4ce0445d5c6a92f9180f6dcd000c0fcfec31b95ca6",
+        "4338e11e0aa4627883ca2362ef01646a27976e610d802f28907409692d6dd4e6",
+        "46ccd8574ee34f6905c153e71a36c2dae2a3562471bab49dd4e29d32149effce",
+        "6f53a7d01a15746e5b44da9676e76e6630ce2dc9c96c97209081db1c2974e8b7",
+        "9fd81efde0f6fa26dbea5beade815b903a336dbafcd89b09e7b3aff0c1ff4764",
+        "acbe7b45de37620e5909d4de7c654bd821b87a9ad8b45a14c24afdef4a3a735e",
+        "e0051c5a6e2f91980182339ac83df17f93c7d3a5abd2203d7ba7c65263ade88c",
+        "eee3d76d2e4ad927f7076bb3de8683e7f23c5307a2e2fab39d7f032871d374d8",
+        "efc2fe475e51eeefc40b6020f85a4b44e71660a3d40a49b681b0ad12c59ce88a",
+        "2c309fa5958f0b71616dba2ae0f1808e4ecb3a98a84540324c0b68190df47adb",
+        "700bfbd927963bb4db7c0ad0951023ae1ffa2d199da0bb62582ab83b3be12e9d",
+        "cc7dd3016b591b3ae5d71d682833c54efe8cd534e6c5dca8b3950ab71890d580"
+      ],
+      "resultados_por_k": {
+        "3": {
+          "ids_recuperados": [
+            "c70f960d306796e6b55c007ea30b214923e9a1b767038446eea1653e70c41704",
+            "1cd35167bd5c24f05745091c04a478365cf9a9e63e185adbfa380b8e7685d6ad",
+            "46ccd8574ee34f6905c153e71a36c2dae2a3562471bab49dd4e29d32149effce"
+          ],
+          "documentos_recuperados": [
+            "schiavio-2021-drum-peer:p1",
+            "schiavio-2021-drum-peer:p2",
+            "schiavio-2021-drum-peer:p4"
+          ],
+          "distancias_l2": [
+            0.35396987199783325,
+            0.35726916790008545,
+            0.3883676528930664
+          ],
+          "precision_at_k": 0.3333333333333333,
+          "recall_at_k": 0.08333333333333333,
+          "f1": 0.13333333333333333
+        },
+        "5": {
+          "ids_recuperados": [
+            "c70f960d306796e6b55c007ea30b214923e9a1b767038446eea1653e70c41704",
+            "1cd35167bd5c24f05745091c04a478365cf9a9e63e185adbfa380b8e7685d6ad",
+            "46ccd8574ee34f6905c153e71a36c2dae2a3562471bab49dd4e29d32149effce",
+            "40c76dd3fdefd9b5d5f27ff2a472d6d4193e570f336b4d6b96a80b9c2b9c8d50",
+            "4e34f43e91391d8c8ca145b47784faf55a6b0dea8e036202de9acf1e5c440142"
+          ],
+          "documentos_recuperados": [
+            "schiavio-2021-drum-peer:p1",
+            "schiavio-2021-drum-peer:p2",
+            "schiavio-2021-drum-peer:p4",
+            "schiavio-2021-drum-peer:p2",
+            "schiavio-2021-drum-peer:p9"
+          ],
+          "distancias_l2": [
+            0.35396987199783325,
+            0.35726916790008545,
+            0.3883676528930664,
+            0.39532122015953064,
+            0.39799878001213074
+          ],
+          "precision_at_k": 0.2,
+          "recall_at_k": 0.08333333333333333,
+          "f1": 0.11764705882352941
+        },
+        "10": {
+          "ids_recuperados": [
+            "c70f960d306796e6b55c007ea30b214923e9a1b767038446eea1653e70c41704",
+            "1cd35167bd5c24f05745091c04a478365cf9a9e63e185adbfa380b8e7685d6ad",
+            "46ccd8574ee34f6905c153e71a36c2dae2a3562471bab49dd4e29d32149effce",
+            "40c76dd3fdefd9b5d5f27ff2a472d6d4193e570f336b4d6b96a80b9c2b9c8d50",
+            "4e34f43e91391d8c8ca145b47784faf55a6b0dea8e036202de9acf1e5c440142",
+            "6a228fc8cae15012fba44e766b1a60b812da5d8d27c08180f8d5cd991eb371c2",
+            "efc2fe475e51eeefc40b6020f85a4b44e71660a3d40a49b681b0ad12c59ce88a",
+            "35a7e5f92e0b912b0c004ca0165c7b3568becf9ff948e0e15681f35bcb8c3fff",
+            "59114b5f226031b94b9908a9e80c81ef7451fe2c72cb19974e5bf186efe3328c",
+            "c8fc496358d9ae0791838b99c4a353cedbf28ab78b3c3a09ca0b8d54be50c799"
+          ],
+          "documentos_recuperados": [
+            "schiavio-2021-drum-peer:p1",
+            "schiavio-2021-drum-peer:p2",
+            "schiavio-2021-drum-peer:p4",
+            "schiavio-2021-drum-peer:p2",
+            "schiavio-2021-drum-peer:p9",
+            "schiavio-2021-drum-peer:p9",
+            "schiavio-2021-drum-peer:p4",
+            "schiavio-2021-drum-peer:p7",
+            "schiavio-2021-drum-peer:p9",
+            "schiavio-2021-drum-peer:p2"
+          ],
+          "distancias_l2": [
+            0.35396987199783325,
+            0.35726916790008545,
+            0.3883676528930664,
+            0.39532122015953064,
+            0.39799878001213074,
+            0.41352760791778564,
+            0.4151914119720459,
+            0.4204006791114807,
+            0.42153429985046387,
+            0.4245624542236328
+          ],
+          "precision_at_k": 0.2,
+          "recall_at_k": 0.16666666666666666,
+          "f1": 0.1818181818181818
+        }
+      }
+    },
+    {
+      "id": "rm_v2_17_schiavio_resultado",
+      "pregunta": "Según el estudio de Schiavio y colegas, ¿qué cambió al tocar con el estímulo auditivo frente a las pausas silenciosas?",
+      "respaldo_en_corpus": true,
+      "documentos_relevantes": [
+        "schiavio-2021-drum-peer:p9"
+      ],
+      "ids_relevantes": [
+        "4e34f43e91391d8c8ca145b47784faf55a6b0dea8e036202de9acf1e5c440142",
+        "54099076bfd20b745afafe46fa4ba7ba4ccfdeced6e70edd8811f2d737fa1f23",
+        "59114b5f226031b94b9908a9e80c81ef7451fe2c72cb19974e5bf186efe3328c",
+        "6a228fc8cae15012fba44e766b1a60b812da5d8d27c08180f8d5cd991eb371c2",
+        "72247ab9101dbc9bf9e516a2512b5906244118c2ffc318046b65862111c4201c",
+        "a050c548f88c3d4adb0e7dffc95b5d3e6ff4b222f724a028a5007483a5196a51",
+        "b6b8432b08b271f5f57a798f14aee6f219127728d750f0775b2240c9ba210783",
+        "c24ef3048739f84ca57c5e6e2fcc85b2cb44ff068183815813609a8f23abfb9c"
+      ],
+      "resultados_por_k": {
+        "3": {
+          "ids_recuperados": [
+            "eee3d76d2e4ad927f7076bb3de8683e7f23c5307a2e2fab39d7f032871d374d8",
+            "9fd81efde0f6fa26dbea5beade815b903a336dbafcd89b09e7b3aff0c1ff4764",
+            "40c76dd3fdefd9b5d5f27ff2a472d6d4193e570f336b4d6b96a80b9c2b9c8d50"
+          ],
+          "documentos_recuperados": [
+            "schiavio-2021-drum-peer:p4",
+            "schiavio-2021-drum-peer:p4",
+            "schiavio-2021-drum-peer:p2"
+          ],
+          "distancias_l2": [
+            0.4364584684371948,
+            0.44954609870910645,
+            0.4508865475654602
+          ],
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "f1": 0.0
+        },
+        "5": {
+          "ids_recuperados": [
+            "eee3d76d2e4ad927f7076bb3de8683e7f23c5307a2e2fab39d7f032871d374d8",
+            "9fd81efde0f6fa26dbea5beade815b903a336dbafcd89b09e7b3aff0c1ff4764",
+            "40c76dd3fdefd9b5d5f27ff2a472d6d4193e570f336b4d6b96a80b9c2b9c8d50",
+            "c4cc58bf31f0a0415f50744c5cc5242179f88c2b33891b411aced85d3d62547c",
+            "1cd35167bd5c24f05745091c04a478365cf9a9e63e185adbfa380b8e7685d6ad"
+          ],
+          "documentos_recuperados": [
+            "schiavio-2021-drum-peer:p4",
+            "schiavio-2021-drum-peer:p4",
+            "schiavio-2021-drum-peer:p2",
+            "luciani-2022-auditory-feedback:p2",
+            "schiavio-2021-drum-peer:p2"
+          ],
+          "distancias_l2": [
+            0.4364584684371948,
+            0.44954609870910645,
+            0.4508865475654602,
+            0.45296382904052734,
+            0.45394253730773926
+          ],
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "f1": 0.0
+        },
+        "10": {
+          "ids_recuperados": [
+            "eee3d76d2e4ad927f7076bb3de8683e7f23c5307a2e2fab39d7f032871d374d8",
+            "9fd81efde0f6fa26dbea5beade815b903a336dbafcd89b09e7b3aff0c1ff4764",
+            "40c76dd3fdefd9b5d5f27ff2a472d6d4193e570f336b4d6b96a80b9c2b9c8d50",
+            "c4cc58bf31f0a0415f50744c5cc5242179f88c2b33891b411aced85d3d62547c",
+            "1cd35167bd5c24f05745091c04a478365cf9a9e63e185adbfa380b8e7685d6ad",
+            "4e34f43e91391d8c8ca145b47784faf55a6b0dea8e036202de9acf1e5c440142",
+            "e1467d210c93990370ffaddfa55974a043684b2dc288d5c601260f2bbccde7d1",
+            "03886362a0acf89c08d66bf6b252965aafcb86ed1f6e49b94c6e38fba0ca6c03",
+            "acbe7b45de37620e5909d4de7c654bd821b87a9ad8b45a14c24afdef4a3a735e",
+            "7feed8681a362fde56388883db8c8b7aeb7f85d3c8a91bcdb7a46ef637d69a65"
+          ],
+          "documentos_recuperados": [
+            "schiavio-2021-drum-peer:p4",
+            "schiavio-2021-drum-peer:p4",
+            "schiavio-2021-drum-peer:p2",
+            "luciani-2022-auditory-feedback:p2",
+            "schiavio-2021-drum-peer:p2",
+            "schiavio-2021-drum-peer:p9",
+            "schiavio-2021-drum-peer:p2",
+            "schiavio-2021-drum-peer:p3",
+            "schiavio-2021-drum-peer:p4",
+            "luciani-2022-auditory-feedback:p9"
+          ],
+          "distancias_l2": [
+            0.4364584684371948,
+            0.44954609870910645,
+            0.4508865475654602,
+            0.45296382904052734,
+            0.45394253730773926,
+            0.4559743106365204,
+            0.4563601613044739,
+            0.45681384205818176,
+            0.4620336592197418,
+            0.4641350209712982
+          ],
+          "precision_at_k": 0.1,
+          "recall_at_k": 0.125,
+          "f1": 0.11111111111111112
+        }
+      }
+    },
+    {
+      "id": "rm_v2_18_historial_personal",
+      "pregunta": "¿Cuántas sesiones completé la semana pasada?",
+      "respaldo_en_corpus": false,
+      "documentos_relevantes": [],
+      "ids_relevantes": [],
+      "resultados_por_k": {
+        "3": {
+          "ids_recuperados": [
+            "b7cf6742935ad1fe9a09bf0a5e991bf9994dad3f5ad96616d6d634b3bab7c885",
+            "7da56f8e20320812b345e7b85cafb7bb91bba3f319261a9742bd96b9ea50ba5a",
+            "9d8875ba65532fceb0b8826561321e8381cc3acc5aa5c9a3d7517d9fdb7ce5f2"
+          ],
+          "documentos_recuperados": [
+            "rm_autoevaluacion_progreso",
+            "rm_evaluacion_sesion",
+            "luciani-2022-auditory-feedback:p3"
+          ],
+          "distancias_l2": [
+            0.4893873333930969,
+            0.5440412759780884,
+            0.552619218826294
+          ],
+          "precision_at_k": null,
+          "recall_at_k": null,
+          "f1": null
+        },
+        "5": {
+          "ids_recuperados": [
+            "b7cf6742935ad1fe9a09bf0a5e991bf9994dad3f5ad96616d6d634b3bab7c885",
+            "7da56f8e20320812b345e7b85cafb7bb91bba3f319261a9742bd96b9ea50ba5a",
+            "9d8875ba65532fceb0b8826561321e8381cc3acc5aa5c9a3d7517d9fdb7ce5f2",
+            "b012297fa5790fbd8ba929bbc2a883e5c5676b94accf8910f1abbf300805ef2e",
+            "7cf89903a17b826e1a7ba1803f173680162e214639360af516bab2d7bdb147cf"
+          ],
+          "documentos_recuperados": [
+            "rm_autoevaluacion_progreso",
+            "rm_evaluacion_sesion",
+            "luciani-2022-auditory-feedback:p3",
+            "ej_repeticion_con_objetivo",
+            "rm_memoria"
+          ],
+          "distancias_l2": [
+            0.4893873333930969,
+            0.5440412759780884,
+            0.552619218826294,
+            0.562188982963562,
+            0.5816576480865479
+          ],
+          "precision_at_k": null,
+          "recall_at_k": null,
+          "f1": null
+        },
+        "10": {
+          "ids_recuperados": [
+            "b7cf6742935ad1fe9a09bf0a5e991bf9994dad3f5ad96616d6d634b3bab7c885",
+            "7da56f8e20320812b345e7b85cafb7bb91bba3f319261a9742bd96b9ea50ba5a",
+            "9d8875ba65532fceb0b8826561321e8381cc3acc5aa5c9a3d7517d9fdb7ce5f2",
+            "b012297fa5790fbd8ba929bbc2a883e5c5676b94accf8910f1abbf300805ef2e",
+            "7cf89903a17b826e1a7ba1803f173680162e214639360af516bab2d7bdb147cf",
+            "cee383978c3ea312a47261b126d2b71f0ad658079f4faa9a8ecdd79691a0131b",
+            "374cc2cb06efed2416ebf689dea3bfe1e726ca01f597aed5fa0b7c73a9817228",
+            "bd78d5b1230baebba6ee17eaa61b500363a986ab4e0e4c59187a8a4faf37d0b3",
+            "9356cd08679f34d59c85a3e8357e5561bce4f7cadd27dd1d9525f58462a590fa",
+            "65f4c103de62bb274eefe36e0393e693054b5a5b81717581ed12bd8263692c2c"
+          ],
+          "documentos_recuperados": [
+            "rm_autoevaluacion_progreso",
+            "rm_evaluacion_sesion",
+            "luciani-2022-auditory-feedback:p3",
+            "ej_repeticion_con_objetivo",
+            "rm_memoria",
+            "schiavio-2021-drum-peer:p5",
+            "platz-2014-deliberate-practice-meta:p1",
+            "rm_guardado",
+            "rm_plan_sesion",
+            "rm_persistencia"
+          ],
+          "distancias_l2": [
+            0.4893873333930969,
+            0.5440412759780884,
+            0.552619218826294,
+            0.562188982963562,
+            0.5816576480865479,
+            0.5846246480941772,
+            0.5875962376594543,
+            0.5915892124176025,
+            0.5926633477210999,
+            0.5933376550674438
+          ],
+          "precision_at_k": null,
+          "recall_at_k": null,
+          "f1": null
+        }
+      }
+    },
+    {
+      "id": "rm_v2_19_dificultad_personal",
+      "pregunta": "¿Qué dificultad registré en mi última práctica?",
+      "respaldo_en_corpus": false,
+      "documentos_relevantes": [],
+      "ids_relevantes": [],
+      "resultados_por_k": {
+        "3": {
+          "ids_recuperados": [
+            "b7cf6742935ad1fe9a09bf0a5e991bf9994dad3f5ad96616d6d634b3bab7c885",
+            "9d8875ba65532fceb0b8826561321e8381cc3acc5aa5c9a3d7517d9fdb7ce5f2",
+            "b012297fa5790fbd8ba929bbc2a883e5c5676b94accf8910f1abbf300805ef2e"
+          ],
+          "documentos_recuperados": [
+            "rm_autoevaluacion_progreso",
+            "luciani-2022-auditory-feedback:p3",
+            "ej_repeticion_con_objetivo"
+          ],
+          "distancias_l2": [
+            0.38293561339378357,
+            0.463943749666214,
+            0.5015166997909546
+          ],
+          "precision_at_k": null,
+          "recall_at_k": null,
+          "f1": null
+        },
+        "5": {
+          "ids_recuperados": [
+            "b7cf6742935ad1fe9a09bf0a5e991bf9994dad3f5ad96616d6d634b3bab7c885",
+            "9d8875ba65532fceb0b8826561321e8381cc3acc5aa5c9a3d7517d9fdb7ce5f2",
+            "b012297fa5790fbd8ba929bbc2a883e5c5676b94accf8910f1abbf300805ef2e",
+            "26a58d6416a35e4e69beede60044867b36b3ee6a7967cb1ba661d2438d1362b4",
+            "e61cb572cdd68451343bdf1f10b1ab76de3f00cc97c4b8b1930acf74e604f048"
+          ],
+          "documentos_recuperados": [
+            "rm_autoevaluacion_progreso",
+            "luciani-2022-auditory-feedback:p3",
+            "ej_repeticion_con_objetivo",
+            "ej_pulso_con_referencia",
+            "ej_repeticion_con_objetivo"
+          ],
+          "distancias_l2": [
+            0.38293561339378357,
+            0.463943749666214,
+            0.5015166997909546,
+            0.5077441334724426,
+            0.5177101492881775
+          ],
+          "precision_at_k": null,
+          "recall_at_k": null,
+          "f1": null
+        },
+        "10": {
+          "ids_recuperados": [
+            "b7cf6742935ad1fe9a09bf0a5e991bf9994dad3f5ad96616d6d634b3bab7c885",
+            "9d8875ba65532fceb0b8826561321e8381cc3acc5aa5c9a3d7517d9fdb7ce5f2",
+            "b012297fa5790fbd8ba929bbc2a883e5c5676b94accf8910f1abbf300805ef2e",
+            "26a58d6416a35e4e69beede60044867b36b3ee6a7967cb1ba661d2438d1362b4",
+            "e61cb572cdd68451343bdf1f10b1ab76de3f00cc97c4b8b1930acf74e604f048",
+            "3cb13a52f6b6937db4a0583dd3680f748babdb43e3cdfc281a3dfceee2fe2765",
+            "76bfa267eb3813cb68ce266728f8a85215411718aa8555d0e03fe3281a565307",
+            "9e99d663b7473b059713a9a37db14c02dff7d60430658188f91b822fd2a83718",
+            "be987645a642b333fc2eda6b12ab8b6d52ea5869a8511eba760406fce82b1475",
+            "9e6b7446f979ae4a87d97af9bb85e086ba40ef74773eaf3f3930c57bdf91fc48"
+          ],
+          "documentos_recuperados": [
+            "rm_autoevaluacion_progreso",
+            "luciani-2022-auditory-feedback:p3",
+            "ej_repeticion_con_objetivo",
+            "ej_pulso_con_referencia",
+            "ej_repeticion_con_objetivo",
+            "ej_escucha_y_autorrevision",
+            "ej_escucha_y_autorrevision",
+            "ej_pulso_con_referencia",
+            "luciani-2022-auditory-feedback:p9",
+            "platz-2014-deliberate-practice-meta:p1"
+          ],
+          "distancias_l2": [
+            0.38293561339378357,
+            0.463943749666214,
+            0.5015166997909546,
+            0.5077441334724426,
+            0.5177101492881775,
+            0.525515079498291,
+            0.5341054201126099,
+            0.5407552123069763,
+            0.5432233810424805,
+            0.5591849088668823
+          ],
+          "precision_at_k": null,
+          "recall_at_k": null,
+          "f1": null
+        }
+      }
+    },
+    {
+      "id": "rm_v2_20_midi",
+      "pregunta": "¿Qué notas MIDI toqué ayer y con qué velocidad golpeé cada pad?",
+      "respaldo_en_corpus": false,
+      "documentos_relevantes": [],
+      "ids_relevantes": [],
+      "resultados_por_k": {
+        "3": {
+          "ids_recuperados": [
+            "37ee6a2c1031c63d5e4e1448ff4723223e29c8750bf5b35d2734e73337aed673",
+            "9e99d663b7473b059713a9a37db14c02dff7d60430658188f91b822fd2a83718",
+            "3cb13a52f6b6937db4a0583dd3680f748babdb43e3cdfc281a3dfceee2fe2765"
+          ],
+          "documentos_recuperados": [
+            "rm_estado_midi",
+            "ej_pulso_con_referencia",
+            "ej_escucha_y_autorrevision"
+          ],
+          "distancias_l2": [
+            0.49588829278945923,
+            0.548348069190979,
+            0.5672441720962524
+          ],
+          "precision_at_k": null,
+          "recall_at_k": null,
+          "f1": null
+        },
+        "5": {
+          "ids_recuperados": [
+            "37ee6a2c1031c63d5e4e1448ff4723223e29c8750bf5b35d2734e73337aed673",
+            "9e99d663b7473b059713a9a37db14c02dff7d60430658188f91b822fd2a83718",
+            "3cb13a52f6b6937db4a0583dd3680f748babdb43e3cdfc281a3dfceee2fe2765",
+            "b012297fa5790fbd8ba929bbc2a883e5c5676b94accf8910f1abbf300805ef2e",
+            "e61cb572cdd68451343bdf1f10b1ab76de3f00cc97c4b8b1930acf74e604f048"
+          ],
+          "documentos_recuperados": [
+            "rm_estado_midi",
+            "ej_pulso_con_referencia",
+            "ej_escucha_y_autorrevision",
+            "ej_repeticion_con_objetivo",
+            "ej_repeticion_con_objetivo"
+          ],
+          "distancias_l2": [
+            0.49588829278945923,
+            0.548348069190979,
+            0.5672441720962524,
+            0.5679525136947632,
+            0.5700558423995972
+          ],
+          "precision_at_k": null,
+          "recall_at_k": null,
+          "f1": null
+        },
+        "10": {
+          "ids_recuperados": [
+            "37ee6a2c1031c63d5e4e1448ff4723223e29c8750bf5b35d2734e73337aed673",
+            "9e99d663b7473b059713a9a37db14c02dff7d60430658188f91b822fd2a83718",
+            "3cb13a52f6b6937db4a0583dd3680f748babdb43e3cdfc281a3dfceee2fe2765",
+            "b012297fa5790fbd8ba929bbc2a883e5c5676b94accf8910f1abbf300805ef2e",
+            "e61cb572cdd68451343bdf1f10b1ab76de3f00cc97c4b8b1930acf74e604f048",
+            "807b0f7466ecc4e0fe777f814002c334ddbbfe7fc19517bef8fae5048077d805",
+            "4e34f43e91391d8c8ca145b47784faf55a6b0dea8e036202de9acf1e5c440142",
+            "46ccd8574ee34f6905c153e71a36c2dae2a3562471bab49dd4e29d32149effce",
+            "b7cf6742935ad1fe9a09bf0a5e991bf9994dad3f5ad96616d6d634b3bab7c885",
+            "965bbb94b4a6a19064c0eca30f0976e039e46fcf6b23a139d8545f526c325054"
+          ],
+          "documentos_recuperados": [
+            "rm_estado_midi",
+            "ej_pulso_con_referencia",
+            "ej_escucha_y_autorrevision",
+            "ej_repeticion_con_objetivo",
+            "ej_repeticion_con_objetivo",
+            "schiavio-2021-drum-peer:p7",
+            "schiavio-2021-drum-peer:p9",
+            "schiavio-2021-drum-peer:p4",
+            "rm_autoevaluacion_progreso",
+            "schiavio-2021-drum-peer:p2"
+          ],
+          "distancias_l2": [
+            0.49588829278945923,
+            0.548348069190979,
+            0.5672441720962524,
+            0.5679525136947632,
+            0.5700558423995972,
+            0.5757431983947754,
+            0.5767300724983215,
+            0.577495813369751,
+            0.5776388645172119,
+            0.5785273909568787
+          ],
+          "precision_at_k": null,
+          "recall_at_k": null,
+          "f1": null
+        }
+      }
+    }
+  ]
+}
