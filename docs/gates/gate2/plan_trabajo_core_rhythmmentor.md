@@ -4,11 +4,11 @@ Este plan convierte las brechas identificadas en tareas concretas. El orden resp
 
 ## Alcance y estado inicial
 
-- [ ] Usar como raíz del proyecto `Proyecto IA Skillnest` (el directorio abierto como `RhythmMentor` está vacío salvo por `visualizations/`).
-- [ ] Antes de implementar, revisar `git status` y conservar los cambios locales ya existentes en `docs/TODO.md`, `corpus/`, `vectorstore_ejemplo/`, `postman/` y otros archivos sin seguimiento.
-- [ ] No usar `vectorstore_ejemplo/` como índice final de RhythmMentor: contiene material de ejemplo de otro dominio.
-- [ ] Mantener `.env` y credenciales fuera de Git. No incluir preguntas, respuestas, sesiones ni datos personales sin filtrar en logs o evidencias.
-- [ ] Tratar este documento como plan: las casillas no marcadas todavía no están implementadas ni verificadas.
+- Usar como raíz del proyecto `Proyecto IA Skillnest`.
+- Antes de implementar, revisar `git status` y conservar los cambios locales ya existentes en `docs/TODO.md`, `corpus/`, `vectorstore_ejemplo/`, `postman/` y otros archivos sin seguimiento.
+- No usar `vectorstore_ejemplo/` como índice final de RhythmMentor: contiene material de ejemplo de otro dominio.
+- Mantener `.env` y credenciales fuera de Git. No incluir preguntas, respuestas, sesiones ni datos personales sin filtrar en logs o evidencias.
+- Tratar este documento como plan: las casillas no marcadas todavía no están implementadas ni verificadas.
 
 ## Fase 1 — Corpus e indexación persistente
 
@@ -258,8 +258,8 @@ Este plan convierte las brechas identificadas en tareas concretas. El orden resp
 - [x] Ejecutar con dobles de prueba una consulta respaldada, una pregunta fuera del umbral, una entrada sospechosa, una cita inválida y guardados aprobados/rechazados.
 - [x] Ejecutar el flujo real con Gemini después de pasar las pruebas simuladas; registrar tres casos y las comparaciones de `k` en `docs/evidencia_gate2.md`.
 - [x] Seguir el README desde un clon directo de GitHub; verificar previsualización, indexación real y una consulta con cita válida. Evidencia en `docs/evidencia_gate2.md`.
-- [x] Confirmé la instalación de dependencias en un venv temporal nuevo y pasé la prueba específica de Gate 2 el 2026-11-30.
-- [ ] Completar la autoevaluación de las seis dimensiones del Gate 2 y confirmar personalmente los cuatro criterios no compensables.
+- [x] Se confirmó la instalación de dependencias en un venv temporal nuevo y se aprobó la prueba específica de Gate 2 el 2026-11-30.
+- [ ] Pendiente: completar la autoevaluación de las seis dimensiones del Gate 2 y confirmar los cuatro criterios no compensables.
 - [x] Revisar `git status`: credenciales, `.env`, `data/`, índices, logs operativos y trazas están ignorados; el JSONL de latencia está versionado como evidencia con preguntas fijas y métricas. Excluir `vectorstore_ejemplo/` y otros archivos ajenos al Gate del commit.
 
 **Criterio de cierre**

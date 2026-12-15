@@ -1,6 +1,6 @@
 # Pendientes técnicos y decisiones de producto
 
-Actualizado el 2026-12-11. Los requisitos implementados del Gate 3 están marcados y enlazados a evidencia; este archivo conserva mejoras y decisiones que siguen abiertas. La partitura tradicional, el chat y la integración MIDI no forman parte del MVP.
+Actualizado el 2026-12-15. Los requisitos implementados del Gate 3 están marcados y enlazados a evidencia; este archivo conserva mejoras y decisiones que siguen abiertas. La partitura tradicional, el chat y la integración MIDI no forman parte del MVP.
 
 ## Estado del MVP Gate 3
 
@@ -11,7 +11,7 @@ Actualizado el 2026-12-11. Los requisitos implementados del Gate 3 están marcad
 - [x] Componer API y frontend con Docker/Nginx; mantener el secreto en el entorno del API y persistir los datos.
 - [x] Registrar una ejecución end-to-end real de generación, guardado, feedback, historial y progreso en [evidencia_e2e_demo.md](operations/evidencia_e2e_demo.md).
 - [x] Completar la revisión final de accesibilidad, contraste, responsive y recorrido de error/abstención descrita en [tasks.md](../.kiro/specs/frontend/tasks.md), paso 11.
-- [ ] Completar las verificaciones obligatorias abiertas del [checklist Gate 3](gates/gate3/checklist-hitos-entregables.md): medir latencia/costo y cerrar CA-01 a CA-23; preparar y ensayar la demo/defensa; verificar los criterios no compensables.
+- [ ] **Seguimiento posterior al cierre de Gate 3:** cargar e indexar los 500 ejercicios de batería que aún no forman parte del corpus y ampliar la suite CA-14. La línea base de 20 consultas queda registrada con P@3 0,294, R@3 0,659 y F1 0,377, bajo el objetivo de 0,70; no se presenta como cumplimiento del umbral. Repetir precision@k, recall@k y F1 con etiquetas de relevancia revisadas y comparar contra esta base. CA-15 cumplió 20/20 HTTP 200 y 20/20 en 30 s. El cierre de S2 y los cuatro no compensables están reunidos en [el resumen de cierre](gates/gate3/cierre_s2_no_compensables_2026-12-15.md); los resultados detallados están en [el informe CA](gates/gate3/resultados_ca_2026-12-15.md).
 
 ### Entregables opcionales de los cores 41, 43 y 45
 
@@ -63,7 +63,7 @@ Actualizado el 2026-12-11. Los requisitos implementados del Gate 3 están marcad
 
 ### Progreso, agentes y mantenimiento
 
-- [ ] Añadir pruebas de adaptación de progreso con cero, una y al menos cuatro autoevaluaciones; confirmar que solo se usan las tres más recientes.
+- [x] Se añadieron pruebas de adaptación de progreso con cero, una y cuatro autoevaluaciones; se confirmó que la API solo usa las tres más recientes.
 - [ ] Diferenciar en la observabilidad de la herramienta un rechazo explícito de un timeout.
 - [ ] Probar manualmente el timeout en Windows; las pruebas automatizadas actuales corren en el entorno macOS.
 - [ ] Revisar la migración desde `InMemoryChatMessageHistory`, que genera una advertencia de obsolescencia con la versión instalada de LangChain.

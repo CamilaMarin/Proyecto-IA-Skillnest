@@ -160,7 +160,25 @@ docker compose up --build -d
 - Documentación de la API a través del frontend: <http://localhost:8080/api/docs>
 - Para cambiar el puerto del frontend, define `FRONTEND_PORT` en `.env`.
 
-Compose ejecuta la API y sirve desde Nginx la aplicación React de práctica, revisión, secuenciador, guardado, historial y progreso. SQLite persiste en el volumen `sesiones`; Chroma se monta desde `./vectorstore_rhythmmentor` para esta demo de una sola instancia. La clave se inyecta al contenedor de API como variable de entorno y no se copia a la imagen. El recorrido end-to-end está documentado en [la evidencia del demo](docs/operations/evidencia_e2e_demo.md). La revisión de accesibilidad, responsive, contraste y recorrido del frontend está completada; los pendientes de entrega de Gate 3 están resumidos en [docs/TODO.md](docs/TODO.md) y el [checklist](docs/gates/gate3/checklist-hitos-entregables.md).
+Compose ejecuta la API y sirve desde Nginx la aplicación React de práctica, revisión, secuenciador, guardado, historial y progreso. SQLite persiste en el volumen `sesiones`; Chroma se monta desde `./vectorstore_rhythmmentor` para esta demo de una sola instancia. La clave se inyecta al contenedor de API como variable de entorno y no se copia a la imagen. El recorrido end-to-end está documentado en [la evidencia del demo](docs/operations/evidencia_e2e_demo.md). La revisión de accesibilidad, responsive, contraste y recorrido del frontend está completada; el [checklist](docs/gates/gate3/checklist-hitos-entregables.md) registra el cierre de la entrega y [docs/TODO.md](docs/TODO.md) conserva el seguimiento posterior, incluida la ampliación futura de CA-14.
+
+## Demo del flujo actual
+
+Gate 3 se presentó en vivo y se probó el flujo completo. Las corridas del 9 y del 15 de diciembre se conservan en [evidencia E2E](docs/operations/evidencia_e2e_demo.md). El [resumen de cierre S2](docs/gates/gate3/cierre_s2_no_compensables_2026-12-15.md) reúne los no compensables y materiales de defensa. El [informe CA-01 a CA-23](docs/gates/gate3/resultados_ca_2026-12-15.md) recoge los resultados: la entrega se cierra con CA-14 como línea base del corpus indexado (P@3 0,294; R@3 0,659; F1 0,377), bajo el objetivo de 0,70; CA-15 cumplió 20/20 dentro de 30 s. Se ampliará la evaluación cuando se carguen los 500 ejercicios pendientes. Esta vista resume el recorrido de la aplicación; no es una grabación de pantalla:
+
+```mermaid
+flowchart LR
+    A[Docker Compose] --> B[Frontend React servido por Nginx]
+    B --> C[API FastAPI]
+    C --> D[Generación con Gemini y recuperación Chroma]
+    D --> E[Propuesta con fuentes]
+    E --> F[Revisión y confirmación de guardado]
+    F --> G[Feedback de práctica]
+    G --> H[Historial y progreso]
+    D --> I[Abstención si falta respaldo]
+```
+
+No se requiere entregar video y este repositorio no contiene una grabación reciente. Para mostrar interacción real en GitHub, se puede añadir un GIF breve capturado de la versión actual (generación, fuentes, práctica y progreso) en `docs/gates/gate3/evidencias/` y enlazarlo aquí con `![Demo de RhythmMentor](docs/gates/gate3/evidencias/demo-rhythmmentor.gif)`. Una captura de pantalla también sirve para una vista fija; los mockups de diseño no deben presentarse como evidencia del comportamiento implementado.
 
 Para ejecutar el registro de pruebas contra la API servida a través del frontend:
 

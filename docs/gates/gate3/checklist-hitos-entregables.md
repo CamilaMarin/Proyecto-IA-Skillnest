@@ -44,14 +44,14 @@ Una tarea puede llevar más de una etiqueta cuando contribuye a ambos entregable
 ### H3 · 6–8 dic. · progreso, guardado y pruebas internas · 11 h
 
 - [x] **[GATE 3]** Completar feedback SQLite y consultar las tres autoevaluaciones más recientes; el flujo se recorrió vía API en [la evidencia end-to-end](../../operations/evidencia_e2e_demo.md).
-- [ ] **[GATE 3]** Añadir pruebas de adaptación con cero, una y cuatro autoevaluaciones y confirmar que solo se consideran las tres más recientes.
+- [x] **[GATE 3]** Se añadieron pruebas con cero, una y cuatro autoevaluaciones; la de cuatro confirma que se consideran las tres más recientes y se excluye la más antigua. Ver `api/test/test_api.py` y `tests/test_limite_tempo_progreso.py`.
 - [x] **[GATE 3]** Aplicar la regla de adaptación y exigir confirmación explícita antes de guardar; cubrir el rechazo sin confirmación. La confirmación no tiene vencimiento.
 - [x] **[CORE 36]** Crear `api/test/test_api.py`, parametrizado sobre `api/casos.py` con `fastapi.testclient.TestClient`, y comprobar estado y contenido esperado para cada caso.
 - [x] **[CORE 36]** Ejecutar los casos desde `pytest` y comprobar que los errores `404`, `405` y `422` mantienen el formato documentado.
 - [x] **[CORE 36]** Hacer una prueba de mutación controlada: quitar temporalmente una validación, comprobar que el caso relacionado falla y restaurar la validación.
 - [x] **[GATE 3]** Implementar la cuadrícula de 16 pasos y reproducción/pausa local en el frontend.
 
-**Entregables:** `api/test/test_api.py`; feedback y confirmación de guardado cubiertos; adaptación implementada con pruebas de límites pendientes; patrón visual y reproducción implementados.
+**Entregables:** `api/test/test_api.py`; feedback y confirmación de guardado cubiertos; adaptación probada con cero, una y cuatro autoevaluaciones; patrón visual y reproducción implementados.
 
 ### H4 · 9–11 dic. · integración navegador/servicio y contenedores · 12 h
 
@@ -70,9 +70,11 @@ Una tarea puede llevar más de una etiqueta cuando contribuye a ambos entregable
 - [x] **[CORE 36]** Ejecutar `python -m api.registrar_pruebas` y generar `api/docs/registro_pruebas.md` con fecha, servicio probado, resultado y una fila por caso; repetir la corrida final antes de entregar y confirmar que todos los casos pasan.
 - [x] **[CORE 36]** Confirmar que las dependencias requeridas —FastAPI, Uvicorn, Pydantic, `httpx2` y pytest— están fijadas en el `requirements.txt` del proyecto.
 - [x] **[GATE 3]** Ejecutar el recorrido end-to-end con Gemini/Chroma reales y datos de demo a través de Docker Compose; verificar generación, guardado, feedback, historial y progreso en [la evidencia](../../operations/evidencia_e2e_demo.md).
-- [ ] **[GATE 3]** Medir latencia/costo del recorrido completo y cerrar resultados de CA-01 a CA-23.
+- [x] **[GATE 3]** Medir latencia/costo y registrar el estado de CA-01 a CA-23 en [el informe de resultados](resultados_ca_2026-12-15.md). La entrega se cierra con CA-14 como línea base con salvedad de alcance; CA-15 cumplió 20/20 dentro de 30 s.
+- [x] **[GATE 3]** Evaluar y documentar CA-14: la suite actual de 20 consultas obtuvo P@3 = 0,294, R@3 = 0,659 y F1 = 0,377. P@3/R@3 quedan bajo 0,70; se conserva ese resultado sin alterar métricas ni umbral. Se deja para una etapa posterior cargar los 500 ejercicios aún no indexados y repetir la medición ampliada.
+- [x] **[GATE 3]** Repetir CA-15 con pausa de 15 s entre consultas y espera configurada de 180 s antes de un reintento: se completaron 20/20 respuestas HTTP 200, todas dentro de 30 s y sin reintentos. El costo estimado total fue USD 0,0516016. La corrida parcial previa con errores 502 se conserva.
 - [x] **[GATE 3]** Documentar instalación y ejecución vigentes en el README principal y en `api/README.md`.
-- [ ] **[GATE 3]** Preparar la evidencia y el ensayo de demo; dejar del 15 al 17 de diciembre para contingencia final.
+- [x] **[GATE 3]** Se realizó la demo en vivo y se probó el flujo completo; el registro se actualizó el 15 de diciembre en [evidencia E2E](../../operations/evidencia_e2e_demo.md). No quedó anotada la fecha exacta de la presentación, su duración, los comandos ni las salidas. No se exige video.
 
 **Entregables:** `api/registrar_pruebas.py`, `api/docs/registro_pruebas.md`, evidencia end-to-end y README actualizado.
 
@@ -91,9 +93,9 @@ Core 38 y S2 completan entregables comprometidos. Los ítems de Core 41, 43 y 45
 - [ ] **[OPCIONAL · CORE 45]** Registrar decisiones de arquitectura vigentes, alternativas y razones, incluidos límites conocidos y decisiones revisables.
 - [x] **[CORE 36 · REQUERIDO]** Documentar cada endpoint con método, ruta, propósito, parámetros/cuerpo, respuestas y ejemplos; mantenerla coherente con OpenAPI en [`api/README.md`](../../../api/README.md).
 - [ ] **[OPCIONAL · CORE 45]** Realizar una prueba de transferencia desde un entorno limpio o por una persona que no escribió la API.
-- [ ] **[CORE S2] [GATE 3]** Preparar y ejecutar una demostración en vivo del recorrido principal end-to-end, incluyendo arranque, generación, fuentes, feedback/guardado y manejo de una condición sin respaldo.
-- [ ] **[CORE S2] [GATE 3]** Preparar defensa técnica con arquitectura, criterios de aceptación, resultados de pruebas, riesgos/mitigaciones y limitaciones; dejar claro qué piezas son reales, simuladas o de respaldo.
-- [ ] **[CORE S2]** Verificar los criterios no compensables del Gate 3 y reunir código/contenedor, README, matrices de prueba y riesgo, evidencia de demo y defensa en una ubicación fácil de presentar.
+- [x] **[CORE S2] [GATE 3]** Se preparó y realizó una demostración en vivo del recorrido principal end-to-end: arranque, generación, fuentes, feedback/guardado y una condición sin respaldo. La fecha exacta de la presentación no quedó anotada; el registro está en [evidencia E2E](../../operations/evidencia_e2e_demo.md).
+- [x] **[CORE S2] [GATE 3]** Se preparó y presentó la defensa técnica. La comprobación de cada afirmación contra evidencia está en el [informe de resultados](resultados_ca_2026-12-15.md); no se registraron tiempos ni salidas de la presentación.
+- [x] **[CORE S2]** Verificar los criterios no compensables y reunir código/contenedor, README, matrices de prueba y riesgo, evidencia de demo y defensa en el [resumen de cierre S2](cierre_s2_no_compensables_2026-12-15.md). NC-1 a NC-4 cumplen según la evidencia disponible. Gate 3 y S2 quedan cerrados para el alcance entregado, con la salvedad de CA-14 y su evaluación futura tras ampliar el corpus.
 
 **Entregables comprometidos:** `compose.yaml`, `.env.example`, `.gitignore`, documentación de API de Core 36 y evidencia/guion de demo y defensa. **Opcionales:** registro reproducible ampliado (Core 41), matriz de riesgos verificada (Core 43), decisiones/limitaciones y prueba de transferencia (Core 45).
 
@@ -125,12 +127,12 @@ La actividad del curso usa una carpeta `servicio/`; la aplicación FastAPI y sus
 
 | Entregable de la actividad | Ubicación en este proyecto | Estado |
 | --- | --- | --- |
-| Servicio FastAPI, esquemas y errores | `api/servicio/main.py`, `api/servicio/esquemas.py`, `api/servicio/errores.py`, `api/servicio/servicios.py` | Implementado inicialmente; falta ejecutar y completar la verificación de contratos/OpenAPI. |
-| Casos válidos e inválidos | `api/casos.py` | Implementados; falta ejecutarlos contra el servicio levantado. |
-| Pruebas internas | `api/test/test_api.py` | Implementadas con `TestClient`; falta ejecutarlas. |
-| Cliente HTTP externo | `api/cliente_externo.py` | Adaptado para reutilizar `api/casos.py`; requiere servicio levantado. |
-| Generador del registro externo | `api/registrar_pruebas.py` | Revisado y apuntando al registro de Gate 3; falta ejecutarlo contra el servicio levantado. |
-| Registro generado | `api/docs/registro_pruebas.md` | Pendiente de generar con una corrida real. |
+| Servicio FastAPI, esquemas y errores | `api/servicio/main.py`, `api/servicio/esquemas.py`, `api/servicio/errores.py`, `api/servicio/servicios.py` | Verificado en Docker; 17/17 casos externos aprobados el 2026-12-15. Registro en `docs/gates/gate3/evidencias/registro_api_2026-12-15.md`. |
+| Casos válidos e inválidos | `api/casos.py` | Ejecutados contra la API en Docker; 17/17 aprobados. |
+| Pruebas internas | `api/test/test_api.py` | `./venv/bin/python -m pytest -q`: 144 aprobadas el 2026-12-15. |
+| Cliente HTTP externo | `api/cliente_externo.py` | Reutiliza `api/casos.py`; la matriz se ejecutó contra la API levantada en Docker. |
+| Generador del registro externo | `api/registrar_pruebas.py` | Ejecutado contra la API del contenedor el 2026-12-15; 17/17 casos. |
+| Registro generado | `docs/gates/gate3/evidencias/registro_api_2026-12-15.md` | El reporte fechado se conserva junto a las demás evidencias de Gate 3. |
 | Dependencias con versiones fijas | `requirements.txt` | FastAPI, Uvicorn, Pydantic, `httpx2` y pytest tienen versiones fijadas. |
 
 ## Relación con la planificación vigente
