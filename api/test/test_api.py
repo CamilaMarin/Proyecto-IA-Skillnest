@@ -1,5 +1,7 @@
 """Pruebas de contrato con FastAPI TestClient; no requieren Gemini ni Chroma."""
 
+import sqlite3
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -60,6 +62,54 @@ def test_feedback_reciente_vacio(cliente_api):
 
     assert respuesta.status_code == 200
     assert respuesta.json() == {"registros": []}
+
+
+def test_progreso_conserva_una_autoevaluacion(cliente_api):
+    guardada = cliente_api.post("/api/v1/sessions", json=api_caso_sesion())
+    assert guardada.status_code == 201
+    respuesta_feedback = cliente_api.post(
+        f"/api/v1/sessions/{guardada.json()['id']}/feedback",
+        json={"completada": True, "dificultad_percibida": 4, "comentario": "una"},
+    )
+    assert respuesta_feedback.status_code == 201
+
+    respuesta = cliente_api.get("/api/v1/progress?limit=3")
+
+    assert respuesta.status_code == 200
+    assert [fila["comentario"] for fila in respuesta.json()["registros"]] == ["una"]
+
+
+def test_progreso_con_cuatro_evaluaciones_excluye_la_mas_antigua(cliente_api, tmp_path):
+    comentarios = ["mas-antigua", "segunda", "tercera", "mas-reciente"]
+    for comentario in comentarios:
+        guardada = cliente_api.post("/api/v1/sessions", json=api_caso_sesion())
+        assert guardada.status_code == 201
+        respuesta_feedback = cliente_api.post(
+            f"/api/v1/sessions/{guardada.json()['id']}/feedback",
+            json={"completada": True, "dificultad_percibida": 3, "comentario": comentario},
+        )
+        assert respuesta_feedback.status_code == 201
+
+    ruta_db = tmp_path / "sesiones-test.db"
+    with sqlite3.connect(ruta_db) as conexion:
+        for posicion, comentario in enumerate(comentarios):
+            conexion.execute(
+                "UPDATE feedback SET creado_en = ? WHERE comentario = ?",
+                (f"2026-12-15T00:00:0{posicion}+00:00", comentario),
+            )
+
+    respuesta = cliente_api.get("/api/v1/progress?limit=3")
+
+    assert respuesta.status_code == 200
+    filas = respuesta.json()["registros"]
+    assert [fila["comentario"] for fila in filas] == ["mas-reciente", "tercera", "segunda"]
+    assert all(fila["comentario"] != "mas-antigua" for fila in filas)
+
+
+def api_caso_sesion():
+    from api.casos import SESION_CONFIRMADA
+
+    return {**SESION_CONFIRMADA, "ejercicios": [dict(ejercicio) for ejercicio in SESION_CONFIRMADA["ejercicios"]]}
 
 
 def test_generacion_con_abstencion_y_sin_fuentes(cliente_api):
