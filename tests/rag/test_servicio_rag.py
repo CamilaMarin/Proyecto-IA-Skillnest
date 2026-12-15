@@ -76,6 +76,33 @@ def test_consulta_respaldada_devuelve_cita_y_metadatos(tmp_path):
     assert all("pregunta" not in evento for evento in leer_log(ruta))
 
 
+def test_consulta_devuelve_una_fuente_por_source_id(tmp_path):
+    pulso_a = doc("Primer segmento del pulso.", source_id="ejercicio:pulso")
+    pulso_b = doc("Segundo segmento del pulso.", source_id="ejercicio:pulso")
+    repeticion = doc(
+        "Segmento de repetición.",
+        source_id="ejercicio:repeticion",
+        fuente="Catálogo propio de RhythmMentor (repetición)",
+    )
+    app, _, modelo, _ = servicio(
+        tmp_path,
+        [(pulso_a, 0.1), (pulso_b, 0.12), (repeticion, 0.15)],
+        respuesta="Practica el pulso y luego elige un patrón [1, 2].",
+    )
+
+    resultado = app.consultar("¿Cómo practico el pulso?", k=3)
+
+    assert resultado["estado"] == "respondida"
+    assert resultado["fuentes"] == {
+        "1": "Guía propia (rm_estado_midi)",
+        "2": "Catálogo propio de RhythmMentor (repetición)",
+    }
+    contexto = modelo.mensajes[1].content
+    assert contexto.count("[1] Fuente:") == 1
+    assert "Primer segmento del pulso." in contexto
+    assert "Segundo segmento del pulso." in contexto
+
+
 def test_inyeccion_en_consulta_no_consulta_indice_ni_modelo(tmp_path):
     app, embeddings, modelo, ruta = servicio(tmp_path, [(doc(), 0.12)])
 

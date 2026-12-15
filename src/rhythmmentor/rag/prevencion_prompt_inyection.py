@@ -2,6 +2,7 @@
 
 import re
 import unicodedata
+from collections import OrderedDict
 from html import escape
 
 from langchain_core.documents import Document
@@ -75,6 +76,46 @@ def filtrar_documentos(documentos: list[Document]) -> tuple[list[Document], list
     return seguros, descartados
 
 
+def _clave_fuente(documento: Document) -> tuple[str, str]:
+    """Identifica una fuente estable, no cada segmento recuperado de ella."""
+    metadata = documento.metadata
+    source_id = str(metadata.get("source_id", "")).strip()
+    if source_id:
+        return "source_id", source_id
+
+    document_id = str(metadata.get("document_id", "")).strip()
+    if document_id:
+        return "document_id", document_id
+
+    fuente = re.sub(r"\s+", " ", str(metadata.get("fuente", "")).strip()).casefold()
+    if fuente:
+        return "fuente", fuente
+
+    # Último recurso para documentos de pruebas o legados sin metadatos de origen.
+    return "contenido", documento.page_content.strip()
+
+
+def _etiqueta_grupo_fuente(documentos: list[Document]) -> str:
+    """Construye una etiqueta única y conserva las páginas recuperadas."""
+    nombres = [str(doc.metadata.get("fuente", "Fuente no identificada")).strip() for doc in documentos]
+    bases = [re.sub(r"\s*\(p\.\s*\d+\)\s*$", "", nombre).strip() for nombre in nombres]
+    base = bases[0] or "Fuente no identificada"
+
+    if all(nombre == base for nombre in bases):
+        paginas = sorted({
+            int(doc.metadata["pagina"])
+            for doc in documentos
+            if str(doc.metadata.get("pagina", "")).isdigit()
+        })
+        if paginas:
+            paginas_texto = ", ".join(str(pagina) for pagina in paginas)
+            sufijo = "p." if len(paginas) == 1 else "pp."
+            return f"{base} ({sufijo} {paginas_texto})"
+        return base
+
+    return " / ".join(dict.fromkeys(nombre for nombre in nombres if nombre)) or base
+
+
 def construir_mensajes(
     pregunta: str,
     documentos: list[Document],
@@ -90,18 +131,29 @@ def construir_mensajes(
     seguros, descartados = filtrar_documentos(documentos)
     lineas = []
     citas = {}
-    for numero, documento in enumerate(seguros, start=1):
-        fuente_original = str(documento.metadata.get("fuente", "Fuente no identificada"))
-        fuente = escape(fuente_original, quote=False)
-        lineas.append(f"[{numero}] Fuente: {fuente}")
+    grupos: OrderedDict[tuple[str, str], list[Document]] = OrderedDict()
+    for documento in seguros:
+        grupos.setdefault(_clave_fuente(documento), []).append(documento)
+
+    for numero, documentos_fuente in enumerate(grupos.values(), start=1):
+        fuente_original = _etiqueta_grupo_fuente(documentos_fuente)
+        lineas.append(f"[{numero}] Fuente: {escape(fuente_original, quote=False)}")
         for clave, etiqueta in (
             ("nota_aplicabilidad", "Alcance y límites"),
             ("alcance_licencia", "Alcance de licencia"),
         ):
-            valor = documento.metadata.get(clave)
-            if valor:
-                lineas.append(f"{etiqueta}: {escape(str(valor), quote=False)}")
-        lineas.append(escape(documento.page_content, quote=False))
+            valores = dict.fromkeys(
+                str(documento.metadata[clave]).strip()
+                for documento in documentos_fuente
+                if documento.metadata.get(clave)
+            )
+            for valor in valores:
+                lineas.append(f"{etiqueta}: {escape(valor, quote=False)}")
+        for documento in documentos_fuente:
+            pagina = documento.metadata.get("pagina")
+            if pagina is not None:
+                lineas.append(f"Página {escape(str(pagina), quote=False)}:")
+            lineas.append(escape(documento.page_content, quote=False))
         citas[numero] = fuente_original
 
     mensajes = [
